@@ -44,7 +44,7 @@ flowchart LR
 | Solo se guardan los intentos; el progreso se calcula | No hay dos datos que puedan contradecirse | Se recalcula al abrir |
 | El contenido son archivos, no una base de datos | Se revisa y se versiona como el código | Publicar exige compilar |
 
-El detalle está en la [documentación](docs/wiki/Home.md): [arquitectura](docs/wiki/Arquitectura.md), [calidad](docs/wiki/Calidad.md), [seguridad del taller](docs/wiki/Seguridad-del-taller.md) y [cómo añadir contenido](docs/wiki/Añadir-contenido.md).
+El detalle está en la [documentación](docs/wiki/Home.md): [arquitectura](docs/wiki/Arquitectura.md), [calidad](docs/wiki/Calidad.md), [seguridad del taller](docs/wiki/Seguridad-del-taller.md), [cómo añadir contenido](docs/wiki/Añadir-contenido.md) y [cómo colaborar con agentes de IA](docs/wiki/Colaborar-con-agentes.md).
 
 ## Calidad
 
@@ -52,7 +52,7 @@ En cada cambio, GitHub Actions pasa los mismos controles que `npm run calidad`:
 
 | Control | Límite |
 |---|---|
-| Pruebas | 457 en la web y 98 en el taller, estas contra contenedores reales |
+| Pruebas | 460 en la web y 98 en el taller, estas contra contenedores reales |
 | Mutación (Stryker y PIT) | 100 %: ningún cambio en las reglas puede pasar inadvertido |
 | Complejidad por función | 9 como máximo |
 | CRAP | menor que 10 |
@@ -72,6 +72,10 @@ npm start
 ```
 
 Abre http://localhost:5173. El primer arranque prepara la imagen de los retos de Java y tarda unos minutos. Para leer, practicar y ver la ciudad basta la web: `npm run dev --prefix web`.
+
+## Autor
+
+**Antonio De Lavalle**, desarrollador backend y docente de programación · [GitHub](https://github.com/Antomaker)
 
 ## Tecnologías
 

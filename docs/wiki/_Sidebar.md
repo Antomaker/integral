@@ -5,6 +5,7 @@
 - [Calidad](Calidad.md)
 - [Seguridad del taller](Seguridad-del-taller.md)
 - [Añadir contenido](Añadir-contenido.md)
+- [Colaborar con agentes](Colaborar-con-agentes.md)
 
 **English**
 
@@ -13,3 +14,4 @@
 - [Quality](Quality.md)
 - [Sandbox security](Sandbox-security.md)
 - [Adding content](Adding-content.md)
+- [Working with AI agents](Working-with-agents.md)

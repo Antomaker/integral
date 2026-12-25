@@ -44,7 +44,7 @@ flowchart LR
 | Only attempts are stored; progress is computed | No two pieces of data can contradict each other | It is recomputed on load |
 | Content lives in files, not in a database | It is reviewed and versioned like code | Publishing needs a build |
 
-More in the [documentation](docs/wiki/Home-en.md): [architecture](docs/wiki/Architecture.md), [quality](docs/wiki/Quality.md), [sandbox security](docs/wiki/Sandbox-security.md) and [adding content](docs/wiki/Adding-content.md).
+More in the [documentation](docs/wiki/Home-en.md): [architecture](docs/wiki/Architecture.md), [quality](docs/wiki/Quality.md), [sandbox security](docs/wiki/Sandbox-security.md), [adding content](docs/wiki/Adding-content.md) and [working with AI agents](docs/wiki/Working-with-agents.md).
 
 ## Quality
 
@@ -52,7 +52,7 @@ On every change, GitHub Actions runs the same checks as `npm run calidad`:
 
 | Check | Limit |
 |---|---|
-| Tests | 457 for the web and 98 for the server, the latter against real containers |
+| Tests | 460 for the web and 98 for the server, the latter against real containers |
 | Mutation testing (Stryker and PIT) | 100%: no change to the rules may go unnoticed |
 | Complexity per function | 9 at most |
 | CRAP score | below 10 |
@@ -72,6 +72,10 @@ npm start
 ```
 
 Open http://localhost:5173. The first start builds the image for the Java challenges and takes a few minutes. To read, practise and see the city, the web alone is enough: `npm run dev --prefix web`.
+
+## Author
+
+**Antonio De Lavalle**, backend developer and programming lecturer · [GitHub](https://github.com/Antomaker)
 
 ## Built with
 
