@@ -6,11 +6,10 @@
 
 | Folder | What it does | Technology |
 |---|---|---|
-| `contenido/` | Lessons, questions, challenges and 3D models | Markdown, JSON and glTF |
+| `contenido/` | Lessons, questions, challenges and 3D models already exported from Blender | Markdown, JSON and glTF |
 | `web/` | Teaches, asks and stores progress | React, TypeScript, Three.js |
 | `taller/` | Compiles, runs and grades challenges | Java, Spring Boot, Docker |
 | `atlas/` | Architecture course the web embeds in a frame | JavaScript |
-| `blender/` | Scripts that draw and animate the models | Python |
 | `herramientas/` | Start-up, checks and job ad counting | Node |
 
 ## The dependency rule

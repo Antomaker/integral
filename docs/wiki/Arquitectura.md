@@ -6,11 +6,10 @@
 
 | Carpeta | Qué hace | Tecnología |
 |---|---|---|
-| `contenido/` | Lecciones, preguntas, retos y modelos 3D | Markdown, JSON y glTF |
+| `contenido/` | Lecciones, preguntas, retos y modelos 3D ya exportados de Blender | Markdown, JSON y glTF |
 | `web/` | Enseña, pregunta y guarda el progreso | React, TypeScript, Three.js |
 | `taller/` | Compila, ejecuta y evalúa los retos | Java, Spring Boot, Docker |
 | `atlas/` | Curso de arquitectura que la web incluye en un marco | JavaScript |
-| `blender/` | Guiones que dibujan y animan los modelos | Python |
 | `herramientas/` | Arranque, controles y recuento de ofertas | Node |
 
 ## La regla de dependencias

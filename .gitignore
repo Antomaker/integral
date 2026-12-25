@@ -2,9 +2,11 @@
 .claude/
 .vscode/
 
-# Lo que Blender vuelve a generar
-blender/*.blend1
-blender/intro/
+# Se queda en el equipo del autor: la app no lo necesita para funcionar
+/blender/
+/CLAUDE.md
+/EVALUACION.md
+/AUDITORIA-UX.md
 __pycache__/
 
 node_modules/
