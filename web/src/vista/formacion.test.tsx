@@ -1,6 +1,8 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
+import { abrirMaqueta } from '../borde/escena';
+import { modeloComun } from '../borde/modelos';
 import { sello } from '../dominio/formacion';
 import { ANIMO, FIN } from '../dominio/personaje';
 import { App } from './App';
@@ -43,6 +45,26 @@ it('la portada agrupa las tecnologías y dice por dónde seguir', () => {
   expect(screen.getByRole('link', { name: 'Empezar: Java · Objetos' }).getAttribute('href')).toBe('#/formacion/java');
   abrir('#/', [sello('java-objetos'), ...practicar('docker-contenedores')]);
   expect(screen.getByRole('link', { name: 'Seguir: Docker · Contenedores' }).getAttribute('href')).toBe('#/formacion/docker');
+});
+
+it('la portada invita a aprender en nombre de quien la creó', () => {
+  abrir('#/');
+  const autor = screen.getByRole('link', { name: 'Antonio De Lavalle' });
+  expect(autor.getAttribute('href')).toBe('https://github.com/Antomaker');
+  expect(autor.closest('p')?.textContent).toBe('Soy Antonio De Lavalle y creé Integral para que aprendas construyendo. ¿Empezamos?');
+});
+
+it('el constructor clava en la portada el cartel de quien creó la app', async () => {
+  const mostrar = vi.fn();
+  vi.mocked(abrirMaqueta).mockResolvedValueOnce({ construir: vi.fn(), mostrar, destruir: vi.fn() });
+  vi.stubGlobal('IntersectionObserver', class {
+    constructor(private readonly avisar: (c: { isIntersecting: boolean }[]) => void) {}
+    observe = (sitio: Element) => { if (sitio.closest('.invitacion')) this.avisar([{ isIntersecting: true }]); };
+    disconnect = vi.fn();
+  });
+  abrir('#/');
+  await waitFor(() => expect(mostrar).toHaveBeenCalledWith('invitar', {}));
+  expect(vi.mocked(abrirMaqueta).mock.calls.at(-1)?.[1]).toBe(modeloComun('cartel'));
 });
 
 it('del camino solo se abre el tramo que toca', () => {

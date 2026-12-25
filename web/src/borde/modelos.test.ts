@@ -47,6 +47,12 @@ it('no queda ningún tema de los bancos de tecnología sin enseñar', () => {
   const declarados = montarContenido(archivos).bancos.filter((b) => ['java', 'sql', 'spring', 'mongodb', 'git', 'algoritmos'].includes(b.id)).flatMap((b) => Object.keys(b.temas));
   expect(declarados.filter((t) => !enseñados.includes(t))).toEqual([]);
 });
+it('el cartel de la portada trae su invitación', () => {
+  const { nodos, pasos } = cabecera('ciudad/cartel.glb');
+  expect(pasos.toSorted()).toEqual(['invitar', 'reposo']);
+  expect(nodos).toEqual(expect.arrayContaining(['tablero', 'nombre', 'invita']));
+  expect(modeloComun('cartel')).toBe(modelos['ciudad/cartel.glb']);
+});
 it('el constructor trae cada gesto que la web le pide, y nada dura más que su espera', () => {
   const { pasos } = cabecera('ciudad/personaje.glb');
   expect(pasos.toSorted()).toEqual([...Object.keys(DURACION), 'reposo'].toSorted());

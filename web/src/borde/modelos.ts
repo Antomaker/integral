@@ -14,4 +14,4 @@ export const modeloDeEscudo = (tramo: string): string => modelos[`formacion/${tr
 /** La torre de una tecnología crece con sus tramos; sin dibujo propio, el edificio común. */
 export const modeloDeTorre = (formacion: string): string => modelos[`formacion/${formacion}/torre.glb`] ?? modeloComun('edificio');
 
-export const modeloComun = (nombre: 'edificio' | 'obra' | 'parcela' | 'calle' | 'sol' | 'personaje'): string => String(modelos[`ciudad/${nombre}.glb`]);
+export const modeloComun = (nombre: 'edificio' | 'obra' | 'parcela' | 'calle' | 'sol' | 'personaje' | 'cartel'): string => String(modelos[`ciudad/${nombre}.glb`]);

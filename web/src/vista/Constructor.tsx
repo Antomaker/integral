@@ -6,14 +6,23 @@ import { quieto } from './movimiento';
 import { useCerca } from './useCerca';
 import { useEscena } from './useEscena';
 
+type Gesto = { modelo: 'personaje'; clip: Clip | 'reposo' } | { modelo: 'cartel'; clip: 'invitar' };
+
 /** El robot constructor en 3D, haciendo un gesto. Sin 3D no se ve, pero lo que dice sigue ahí. */
-function Muneco({ clip }: { clip: Clip | 'reposo' }) {
-  const abrir = useCallback(async (caja: HTMLElement) => (await import('../borde/escena')).abrirMaqueta(caja, modeloComun('personaje')), []);
+function Muneco({ modelo, clip }: Gesto) {
+  const abrir = useCallback(async (caja: HTMLElement) => (await import('../borde/escena')).abrirMaqueta(caja, modeloComun(modelo)), [modelo]);
   const [caja, estado] = useEscena(abrir);
   useEffect(() => {
     if (estado.tipo === 'lista') estado.escena.mostrar(clip, {});
   }, [estado, clip]);
   return <div className="muneco" ref={caja} aria-hidden />;
+}
+
+/** En la portada: clava el cartel de quien creó la app y saluda. El texto de al lado dice lo mismo. */
+export function Invitacion() {
+  const sitio = useRef<HTMLDivElement>(null);
+  const cerca = useCerca(sitio);
+  return <div className="invitacion" ref={sitio}>{cerca && <Muneco modelo="cartel" clip="invitar" />}</div>;
 }
 
 /** Junto a un resultado: se cae y anima si fallaste, construye si acertaste y celebra si terminaste. */
@@ -22,7 +31,7 @@ export function Constructor({ gesto, mensaje }: Reaccion) {
   const cerca = useCerca(sitio);
   return (
     <figure className="constructor" ref={sitio}>
-      {cerca && <Muneco clip={gesto} />}
+      {cerca && <Muneco modelo="personaje" clip={gesto} />}
       <figcaption className="bocadillo">{mensaje}</figcaption>
     </figure>
   );
@@ -47,7 +56,7 @@ export function Caminante({ recorrido, children }: { recorrido: Recorrido; child
       <p className="bocadillo fijo" aria-hidden>{mensaje}</p>
       {children}
       <figure ref={figura} className={clases} data-parada={paso.parada} style={sitio && { transform: `translate(${sitio.x}px, ${sitio.y}px)` }}>
-        {cerca && <Muneco clip={paso.clip} />}
+        {cerca && <Muneco modelo="personaje" clip={paso.clip} />}
         <figcaption className="bocadillo" role="status">{mensaje}</figcaption>
       </figure>
     </div>

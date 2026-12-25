@@ -103,6 +103,15 @@ a.casilla.completa small:last-child { color: var(--bien); font-weight: 600; }
 
 /* La portada: grupos en dos columnas y una fila por tecnología. El escudo solo sale cuando hay algo hecho. */
 .inicio { display: grid; gap: 28px; align-content: start; }
+.autor { margin-top: 6px; color: var(--tenue); }
+.portada { display: grid; grid-template-columns: 1fr minmax(300px, 420px); column-gap: 24px; }
+.portada > h1 { align-self: end; }
+.portada > .autor { align-self: start; }
+.invitacion { grid-area: 1 / 2 / 3 / 3; height: 140px; }
+@media (max-width: 720px) {
+  .portada { display: block; }
+  .invitacion { height: 120px; margin-top: 12px; }
+}
 .inicio h2, .repaso > h2 { font-size: 1.1rem; }
 .grupos { columns: 2; column-gap: 28px; }
 .grupos section { break-inside: avoid; margin-bottom: 24px; }

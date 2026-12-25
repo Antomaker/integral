@@ -4,6 +4,7 @@ import { direccion } from '../dominio/direccion';
 import { empezada, enEstudio } from '../dominio/estudio';
 import { estadoDeTramo, porDondeSeguir, porGrupo, type Formacion } from '../dominio/formacion';
 import { estadoDeEtapa } from '../dominio/progreso';
+import { Invitacion } from './Constructor';
 import { ObjetoCercano } from './ObjetoCercano';
 import type { Estudio } from './useEstudio';
 
@@ -14,7 +15,11 @@ type Props = { contenido: Contenido } & Hechas;
 export function Inicio({ contenido, hechas, estudio }: Props & { estudio: Estudio }) {
   return (
     <main className="inicio">
-      <h1>Elige qué aprender</h1>
+      <header className="portada">
+        <h1>Elige qué aprender</h1>
+        <p className="autor">Soy <a href="https://github.com/Antomaker">Antonio De Lavalle</a> y creé Integral para que aprendas construyendo. ¿Empezamos?</p>
+        <Invitacion />
+      </header>
       <Seguir formaciones={contenido.formaciones} hechas={hechas} elegidas={estudio.elegidas} />
       <div className="grupos">
         {porGrupo(contenido.formaciones).map(({ grupo, formaciones }) => (

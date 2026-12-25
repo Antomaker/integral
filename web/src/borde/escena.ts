@@ -1,5 +1,5 @@
 import {
-  AnimationMixer, Box3, DirectionalLight, Group, HemisphereLight, MathUtils, Mesh, OrthographicCamera, PCFShadowMap, Raycaster, Scene, Vector2, Vector3, WebGLRenderer,
+  AnimationMixer, Box3, DirectionalLight, Group, HemisphereLight, MathUtils, Matrix4, Mesh, OrthographicCamera, PCFShadowMap, Raycaster, Scene, Vector2, Vector3, WebGLRenderer,
   type AnimationClip, type Object3D,
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -46,6 +46,13 @@ async function cargar(url: string): Promise<Modelo> {
 const esquinasDe = ({ min, max }: Box3): Vector3[] =>
   [min.x, max.x].flatMap((x) => [min.y, max.y].flatMap((y) => [min.z, max.z].map((z) => new Vector3(x, y, z))));
 
+/** Se miden antes de girar la malla: la caja de algo ya girado es mayor que él, y se vería pequeño. */
+function esquinasDeMalla(malla: Object3D): Vector3[] {
+  const suelta = malla.clone(false);
+  new Matrix4().decompose(suelta.position, suelta.quaternion, suelta.scale);
+  return esquinasDe(new Box3().setFromObject(suelta)).map((e) => e.applyMatrix4(malla.matrixWorld));
+}
+
 function extremos(valores: readonly number[]): { centro: number; medio: number } {
   const menor = Math.min(...valores);
   const mayor = Math.max(...valores);
@@ -85,7 +92,7 @@ class Escenario {
     const limites = new Box3().setFromObject(this.escena);
     const centro = limites.getCenter(new Vector3());
     const lejos = limites.getSize(new Vector3()).length();
-    this.escena.traverseVisible((o) => { if (o instanceof Mesh) this.esquinas.push(...esquinasDe(new Box3().setFromObject(o))); });
+    this.escena.traverseVisible((o) => { if (o instanceof Mesh) this.esquinas.push(...esquinasDeMalla(o)); });
     this.camara.position.copy(centro).add(new Vector3(0.62, 0.72, 1).multiplyScalar(lejos));
     this.giro.target.copy(centro);
     this.iluminar(centro, lejos);
