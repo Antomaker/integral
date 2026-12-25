@@ -1,0 +1,3199 @@
+{
+  "titulo": "Diseño de sistemas",
+  "ruta": "arquitectura",
+  "simulacro": {
+    "preguntas": 20,
+    "minutos": 25
+  },
+  "temas": {
+    "colas": {
+      "titulo": "Por qué se forman colas",
+      "doc": "https://sre.google/sre-book/addressing-cascading-failures/"
+    },
+    "balanceo": {
+      "titulo": "Elegir a qué servidor va",
+      "doc": "https://nginx.org/en/docs/http/load_balancing.html"
+    },
+    "abanico": {
+      "titulo": "Esperar al más lento",
+      "doc": "https://research.google/pubs/the-tail-at-scale/"
+    },
+    "expulsion": {
+      "titulo": "Quién sale de la caché",
+      "doc": "https://redis.io/docs/latest/develop/reference/eviction/"
+    },
+    "tamano-cache": {
+      "titulo": "Cuánta caché hace falta",
+      "doc": "https://github.com/ben-manes/caffeine/wiki/Efficiency"
+    },
+    "repartir-claves": {
+      "titulo": "Repartir claves entre servidores",
+      "doc": "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/"
+    },
+    "anillo": {
+      "titulo": "El anillo",
+      "doc": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html"
+    },
+    "clave-caliente": {
+      "titulo": "Una clave que piden todos",
+      "doc": "https://redis.io/docs/latest/develop/tools/cli/"
+    },
+    "metodo-diseno": {
+      "titulo": "Llevar la entrevista",
+      "doc": "https://sre.google/workbook/non-abstract-design/"
+    },
+    "codigos-cortos": {
+      "titulo": "Un acortador: crear códigos",
+      "doc": "https://www.postgresql.org/docs/16/sql-insert.html"
+    },
+    "redirigir": {
+      "titulo": "Un acortador: servir los clics",
+      "doc": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/301"
+    },
+    "muro": {
+      "titulo": "Un muro de publicaciones",
+      "doc": "https://redis.io/docs/latest/develop/data-types/sorted-sets/"
+    },
+    "paginar": {
+      "titulo": "Paginar lo que no para de crecer",
+      "doc": "https://use-the-index-luke.com/no-offset"
+    },
+    "chat-orden": {
+      "titulo": "Un chat: sin repetir y en orden",
+      "doc": "https://www.postgresql.org/docs/16/sql-insert.html"
+    },
+    "chat-conexiones": {
+      "titulo": "Un chat: conexiones abiertas",
+      "doc": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+    },
+    "copiar-cambios": {
+      "titulo": "Qué viaja a la réplica",
+      "doc": "https://www.postgresql.org/docs/16/hot-standby.html"
+    },
+    "quorum": {
+      "titulo": "Leer y escribir en varias",
+      "doc": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html"
+    },
+    "a-la-vez": {
+      "titulo": "Dos escrituras a la vez",
+      "doc": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html"
+    },
+    "reparar-copias": {
+      "titulo": "Reparar una copia",
+      "doc": "https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html"
+    },
+    "partir": {
+      "titulo": "Partir los datos",
+      "doc": "https://www.mongodb.com/docs/manual/core/sharding-shard-key/"
+    },
+    "buscar-fuera": {
+      "titulo": "Buscar por otro campo",
+      "doc": "https://www.postgresql.org/docs/16/ddl-partitioning.html"
+    },
+    "mover-partes": {
+      "titulo": "Añadir máquinas sin parar",
+      "doc": "https://www.mongodb.com/docs/manual/core/sharding-reshard-a-collection/"
+    },
+    "cola-tope": {
+      "titulo": "Una cola con tope",
+      "doc": "https://www.rabbitmq.com/docs/maxlength"
+    },
+    "cola-edad": {
+      "titulo": "La edad de una cola",
+      "doc": "https://www.rabbitmq.com/docs/ttl"
+    },
+    "cola-carriles": {
+      "titulo": "Lo lento tapa a lo rápido",
+      "doc": "https://www.rabbitmq.com/docs/consumer-prefetch"
+    },
+    "entrega": {
+      "titulo": "Perder o repetir",
+      "doc": "https://www.rabbitmq.com/docs/confirms"
+    },
+    "apartados": {
+      "titulo": "Apartar lo que falla",
+      "doc": "https://www.rabbitmq.com/docs/quorum-queues"
+    },
+    "bandeja-salida": {
+      "titulo": "Guardar y avisar",
+      "doc": "https://microservices.io/patterns/data/transactional-outbox.html"
+    },
+    "registro": {
+      "titulo": "Un registro que no se borra",
+      "doc": "https://kafka.apache.org/documentation/"
+    },
+    "grupos": {
+      "titulo": "Grupos de lectores",
+      "doc": "https://kafka.apache.org/documentation/"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "sistemas-colas-01",
+      "tema": "colas",
+      "conceptos": [
+        "sistemas-colas-rafagas"
+      ],
+      "enunciado": "Un servidor está ocupado el 80 % del tiempo. ¿Por qué hay cola?",
+      "correcta": "Las peticiones llegan a ráfagas",
+      "distractores": [
+        "Porque el 80 % ya es el máximo",
+        "Porque faltan índices",
+        "Porque el servidor descansa el otro 20 %"
+      ],
+      "explicacion": "El hueco existe, pero en otro momento.",
+      "fuente": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-colas-02",
+      "tema": "colas",
+      "conceptos": [
+        "sistemas-colas-cuenta"
+      ],
+      "enunciado": "Una petición dura 10 ms y el servidor está al 90 %. Con llegadas al azar, ¿tiempo medio?",
+      "correcta": "Unos 100 ms",
+      "distractores": [
+        "10 ms",
+        "11 ms",
+        "Unos 19 ms, el 90 % más"
+      ],
+      "explicacion": "10 / (1 - 0,9) = 100.",
+      "fuente": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-colas-03",
+      "tema": "colas",
+      "conceptos": [
+        "sistemas-colas-codo"
+      ],
+      "enunciado": "¿Qué cambio añade más espera?",
+      "correcta": "Del 90 % al 95 %",
+      "distractores": [
+        "Del 10 % al 40 %",
+        "Del 40 % al 60 %",
+        "Todos igual: la espera crece en línea recta"
+      ],
+      "explicacion": "Cerca del límite la curva se dobla hacia arriba.",
+      "fuente": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-colas-04",
+      "tema": "colas",
+      "conceptos": [
+        "sistemas-colas-desborde"
+      ],
+      "enunciado": "Entran 110 peticiones por segundo y salen 100. ¿Qué pasa con la cola?",
+      "correcta": "Crece sin parar",
+      "distractores": [
+        "Se estabiliza en 10",
+        "Desaparece al rato",
+        "Depende del balanceador que elijas"
+      ],
+      "explicacion": "Hay que añadir capacidad o rechazar. Ningún reparto lo arregla.",
+      "fuente": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-colas-05",
+      "tema": "colas",
+      "conceptos": [
+        "sistemas-colas-acortar"
+      ],
+      "enunciado": "Haces que cada petición dure la mitad. ¿Qué más mejora?",
+      "correcta": "Baja la ocupación, y con ella la cola",
+      "distractores": [
+        "Nada más",
+        "Sube el número de usuarios",
+        "La base de datos duplica su memoria disponible"
+      ],
+      "explicacion": "Por eso optimizar una petición ayuda dos veces.",
+      "fuente": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-colas-06",
+      "tema": "colas",
+      "conceptos": [
+        "sistemas-colas-margen"
+      ],
+      "enunciado": "¿Por qué no planear los servidores al 95 %?",
+      "correcta": "Una ráfaga dispara la espera",
+      "distractores": [
+        "El sistema operativo lo prohíbe",
+        "Se gasta más luz",
+        "El 5 % restante lo necesita el balanceador"
+      ],
+      "explicacion": "El margen es lo que mantiene bajo el tiempo de respuesta.",
+      "fuente": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-balanceo-01",
+      "tema": "balanceo",
+      "conceptos": [
+        "sistemas-balanceo-turnos"
+      ],
+      "enunciado": "¿Qué supone el reparto por turnos?",
+      "correcta": "Servidores y peticiones parecidos",
+      "distractores": [
+        "Que hay una sola petición a la vez",
+        "Que conoce la carga de todos",
+        "Que los usuarios están repartidos por países"
+      ],
+      "explicacion": "Reparte el número, no el trabajo.",
+      "fuente": "https://nginx.org/en/docs/http/load_balancing.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-balanceo-02",
+      "tema": "balanceo",
+      "conceptos": [
+        "sistemas-balanceo-lento"
+      ],
+      "enunciado": "Un servidor va a mitad de velocidad y repartes por turnos con carga alta. ¿Qué ocurre?",
+      "correcta": "Su cola crece sin parar",
+      "distractores": [
+        "Recibe la mitad automáticamente",
+        "Los demás se frenan para igualarse",
+        "Nada: los turnos lo compensan al dar la vuelta"
+      ],
+      "explicacion": "Recibe lo mismo que los demás y no da abasto.",
+      "fuente": "https://nginx.org/en/docs/http/load_balancing.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-balanceo-03",
+      "tema": "balanceo",
+      "conceptos": [
+        "sistemas-balanceo-dos"
+      ],
+      "enunciado": "¿Qué hace «dos al azar»?",
+      "correcta": "Mira dos y elige el menos cargado",
+      "distractores": [
+        "Envía la petición a los dos",
+        "Reparte el tráfico en dos mitades",
+        "Usa el segundo solo si el primero ha caído"
+      ],
+      "explicacion": "Una sola comparación ya mejora mucho al azar.",
+      "fuente": "https://nginx.org/en/docs/http/load_balancing.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-balanceo-04",
+      "tema": "balanceo",
+      "conceptos": [
+        "sistemas-balanceo-prueba"
+      ],
+      "enunciado": "Pruebas el balanceador con la web tranquila y todos los repartos van igual. ¿Qué concluyes?",
+      "correcta": "Que hay que probar con carga",
+      "distractores": [
+        "Que da igual cuál elegir",
+        "Que sobra el balanceador",
+        "Que el mejor es el más barato, el azar"
+      ],
+      "explicacion": "Las diferencias aparecen cuando hay cola.",
+      "trampa": "Una prueba sin carga parece un buen resultado.",
+      "fuente": "https://nginx.org/en/docs/http/load_balancing.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-balanceo-05",
+      "tema": "balanceo",
+      "conceptos": [
+        "sistemas-balanceo-trampa"
+      ],
+      "enunciado": "Un servidor falla y contesta con error en 1 ms. ¿Qué hace «menos conexiones»?",
+      "correcta": "Le manda más tráfico",
+      "distractores": [
+        "Lo aparta",
+        "Lo trata como a los demás",
+        "Le manda menos, porque sus errores cuentan"
+      ],
+      "explicacion": "Siempre parece libre. Hacen falta comprobaciones de salud.",
+      "fuente": "https://nginx.org/en/docs/http/load_balancing.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-balanceo-06",
+      "tema": "balanceo",
+      "conceptos": [
+        "sistemas-balanceo-sesion"
+      ],
+      "enunciado": "La sesión se guarda en la memoria de cada servidor. ¿Qué problema trae?",
+      "correcta": "El usuario queda atado a uno",
+      "distractores": [
+        "Las contraseñas se ven",
+        "El balanceador no arranca",
+        "Los turnos dejan de respetar el orden de llegada"
+      ],
+      "explicacion": "Guárdala fuera y cualquiera podrá atenderlo.",
+      "fuente": "https://nginx.org/en/docs/http/load_balancing.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-abanico-01",
+      "tema": "abanico",
+      "conceptos": [
+        "sistemas-abanico-cuenta"
+      ],
+      "enunciado": "Una página espera a 100 servicios y cada uno es lento el 1 % de las veces. ¿Cuántas páginas son lentas?",
+      "correcta": "El 63 %",
+      "distractores": [
+        "El 1 %",
+        "El 10 %",
+        "El 100 %, porque siempre hay alguno lento"
+      ],
+      "explicacion": "1 - 0,99¹⁰⁰ = 0,63.",
+      "fuente": "https://research.google/pubs/the-tail-at-scale/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-abanico-02",
+      "tema": "abanico",
+      "conceptos": [
+        "sistemas-abanico-p99"
+      ],
+      "enunciado": "¿Qué es el p99?",
+      "correcta": "El tiempo que supera 1 de cada 100",
+      "distractores": [
+        "La media de las 99 más rápidas",
+        "El 99 % de la CPU",
+        "El tiempo máximo que se ha medido nunca"
+      ],
+      "explicacion": "La media esconde esos casos.",
+      "fuente": "https://research.google/pubs/the-tail-at-scale/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-abanico-03",
+      "tema": "abanico",
+      "conceptos": [
+        "sistemas-abanico-cobertura"
+      ],
+      "enunciado": "¿Qué es una petición de cobertura?",
+      "correcta": "Una segunda, si la primera se retrasa",
+      "distractores": [
+        "Una petición cifrada",
+        "Una prueba antes de publicar",
+        "Repetir siempre todas las peticiones dos veces"
+      ],
+      "explicacion": "Te quedas con la que conteste antes.",
+      "fuente": "https://research.google/pubs/the-tail-at-scale/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-abanico-04",
+      "tema": "abanico",
+      "conceptos": [
+        "sistemas-abanico-cobro"
+      ],
+      "enunciado": "¿Se puede hacer con «cobrar pedido»?",
+      "correcta": "Solo si repetir no cobra dos veces",
+      "distractores": [
+        "Sí, siempre",
+        "Sí, si el servidor es rápido",
+        "No, porque los cobros nunca van lentos"
+      ],
+      "explicacion": "La operación tiene que ser idempotente.",
+      "fuente": "https://research.google/pubs/the-tail-at-scale/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-abanico-05",
+      "tema": "abanico",
+      "conceptos": [
+        "sistemas-abanico-saturado"
+      ],
+      "enunciado": "Todo va lento porque falta capacidad. ¿Ayudan las segundas peticiones?",
+      "correcta": "No, añaden más carga",
+      "distractores": [
+        "Sí, el doble",
+        "Sí, si se mandan antes",
+        "No, porque la red las descarta por repetidas"
+      ],
+      "explicacion": "Sirven para retrasos sueltos, no para una saturación.",
+      "fuente": "https://research.google/pubs/the-tail-at-scale/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-abanico-06",
+      "tema": "abanico",
+      "conceptos": [
+        "sistemas-abanico-primero"
+      ],
+      "enunciado": "La página de producto llama a 40 servicios. ¿Qué pruebas primero?",
+      "correcta": "Llamar a menos",
+      "distractores": [
+        "Duplicar las llamadas",
+        "Subir el tiempo de espera",
+        "Comprar servidores más grandes para los 40"
+      ],
+      "explicacion": "Menos llamadas, menos ocasiones de que una se retrase.",
+      "fuente": "https://research.google/pubs/the-tail-at-scale/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-expulsion-01",
+      "tema": "expulsion",
+      "conceptos": [
+        "sistemas-expulsion-lru"
+      ],
+      "enunciado": "¿A quién expulsa LRU?",
+      "correcta": "Al que lleva más sin usarse",
+      "distractores": [
+        "Al más antiguo en entrar",
+        "Al menos pedido",
+        "Al que ocupa más memoria en ese momento"
+      ],
+      "explicacion": "*Least recently used*.",
+      "fuente": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-expulsion-02",
+      "tema": "expulsion",
+      "conceptos": [
+        "sistemas-expulsion-lfu"
+      ],
+      "enunciado": "Cambian los productos de moda y LFU deja de acertar. ¿Por qué?",
+      "correcta": "Los de antes tienen más puntos",
+      "distractores": [
+        "LFU no guarda contadores",
+        "La caché se ha quedado sin red",
+        "Porque LFU expulsa lo más pedido"
+      ],
+      "explicacion": "Lo nuevo entra con un punto y sale el primero.",
+      "fuente": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-expulsion-03",
+      "tema": "expulsion",
+      "conceptos": [
+        "sistemas-expulsion-envejecer"
+      ],
+      "enunciado": "¿Cómo se arregla un LFU anclado en el pasado?",
+      "correcta": "Reduciendo los contadores cada cierto tiempo",
+      "distractores": [
+        "Con más memoria",
+        "Reiniciando la caché en cada venta",
+        "Sumando dos puntos por visita en vez de uno"
+      ],
+      "explicacion": "Olvidar poco a poco deja sitio a lo nuevo.",
+      "fuente": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-expulsion-04",
+      "tema": "expulsion",
+      "conceptos": [
+        "sistemas-expulsion-java"
+      ],
+      "enunciado": "En `LinkedHashMap`, ¿qué hace el `true` del constructor?",
+      "correcta": "Ordena por uso",
+      "distractores": [
+        "Lo hace seguro entre hilos",
+        "Permite claves nulas",
+        "Fija el tamaño máximo del mapa"
+      ],
+      "explicacion": "Con `false` ordena por llegada, y sería un FIFO.",
+      "fuente": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-expulsion-05",
+      "tema": "expulsion",
+      "conceptos": [
+        "sistemas-expulsion-hilos"
+      ],
+      "enunciado": "¿Sirve ese `LinkedHashMap` con muchos hilos?",
+      "correcta": "No: leer también lo modifica",
+      "distractores": [
+        "Sí, los mapas son seguros",
+        "Sí, si solo se lee",
+        "No, porque Java solo permite un mapa por hilo"
+      ],
+      "explicacion": "Con orden por uso, cada `get` mueve la entrada.",
+      "trampa": "Parece que leer es inofensivo.",
+      "fuente": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-expulsion-06",
+      "tema": "expulsion",
+      "conceptos": [
+        "sistemas-expulsion-redis"
+      ],
+      "enunciado": "Redis se llena con la política de fábrica. ¿Qué pasa al escribir?",
+      "correcta": "Da un error",
+      "distractores": [
+        "Expulsa lo más viejo",
+        "Borra todo",
+        "Guarda en disco lo que no quepa en memoria"
+      ],
+      "explicacion": "Es `noeviction`. Para una caché elige `allkeys-lru` u otra.",
+      "fuente": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-tamano-cache-01",
+      "tema": "tamano-cache",
+      "conceptos": [
+        "sistemas-tamano-cache-sesgo"
+      ],
+      "enunciado": "¿Por qué funciona una caché pequeña?",
+      "correcta": "Unos pocos datos se piden mucho más",
+      "distractores": [
+        "Porque comprime los datos",
+        "Porque la memoria es infinita",
+        "Porque todos los datos se piden por igual"
+      ],
+      "explicacion": "Si se pidieran todos por igual, apenas ayudaría.",
+      "fuente": "https://github.com/ben-manes/caffeine/wiki/Efficiency",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-tamano-cache-02",
+      "tema": "tamano-cache",
+      "conceptos": [
+        "sistemas-tamano-cache-fallos"
+      ],
+      "enunciado": "Los aciertos pasan del 90 % al 95 %. ¿Cuánto baja el trabajo de la base?",
+      "correcta": "A la mitad",
+      "distractores": [
+        "Un 5 %",
+        "Un 95 %",
+        "Nada: la base recibe siempre las mismas visitas"
+      ],
+      "explicacion": "De 10 fallos por cada 100 a 5.",
+      "fuente": "https://github.com/ben-manes/caffeine/wiki/Efficiency",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-tamano-cache-03",
+      "tema": "tamano-cache",
+      "conceptos": [
+        "sistemas-tamano-cache-doblar"
+      ],
+      "enunciado": "Doblas la caché una y otra vez. ¿Qué pasa con cada gigabyte nuevo?",
+      "correcta": "Rinde menos que el anterior",
+      "distractores": [
+        "Rinde lo mismo",
+        "Rinde el doble",
+        "No rinde nada desde el primero en adelante"
+      ],
+      "explicacion": "Lo más pedido ya estaba dentro.",
+      "fuente": "https://github.com/ben-manes/caffeine/wiki/Efficiency",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-tamano-cache-04",
+      "tema": "tamano-cache",
+      "conceptos": [
+        "sistemas-tamano-cache-medir"
+      ],
+      "enunciado": "¿Cómo sabes si tu Redis acierta?",
+      "correcta": "`keyspace_hits` y `keyspace_misses`",
+      "distractores": [
+        "Con la CPU del servidor",
+        "Contando las claves",
+        "Por el número de conexiones abiertas ahora"
+      ],
+      "explicacion": "Los da `INFO stats`.",
+      "fuente": "https://github.com/ben-manes/caffeine/wiki/Efficiency",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-tamano-cache-05",
+      "tema": "tamano-cache",
+      "conceptos": [
+        "sistemas-tamano-cache-vacia"
+      ],
+      "enunciado": "La base aguanta porque la caché acierta el 95 %. Se vacía. ¿Cuánto le llega?",
+      "correcta": "Veinte veces más",
+      "distractores": [
+        "El 5 % más",
+        "El doble",
+        "Lo mismo: la caché no afecta a la base"
+      ],
+      "explicacion": "De 5 de cada 100 a las 100.",
+      "fuente": "https://github.com/ben-manes/caffeine/wiki/Efficiency",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-tamano-cache-06",
+      "tema": "tamano-cache",
+      "conceptos": [
+        "sistemas-tamano-cache-parar"
+      ],
+      "enunciado": "¿Cuándo dejas de ampliar la caché?",
+      "correcta": "Cuando cuesta más que lo que ahorra",
+      "distractores": [
+        "Al llegar al 100 %",
+        "Nunca",
+        "Cuando quepa todo el catálogo, no antes"
+      ],
+      "explicacion": "Es una cuenta de dinero, no una meta de aciertos.",
+      "fuente": "https://github.com/ben-manes/caffeine/wiki/Efficiency",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-repartir-claves-01",
+      "tema": "repartir-claves",
+      "conceptos": [
+        "sistemas-repartir-claves-resto"
+      ],
+      "enunciado": "Repartes con `hash % 10` y pasas a 11 servidores. ¿Cuántas claves se mueven?",
+      "correcta": "Casi todas",
+      "distractores": [
+        "Una de cada once",
+        "Ninguna",
+        "La mitad, las que tienen resto par"
+      ],
+      "explicacion": "El 91 % en nuestra medición.",
+      "fuente": "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-repartir-claves-02",
+      "tema": "repartir-claves",
+      "conceptos": [
+        "sistemas-repartir-claves-justo"
+      ],
+      "enunciado": "¿Cuántas deberían moverse como mínimo al pasar de 10 a 11?",
+      "correcta": "Una de cada once",
+      "distractores": [
+        "Ninguna",
+        "La mitad",
+        "Todas menos las del primer servidor"
+      ],
+      "explicacion": "Las que le tocan al nuevo.",
+      "fuente": "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-repartir-claves-03",
+      "tema": "repartir-claves",
+      "conceptos": [
+        "sistemas-repartir-claves-efecto"
+      ],
+      "enunciado": "Las claves cambian de servidor en una caché. ¿Qué nota la base de datos?",
+      "correcta": "Una avalancha de lecturas",
+      "distractores": [
+        "Nada",
+        "Que faltan filas",
+        "Que sus índices se han borrado"
+      ],
+      "explicacion": "La copia existe, pero ya nadie la busca allí.",
+      "fuente": "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-repartir-claves-04",
+      "tema": "repartir-claves",
+      "conceptos": [
+        "sistemas-repartir-claves-caida"
+      ],
+      "enunciado": "Usas `hash % N` y se cae un servidor. ¿Qué pasa?",
+      "correcta": "Se recolocan casi todas las claves",
+      "distractores": [
+        "Solo fallan las suyas",
+        "Nada, si vuelve pronto",
+        "El balanceador conserva las claves del caído"
+      ],
+      "explicacion": "N cambia igual que al añadir uno.",
+      "fuente": "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-repartir-claves-05",
+      "tema": "repartir-claves",
+      "conceptos": [
+        "sistemas-repartir-claves-fijas"
+      ],
+      "enunciado": "¿Cómo lo evita Redis Cluster?",
+      "correcta": "Con partes fijas y una tabla",
+      "distractores": [
+        "Con `hash % N`",
+        "Copiando todo en todos",
+        "Sin permitir que se añadan servidores nuevos"
+      ],
+      "explicacion": "Hay 16.384 partes. Se mueven partes, no se recalcula cada clave.",
+      "fuente": "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-repartir-claves-06",
+      "tema": "repartir-claves",
+      "conceptos": [
+        "sistemas-repartir-claves-negativo"
+      ],
+      "enunciado": "¿Por qué `Math.floorMod` y no `%`?",
+      "correcta": "`hashCode` puede ser negativo",
+      "distractores": [
+        "`%` no existe en Java",
+        "Es más rápido",
+        "`floorMod` reparte las claves en un anillo"
+      ],
+      "explicacion": "`-7 % 10` da -7, y ese servidor no existe.",
+      "fuente": "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-anillo-01",
+      "tema": "anillo",
+      "conceptos": [
+        "sistemas-anillo-dueno"
+      ],
+      "enunciado": "En el anillo, ¿de quién es una clave?",
+      "correcta": "Del siguiente servidor en el círculo",
+      "distractores": [
+        "Del más cercano por los dos lados",
+        "Del que tenga menos claves",
+        "Del primero que se añadió al anillo"
+      ],
+      "explicacion": "Siempre en el mismo sentido.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-anillo-02",
+      "tema": "anillo",
+      "conceptos": [
+        "sistemas-anillo-nuevo"
+      ],
+      "enunciado": "Añades un servidor al anillo. ¿A dónde van las claves que se mueven?",
+      "correcta": "Todas al nuevo",
+      "distractores": [
+        "A cualquiera",
+        "A la base de datos",
+        "Al vecino anterior y al siguiente, a medias"
+      ],
+      "explicacion": "Entre los que ya estaban no se intercambia nada.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-anillo-03",
+      "tema": "anillo",
+      "conceptos": [
+        "sistemas-anillo-virtuales"
+      ],
+      "enunciado": "¿Para qué sirven los nodos virtuales?",
+      "correcta": "Para repartir de forma pareja",
+      "distractores": [
+        "Para ahorrar servidores",
+        "Para cifrar las claves",
+        "Para que las claves no cambien nunca de sitio"
+      ],
+      "explicacion": "Con un punto por servidor, el más cargado llevaba 1,75 veces lo justo.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-anillo-04",
+      "tema": "anillo",
+      "conceptos": [
+        "sistemas-anillo-caida"
+      ],
+      "enunciado": "Se cae un servidor con cien puntos en el anillo. ¿Quién recibe lo suyo?",
+      "correcta": "Se reparte entre los demás",
+      "distractores": [
+        "Un solo vecino",
+        "Nadie",
+        "El primero de la lista de servidores"
+      ],
+      "explicacion": "Cada punto tiene un vecino distinto.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-anillo-05",
+      "tema": "anillo",
+      "conceptos": [
+        "sistemas-anillo-treemap"
+      ],
+      "enunciado": "¿Qué hace `ceilingEntry` en el anillo?",
+      "correcta": "Busca el siguiente punto",
+      "distractores": [
+        "Añade un servidor",
+        "Redondea el *hash*",
+        "Devuelve el servidor con más claves"
+      ],
+      "explicacion": "Si no hay ninguno, se vuelve al primero.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-anillo-06",
+      "tema": "anillo",
+      "conceptos": [
+        "sistemas-anillo-peso"
+      ],
+      "enunciado": "Una máquina es el doble de grande. ¿Cómo lo refleja el anillo?",
+      "correcta": "Con el doble de puntos",
+      "distractores": [
+        "Con dos anillos",
+        "No se puede",
+        "Poniéndola la primera del círculo"
+      ],
+      "explicacion": "Más puntos, más claves.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-clave-caliente-01",
+      "tema": "clave-caliente",
+      "conceptos": [
+        "sistemas-clave-caliente-limite"
+      ],
+      "enunciado": "¿Evita el anillo que una clave muy pedida sature un servidor?",
+      "correcta": "No: reparte claves, no visitas",
+      "distractores": [
+        "Sí, con nodos virtuales",
+        "Sí, desde cien puntos",
+        "No, salvo que se añadan más servidores"
+      ],
+      "explicacion": "Esa clave sigue teniendo un solo dueño.",
+      "trampa": "Es la pregunta trampa más habitual sobre el tema.",
+      "fuente": "https://redis.io/docs/latest/develop/tools/cli/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-clave-caliente-02",
+      "tema": "clave-caliente",
+      "conceptos": [
+        "sistemas-clave-caliente-local"
+      ],
+      "enunciado": "¿Qué pruebas primero con una clave muy leída?",
+      "correcta": "Una copia breve en cada aplicación",
+      "distractores": [
+        "Cambiar de base de datos",
+        "Diez servidores más",
+        "Quitar la caché para esa clave concreta"
+      ],
+      "explicacion": "Unos segundos en memoria quitan casi todas las lecturas.",
+      "fuente": "https://redis.io/docs/latest/develop/tools/cli/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-clave-caliente-03",
+      "tema": "clave-caliente",
+      "conceptos": [
+        "sistemas-clave-caliente-repetir"
+      ],
+      "enunciado": "Guardas `producto:7` en cinco copias. ¿Qué se complica?",
+      "correcta": "Actualizarla",
+      "distractores": [
+        "Leerla",
+        "Encontrar el servidor",
+        "Nada: cinco copias valen como una"
+      ],
+      "explicacion": "Hay que cambiar las cinco o aceptar que alguna esté vieja.",
+      "fuente": "https://redis.io/docs/latest/develop/tools/cli/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-clave-caliente-04",
+      "tema": "clave-caliente",
+      "conceptos": [
+        "sistemas-clave-caliente-escritura"
+      ],
+      "enunciado": "Un contador recibe miles de escrituras por segundo. ¿Qué haces?",
+      "correcta": "Partirlo en varios y sumarlos",
+      "distractores": [
+        "Copiarlo en cinco sitios",
+        "Ponerle caducidad",
+        "Guardarlo en la memoria de cada navegador"
+      ],
+      "explicacion": "Las copias ayudan a leer, no a escribir.",
+      "fuente": "https://redis.io/docs/latest/develop/tools/cli/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-clave-caliente-05",
+      "tema": "clave-caliente",
+      "conceptos": [
+        "sistemas-clave-caliente-rendezvous"
+      ],
+      "enunciado": "¿Quién gana en *rendezvous hashing*?",
+      "correcta": "El servidor con mayor puntuación",
+      "distractores": [
+        "El siguiente del círculo",
+        "El menos cargado",
+        "El que conteste antes a la pregunta"
+      ],
+      "explicacion": "Se puntúa cada par de servidor y clave.",
+      "fuente": "https://redis.io/docs/latest/develop/tools/cli/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-clave-caliente-06",
+      "tema": "clave-caliente",
+      "conceptos": [
+        "sistemas-clave-caliente-coste"
+      ],
+      "enunciado": "¿Qué precio tiene *rendezvous*?",
+      "correcta": "Puntuar a todos los servidores",
+      "distractores": [
+        "Mover casi todas las claves",
+        "Repartir mal",
+        "Necesita más nodos virtuales que el anillo"
+      ],
+      "explicacion": "Con pocos servidores no se nota.",
+      "fuente": "https://redis.io/docs/latest/develop/tools/cli/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-metodo-diseno-01",
+      "tema": "metodo-diseno",
+      "conceptos": [
+        "sistemas-metodo-diseno-primero"
+      ],
+      "enunciado": "Te piden «diseña un chat». ¿Qué haces primero?",
+      "correcta": "Preguntar qué debe hacer y para cuántos",
+      "distractores": [
+        "Dibujar el balanceador",
+        "Elegir la base de datos",
+        "Contar que ya usaste Kafka en un proyecto anterior"
+      ],
+      "explicacion": "Sin eso, diseñas otra cosa.",
+      "fuente": "https://sre.google/workbook/non-abstract-design/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-metodo-diseno-02",
+      "tema": "metodo-diseno",
+      "conceptos": [
+        "sistemas-metodo-diseno-segundos"
+      ],
+      "enunciado": "Un millón de peticiones al día. ¿Cuántas por segundo, más o menos?",
+      "correcta": "Unas 10",
+      "distractores": [
+        "Unas 100",
+        "Unas 1.000",
+        "Unas 10.000, si se reparten bien"
+      ],
+      "explicacion": "Un día tiene casi 100.000 segundos.",
+      "fuente": "https://sre.google/workbook/non-abstract-design/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-metodo-diseno-03",
+      "tema": "metodo-diseno",
+      "conceptos": [
+        "sistemas-metodo-diseno-decidir"
+      ],
+      "enunciado": "¿Para qué sirve la cuenta de peticiones?",
+      "correcta": "Para decidir algo con ella",
+      "distractores": [
+        "Para demostrar que sabes matemáticas",
+        "Para dar una cifra exacta",
+        "Para rellenar los primeros minutos"
+      ],
+      "explicacion": "33 escrituras por segundo dicen que basta una base de datos.",
+      "fuente": "https://sre.google/workbook/non-abstract-design/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-metodo-diseno-04",
+      "tema": "metodo-diseno",
+      "conceptos": [
+        "sistemas-metodo-diseno-simple"
+      ],
+      "enunciado": "¿Cómo debe ser el primer dibujo?",
+      "correcta": "Sencillo y que funcione",
+      "distractores": [
+        "Con todos los servicios de la nube",
+        "Igual que el de Netflix",
+        "Tan completo que no haya que tocarlo después"
+      ],
+      "explicacion": "Después se mejora donde se rompe.",
+      "fuente": "https://sre.google/workbook/non-abstract-design/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-metodo-diseno-05",
+      "tema": "metodo-diseno",
+      "conceptos": [
+        "sistemas-metodo-diseno-dudas"
+      ],
+      "enunciado": "No sabes si algo aguantará. ¿Qué dices?",
+      "correcta": "Que no lo sabes y cómo lo medirías",
+      "distractores": [
+        "Que aguanta seguro",
+        "Nada, para que no se note",
+        "Que eso le toca a otro equipo"
+      ],
+      "explicacion": "Reconocer el límite y saber comprobarlo suma.",
+      "fuente": "https://sre.google/workbook/non-abstract-design/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-metodo-diseno-06",
+      "tema": "metodo-diseno",
+      "conceptos": [
+        "sistemas-metodo-diseno-insistir"
+      ],
+      "enunciado": "El entrevistador vuelve por tercera vez a los fallos. ¿Qué haces?",
+      "correcta": "Seguir por ahí",
+      "distractores": [
+        "Terminar antes tu guion",
+        "Cambiar de tema",
+        "Repetir la misma respuesta más despacio"
+      ],
+      "explicacion": "Te está diciendo qué quiere evaluar.",
+      "fuente": "https://sre.google/workbook/non-abstract-design/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-codigos-cortos-01",
+      "tema": "codigos-cortos",
+      "conceptos": [
+        "sistemas-codigos-cortos-cumple"
+      ],
+      "enunciado": "Hay 14,8 millones de códigos posibles. ¿Cuándo esperas el primer repetido al azar?",
+      "correcta": "Con unos miles",
+      "distractores": [
+        "Con 14,8 millones",
+        "Con la mitad, 7,4 millones",
+        "Nunca, si el azar es bueno"
+      ],
+      "explicacion": "Cada código nuevo puede chocar con todos los anteriores.",
+      "trampa": "La intuición dice «cuando se llene».",
+      "fuente": "https://www.postgresql.org/docs/16/sql-insert.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-codigos-cortos-02",
+      "tema": "codigos-cortos",
+      "conceptos": [
+        "sistemas-codigos-cortos-choque"
+      ],
+      "enunciado": "El `insert ... on conflict do nothing` no devuelve fila. ¿Qué haces?",
+      "correcta": "Generar otro código y repetir",
+      "distractores": [
+        "Devolver un 500",
+        "Usar el código igualmente",
+        "Borrar el enlace que ya estaba allí"
+      ],
+      "explicacion": "Significa que ese código estaba cogido.",
+      "fuente": "https://www.postgresql.org/docs/16/sql-insert.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-codigos-cortos-03",
+      "tema": "codigos-cortos",
+      "conceptos": [
+        "sistemas-codigos-cortos-carrera"
+      ],
+      "enunciado": "¿Por qué no consultar antes si el código existe?",
+      "correcta": "Otro puede colarse en medio",
+      "distractores": [
+        "Porque `select` es más lento",
+        "Porque los códigos caducan",
+        "Porque la base no permite buscar por texto"
+      ],
+      "explicacion": "La clave única decide en un solo paso.",
+      "fuente": "https://www.postgresql.org/docs/16/sql-insert.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-codigos-cortos-04",
+      "tema": "codigos-cortos",
+      "conceptos": [
+        "sistemas-codigos-cortos-contador"
+      ],
+      "enunciado": "¿Qué problema tiene usar un contador?",
+      "correcta": "El siguiente se adivina",
+      "distractores": [
+        "Se repite a menudo",
+        "Es más largo",
+        "No se puede pasar a base 62"
+      ],
+      "explicacion": "Y además revela cuántos enlaces tienes.",
+      "fuente": "https://www.postgresql.org/docs/16/sql-insert.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-codigos-cortos-05",
+      "tema": "codigos-cortos",
+      "conceptos": [
+        "sistemas-codigos-cortos-bloques"
+      ],
+      "enunciado": "¿Para qué reservar los números de mil en mil?",
+      "correcta": "Para pedir menos a la base",
+      "distractores": [
+        "Para que sean aleatorios",
+        "Para que no se acaben",
+        "Para ordenar los enlaces por servidor"
+      ],
+      "explicacion": "Cada servidor usa los suyos. Si se cae, se pierden algunos y no importa.",
+      "fuente": "https://www.postgresql.org/docs/16/sql-insert.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-codigos-cortos-06",
+      "tema": "codigos-cortos",
+      "conceptos": [
+        "sistemas-codigos-cortos-privado"
+      ],
+      "enunciado": "¿Protege un código al azar un documento privado?",
+      "correcta": "No, hacen falta permisos",
+      "distractores": [
+        "Sí, nadie lo adivina",
+        "Sí, con siete signos",
+        "No, salvo que lleve mayúsculas y cifras"
+      ],
+      "explicacion": "Los enlaces se reenvían, y quedan en historiales.",
+      "fuente": "https://www.postgresql.org/docs/16/sql-insert.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-redirigir-01",
+      "tema": "redirigir",
+      "conceptos": [
+        "sistemas-redirigir-301"
+      ],
+      "enunciado": "Usas `301` y luego cambias el destino. ¿Qué ve quien ya lo visitó?",
+      "correcta": "Seguirá yendo al antiguo",
+      "distractores": [
+        "El nuevo, al instante",
+        "Un error 404",
+        "Una pregunta para elegir entre los dos"
+      ],
+      "explicacion": "El navegador guardó la respuesta y no vuelve a preguntar.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/301",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-redirigir-02",
+      "tema": "redirigir",
+      "conceptos": [
+        "sistemas-redirigir-302"
+      ],
+      "enunciado": "Quieres contar todos los clics. ¿Qué respondes?",
+      "correcta": "`302`",
+      "distractores": [
+        "`301`",
+        "`200` con el enlace",
+        "`404` y luego el destino"
+      ],
+      "explicacion": "Con `301`, los clics repetidos no llegan.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/301",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-redirigir-03",
+      "tema": "redirigir",
+      "conceptos": [
+        "sistemas-redirigir-cola"
+      ],
+      "enunciado": "¿Dónde sumas el clic?",
+      "correcta": "Después de contestar, desde una cola",
+      "distractores": [
+        "En la base, antes de redirigir",
+        "En el navegador del usuario",
+        "En el código del enlace, como un número más"
+      ],
+      "explicacion": "Así no espera nadie, ni se bloquea siempre la misma fila.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/301",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-redirigir-04",
+      "tema": "redirigir",
+      "conceptos": [
+        "sistemas-redirigir-lecturas"
+      ],
+      "enunciado": "Hay cien lecturas por escritura y los enlaces no cambian. ¿Qué encaja?",
+      "correcta": "Una caché",
+      "distractores": [
+        "Más índices",
+        "Transacciones más largas",
+        "Una tabla distinta para cada usuario"
+      ],
+      "explicacion": "Pocos enlaces se llevan casi todos los clics.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/301",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-redirigir-05",
+      "tema": "redirigir",
+      "conceptos": [
+        "sistemas-redirigir-caida"
+      ],
+      "enunciado": "Cae la base y la caché sigue. ¿Qué funciona?",
+      "correcta": "Los enlaces ya guardados en caché",
+      "distractores": [
+        "Todo",
+        "Nada",
+        "Solo la creación de enlaces nuevos"
+      ],
+      "explicacion": "Leer importa más que crear: es un buen reparto del daño.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/301",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-redirigir-06",
+      "tema": "redirigir",
+      "conceptos": [
+        "sistemas-redirigir-abuso"
+      ],
+      "enunciado": "¿Qué no puede faltar en un acortador público?",
+      "correcta": "Una defensa contra enlaces maliciosos",
+      "distractores": [
+        "Códigos de colores",
+        "Un `301` siempre",
+        "Que el código recuerde a la dirección"
+      ],
+      "explicacion": "Oculta el destino, y por eso atrae fraudes.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/301",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-muro-01",
+      "tema": "muro",
+      "conceptos": [
+        "sistemas-muro-push"
+      ],
+      "enunciado": "En el reparto al publicar, ¿qué cuesta poco?",
+      "correcta": "Leer el muro",
+      "distractores": [
+        "Que publique una famosa",
+        "Seguir a mucha gente",
+        "Borrar una publicación de todas las listas"
+      ],
+      "explicacion": "El trabajo ya está hecho cuando abres.",
+      "fuente": "https://redis.io/docs/latest/develop/data-types/sorted-sets/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-muro-02",
+      "tema": "muro",
+      "conceptos": [
+        "sistemas-muro-famosa"
+      ],
+      "enunciado": "Una cuenta con 500.000 seguidores publica. ¿Qué pasa con el reparto al publicar?",
+      "correcta": "Medio millón de escrituras de golpe",
+      "distractores": [
+        "Una sola escritura",
+        "Nada especial",
+        "Se pierden las publicaciones de los demás"
+      ],
+      "explicacion": "Y las de los demás esperan en la cola.",
+      "fuente": "https://redis.io/docs/latest/develop/data-types/sorted-sets/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-muro-03",
+      "tema": "muro",
+      "conceptos": [
+        "sistemas-muro-mixto"
+      ],
+      "enunciado": "En el diseño mixto, ¿qué se hace con las famosas?",
+      "correcta": "Se consultan al leer",
+      "distractores": [
+        "Se reparten primero",
+        "No se muestran",
+        "Se guardan en la lista de cada seguidor dos veces"
+      ],
+      "explicacion": "Son pocas, y su lista está en caché.",
+      "fuente": "https://redis.io/docs/latest/develop/data-types/sorted-sets/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-muro-04",
+      "tema": "muro",
+      "conceptos": [
+        "sistemas-muro-ids"
+      ],
+      "enunciado": "¿Qué guardas en la lista de cada persona?",
+      "correcta": "Identificadores",
+      "distractores": [
+        "El texto entero",
+        "La foto de cada autor",
+        "Una copia de su perfil y sus seguidores"
+      ],
+      "explicacion": "Así, al corregir una publicación cambias un solo sitio.",
+      "fuente": "https://redis.io/docs/latest/develop/data-types/sorted-sets/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-muro-05",
+      "tema": "muro",
+      "conceptos": [
+        "sistemas-muro-repetir"
+      ],
+      "enunciado": "El proceso que reparte se cae y empieza otra vez. ¿Cómo evitas duplicados?",
+      "correcta": "Clave: seguidor y publicación",
+      "distractores": [
+        "Esperando un rato",
+        "Con más memoria",
+        "Borrando todas las listas antes de empezar"
+      ],
+      "explicacion": "Apuntar dos veces deja lo mismo que una.",
+      "fuente": "https://redis.io/docs/latest/develop/data-types/sorted-sets/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-muro-06",
+      "tema": "muro",
+      "conceptos": [
+        "sistemas-muro-pequeno"
+      ],
+      "enunciado": "Tu aplicación tiene 3.000 usuarios. ¿Qué muro haces?",
+      "correcta": "Una consulta con su índice",
+      "distractores": [
+        "El mixto",
+        "El de reparto al publicar",
+        "Ninguno hasta llegar al millón de usuarios"
+      ],
+      "explicacion": "Lo complejo se paga cuando hace falta.",
+      "fuente": "https://redis.io/docs/latest/develop/data-types/sorted-sets/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-paginar-01",
+      "tema": "paginar",
+      "conceptos": [
+        "sistemas-paginar-repetidos"
+      ],
+      "enunciado": "Usas `offset` y entran publicaciones nuevas. ¿Qué ve el usuario?",
+      "correcta": "Algunas repetidas",
+      "distractores": [
+        "Un error",
+        "Nada raro",
+        "Las nuevas en mitad de la página actual"
+      ],
+      "explicacion": "Todo se ha desplazado hacia abajo.",
+      "fuente": "https://use-the-index-luke.com/no-offset",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-paginar-02",
+      "tema": "paginar",
+      "conceptos": [
+        "sistemas-paginar-lento"
+      ],
+      "enunciado": "¿Por qué `offset 500000` va lento?",
+      "correcta": "Recorre las que se salta",
+      "distractores": [
+        "Ordena al azar",
+        "No admite índices nunca",
+        "Bloquea la tabla para los demás usuarios"
+      ],
+      "explicacion": "Leyó 500.020 filas para dar 20.",
+      "fuente": "https://use-the-index-luke.com/no-offset",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-paginar-03",
+      "tema": "paginar",
+      "conceptos": [
+        "sistemas-paginar-cursor"
+      ],
+      "enunciado": "¿Qué manda el cliente con un cursor?",
+      "correcta": "Por dónde iba",
+      "distractores": [
+        "El número de página",
+        "Cuántas ha visto",
+        "La lista completa de las que ya tiene"
+      ],
+      "explicacion": "El servidor sigue desde ahí con el índice.",
+      "fuente": "https://use-the-index-luke.com/no-offset",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-paginar-04",
+      "tema": "paginar",
+      "conceptos": [
+        "sistemas-paginar-empate"
+      ],
+      "enunciado": "Ordenas por fecha y dos tienen la misma. ¿Qué añades?",
+      "correcta": "El id, para desempatar",
+      "distractores": [
+        "Otra fecha",
+        "`distinct`",
+        "Un `offset` de uno por cada repetida"
+      ],
+      "explicacion": "Sin él, puedes saltarte una.",
+      "fuente": "https://use-the-index-luke.com/no-offset",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-paginar-05",
+      "tema": "paginar",
+      "conceptos": [
+        "sistemas-paginar-cede"
+      ],
+      "enunciado": "¿Qué pierdes con el cursor?",
+      "correcta": "Saltar a la página 7",
+      "distractores": [
+        "El orden",
+        "La velocidad",
+        "La posibilidad de usar un índice"
+      ],
+      "explicacion": "Solo se avanza desde donde estabas.",
+      "fuente": "https://use-the-index-luke.com/no-offset",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-paginar-06",
+      "tema": "paginar",
+      "conceptos": [
+        "sistemas-paginar-cuando"
+      ],
+      "enunciado": "Un panel con cien facturas y números de página. ¿Qué usas?",
+      "correcta": "`offset`",
+      "distractores": [
+        "Un cursor, siempre",
+        "Todo en una caché",
+        "Una cola que las vaya enviando"
+      ],
+      "explicacion": "Con pocas filas y sin prisas, es lo más simple.",
+      "fuente": "https://use-the-index-luke.com/no-offset",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-chat-orden-01",
+      "tema": "chat-orden",
+      "conceptos": [
+        "sistemas-chat-orden-id-cliente"
+      ],
+      "enunciado": "¿Quién crea el identificador que evita repetidos?",
+      "correcta": "El móvil, antes de enviar",
+      "distractores": [
+        "La base, al guardar",
+        "El que recibe",
+        "El balanceador, en cada reintento"
+      ],
+      "explicacion": "Tiene que ser el mismo en todos los reintentos.",
+      "fuente": "https://www.postgresql.org/docs/16/sql-insert.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-chat-orden-02",
+      "tema": "chat-orden",
+      "conceptos": [
+        "sistemas-chat-orden-reloj"
+      ],
+      "enunciado": "¿Por qué no ordenar por la hora del móvil?",
+      "correcta": "Cada reloj dice una cosa",
+      "distractores": [
+        "Ocupa mucho",
+        "No se puede guardar",
+        "Porque las horas no se pueden comparar en SQL"
+      ],
+      "explicacion": "El número lo pone un solo sitio.",
+      "fuente": "https://www.postgresql.org/docs/16/sql-insert.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-chat-orden-03",
+      "tema": "chat-orden",
+      "conceptos": [
+        "sistemas-chat-orden-hueco"
+      ],
+      "enunciado": "Tienes el 1 y llega el 3. ¿Qué haces?",
+      "correcta": "Guardarlo y esperar el 2",
+      "distractores": [
+        "Mostrarlo ya",
+        "Tirarlo",
+        "Cambiarle el número por el 2"
+      ],
+      "explicacion": "Y si tarda, pedir «desde el 2».",
+      "fuente": "https://www.postgresql.org/docs/16/sql-insert.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-chat-orden-04",
+      "tema": "chat-orden",
+      "conceptos": [
+        "sistemas-chat-orden-exacto"
+      ],
+      "enunciado": "¿Garantiza la red una entrega exactamente única?",
+      "correcta": "No: se reintenta y se descartan repetidos",
+      "distractores": [
+        "Sí, con WebSocket",
+        "Sí, con HTTPS",
+        "No, y por eso los chats pierden mensajes"
+      ],
+      "explicacion": "Lo que se consigue es que se vea una vez.",
+      "trampa": "Muchas herramientas prometen «exactamente una vez», con condiciones.",
+      "fuente": "https://www.postgresql.org/docs/16/sql-insert.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-chat-orden-05",
+      "tema": "chat-orden",
+      "conceptos": [
+        "sistemas-chat-orden-ambito"
+      ],
+      "enunciado": "¿Hasta dónde llega el orden en un chat?",
+      "correcta": "A cada conversación",
+      "distractores": [
+        "A todo el sistema",
+        "A cada servidor",
+        "A los mensajes enviados en el mismo minuto"
+      ],
+      "explicacion": "Es lo que se nota, y permite repartir la carga.",
+      "fuente": "https://www.postgresql.org/docs/16/sql-insert.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-chat-orden-06",
+      "tema": "chat-orden",
+      "conceptos": [
+        "sistemas-chat-orden-bloqueo"
+      ],
+      "enunciado": "¿Por qué no se repite el número con 20 envíos a la vez?",
+      "correcta": "El `update` bloquea esa fila",
+      "distractores": [
+        "Porque el azar lo evita",
+        "Porque se envían por turnos",
+        "Porque PostgreSQL solo admite una conexión"
+      ],
+      "explicacion": "Cada uno espera a que termine el anterior.",
+      "fuente": "https://www.postgresql.org/docs/16/sql-insert.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-chat-conexiones-01",
+      "tema": "chat-conexiones",
+      "conceptos": [
+        "sistemas-chat-conexiones-guardar"
+      ],
+      "enunciado": "¿Cuándo le dices «enviado» a quien escribe?",
+      "correcta": "Después de guardar",
+      "distractores": [
+        "Al recibirlo",
+        "Cuando el otro lo lee",
+        "Antes de guardar, para que parezca rápido"
+      ],
+      "explicacion": "Si cae antes de guardar, el mensaje no existe.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-chat-conexiones-02",
+      "tema": "chat-conexiones",
+      "conceptos": [
+        "sistemas-chat-conexiones-desconectado"
+      ],
+      "enunciado": "Un móvil vuelve tras dos días. ¿Qué pide?",
+      "correcta": "Lo que hay desde su último número",
+      "distractores": [
+        "Todo el historial",
+        "Solo el último mensaje",
+        "Que los demás le reenvíen lo suyo"
+      ],
+      "explicacion": "Es la misma consulta que tras un corte breve.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-chat-conexiones-03",
+      "tema": "chat-conexiones",
+      "conceptos": [
+        "sistemas-chat-conexiones-estampida"
+      ],
+      "enunciado": "Cae una pasarela con 100.000 personas. ¿Qué evita el atasco al volver?",
+      "correcta": "Esperar un rato al azar",
+      "distractores": [
+        "Reconectar todos al instante",
+        "Subir la caducidad",
+        "Guardar la conexión en la base de datos"
+      ],
+      "explicacion": "Y más tiempo en cada intento fallido.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-chat-conexiones-04",
+      "tema": "chat-conexiones",
+      "conceptos": [
+        "sistemas-chat-conexiones-leido"
+      ],
+      "enunciado": "¿Cómo guardas qué ha leído Luis?",
+      "correcta": "El último número leído",
+      "distractores": [
+        "Una marca por mensaje",
+        "Una copia de los leídos",
+        "La hora a la que abrió la aplicación"
+      ],
+      "explicacion": "Un número por persona y conversación.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-chat-conexiones-05",
+      "tema": "chat-conexiones",
+      "conceptos": [
+        "sistemas-chat-conexiones-presencia"
+      ],
+      "enunciado": "¿Cómo sabes que alguien se quedó sin cobertura?",
+      "correcta": "Deja de llegar su señal",
+      "distractores": [
+        "El móvil avisa",
+        "El otro lo comunica",
+        "El navegador envía un mensaje de despedida"
+      ],
+      "explicacion": "La señal caduca y pasa a «desconectado».",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-chat-conexiones-06",
+      "tema": "chat-conexiones",
+      "conceptos": [
+        "sistemas-chat-conexiones-sse"
+      ],
+      "enunciado": "Solo el servidor manda avisos. ¿Qué es más simple que un WebSocket?",
+      "correcta": "SSE",
+      "distractores": [
+        "Dos WebSockets",
+        "Una transacción",
+        "Un `301` a la página de los avisos"
+      ],
+      "explicacion": "Es HTTP normal, en un solo sentido.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-copiar-cambios-01",
+      "tema": "copiar-cambios",
+      "conceptos": [
+        "sistemas-copiar-cambios-orden"
+      ],
+      "enunciado": "¿Qué problema tiene copiar la orden en vez del resultado?",
+      "correcta": "`random()` puede dar otro valor",
+      "distractores": [
+        "Pesa mucho más",
+        "No se puede enviar por la red",
+        "Que las órdenes no llevan punto y coma"
+      ],
+      "explicacion": "Cada máquina la ejecuta por su cuenta y las copias se separan.",
+      "fuente": "https://www.postgresql.org/docs/16/hot-standby.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-copiar-cambios-02",
+      "tema": "copiar-cambios",
+      "conceptos": [
+        "sistemas-copiar-cambios-masivo"
+      ],
+      "enunciado": "Un `update` corto cambia 100.000 filas. ¿Qué viaja a la réplica física?",
+      "correcta": "Muchos megas de diario",
+      "distractores": [
+        "Solo la orden",
+        "Nada hasta que se lea",
+        "Una fila con el número de cambios hechos"
+      ],
+      "explicacion": "Fueron 28 MB. Por eso se hace por tandas.",
+      "fuente": "https://www.postgresql.org/docs/16/hot-standby.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-copiar-cambios-03",
+      "tema": "copiar-cambios",
+      "conceptos": [
+        "sistemas-copiar-cambios-alcanzar"
+      ],
+      "enunciado": "La réplica aplica 10.000 cambios por segundo y llegan 9.000. ¿A qué ritmo recupera el retraso?",
+      "correcta": "1.000 por segundo",
+      "distractores": [
+        "10.000 por segundo",
+        "19.000 por segundo",
+        "A ninguno: ya no se puede recuperar"
+      ],
+      "explicacion": "Solo cuenta lo que le sobra.",
+      "fuente": "https://www.postgresql.org/docs/16/hot-standby.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-copiar-cambios-04",
+      "tema": "copiar-cambios",
+      "conceptos": [
+        "sistemas-copiar-cambios-cancelada"
+      ],
+      "enunciado": "Un informe en la réplica acaba con «conflict with recovery». ¿Por qué?",
+      "correcta": "La primaria borró filas que usaba",
+      "distractores": [
+        "El informe tiene un error",
+        "La réplica está llena",
+        "Porque en una réplica no se puede leer"
+      ],
+      "explicacion": "Entre esperar y aplicar el diario, aplicó el diario.",
+      "fuente": "https://www.postgresql.org/docs/16/hot-standby.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-copiar-cambios-05",
+      "tema": "copiar-cambios",
+      "conceptos": [
+        "sistemas-copiar-cambios-logica"
+      ],
+      "enunciado": "Quieres copiar solo dos tablas a otra versión de PostgreSQL. ¿Qué usas?",
+      "correcta": "Replicación lógica",
+      "distractores": [
+        "Replicación física",
+        "Copiar el disco",
+        "Un `select` cada segundo a las dos tablas"
+      ],
+      "explicacion": "La física copia todo y pide la misma versión mayor.",
+      "fuente": "https://www.postgresql.org/docs/16/hot-standby.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-copiar-cambios-06",
+      "tema": "copiar-cambios",
+      "conceptos": [
+        "sistemas-copiar-cambios-dos-usos"
+      ],
+      "enunciado": "¿Por qué separar la réplica de informes de la de relevo?",
+      "correcta": "Un informe largo la retrasa",
+      "distractores": [
+        "Porque consumen distinta red",
+        "Por licencia",
+        "Porque una réplica solo admite un usuario"
+      ],
+      "explicacion": "La de relevo tiene que ir al día.",
+      "fuente": "https://www.postgresql.org/docs/16/hot-standby.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-quorum-01",
+      "tema": "quorum",
+      "conceptos": [
+        "sistemas-quorum-regla"
+      ],
+      "enunciado": "Con N = 5 y W = 3, ¿qué R asegura leer lo confirmado?",
+      "correcta": "3",
+      "distractores": [
+        "1",
+        "2",
+        "5, porque hay que leer de todas"
+      ],
+      "explicacion": "R + W tiene que ser mayor que 5.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-quorum-02",
+      "tema": "quorum",
+      "conceptos": [
+        "sistemas-quorum-todas"
+      ],
+      "enunciado": "¿Qué problema tiene W = N?",
+      "correcta": "Una caída impide escribir",
+      "distractores": [
+        "Se leen datos viejos",
+        "Hay más conflictos",
+        "Que las lecturas tienen que ir a todas"
+      ],
+      "explicacion": "Y siempre esperas a la más lenta.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-quorum-03",
+      "tema": "quorum",
+      "conceptos": [
+        "sistemas-quorum-por-que"
+      ],
+      "enunciado": "¿Por qué funciona R + W > N?",
+      "correcta": "Los dos grupos comparten una copia",
+      "distractores": [
+        "Porque hay más lecturas que escrituras",
+        "Porque se eligen al azar",
+        "Porque la mayoría siempre responde antes"
+      ],
+      "explicacion": "Esa copia trae el dato nuevo.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-quorum-04",
+      "tema": "quorum",
+      "conceptos": [
+        "sistemas-quorum-me-gusta"
+      ],
+      "enunciado": "Guardas «me gusta» y perder uno no importa. ¿Qué W eliges?",
+      "correcta": "1",
+      "distractores": [
+        "N",
+        "Más de la mitad",
+        "0 en lectura y N en escritura"
+      ],
+      "explicacion": "Rápido y aguanta caídas. Se decide por operación.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-quorum-05",
+      "tema": "quorum",
+      "conceptos": [
+        "sistemas-quorum-limite"
+      ],
+      "enunciado": "¿Convierte R + W > N la compra de la última taza en segura?",
+      "correcta": "No: leer y vender son dos pasos",
+      "distractores": [
+        "Sí, siempre se lee lo último",
+        "Sí, si N es impar",
+        "No, salvo que W sea igual a uno"
+      ],
+      "explicacion": "Entre leer y escribir cabe otro.",
+      "trampa": "Se confunde a menudo con una transacción.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-quorum-06",
+      "tema": "quorum",
+      "conceptos": [
+        "sistemas-quorum-caidas"
+      ],
+      "enunciado": "N = 3, W = 2, R = 2. ¿Cuántas copias pueden caer?",
+      "correcta": "Una",
+      "distractores": [
+        "Ninguna",
+        "Dos",
+        "Las tres, si vuelven antes de una hora"
+      ],
+      "explicacion": "Con dos se sigue leyendo y escribiendo.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-a-la-vez-01",
+      "tema": "a-la-vez",
+      "conceptos": [
+        "sistemas-a-la-vez-lww"
+      ],
+      "enunciado": "¿Qué hace «gana el último» con dos escrituras simultáneas?",
+      "correcta": "Tira una sin avisar",
+      "distractores": [
+        "Las junta",
+        "Rechaza las dos",
+        "Pregunta al usuario con cuál se queda"
+      ],
+      "explicacion": "Las dos se habían confirmado.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-a-la-vez-02",
+      "tema": "a-la-vez",
+      "conceptos": [
+        "sistemas-a-la-vez-reloj"
+      ],
+      "enunciado": "¿Por qué es peligroso decidir por la hora?",
+      "correcta": "Los relojes no coinciden",
+      "distractores": [
+        "La hora ocupa mucho",
+        "Porque cambia en verano",
+        "Porque dos horas no se pueden comparar"
+      ],
+      "explicacion": "Uno adelantado gana aunque escribiera antes.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-a-la-vez-03",
+      "tema": "a-la-vez",
+      "conceptos": [
+        "sistemas-a-la-vez-vector"
+      ],
+      "enunciado": "Comparas `{ x: 2 }` y `{ x: 1, y: 1 }`. ¿Qué son?",
+      "correcta": "Cambios a la vez",
+      "distractores": [
+        "El primero es más nuevo",
+        "El segundo es más nuevo",
+        "La misma versión escrita de dos formas"
+      ],
+      "explicacion": "Cada uno tiene algo que el otro no conoce.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-a-la-vez-04",
+      "tema": "a-la-vez",
+      "conceptos": [
+        "sistemas-a-la-vez-union"
+      ],
+      "enunciado": "Juntas dos carritos con la unión. ¿Qué puede pasar?",
+      "correcta": "Vuelve algo que se quitó",
+      "distractores": [
+        "Se pierde todo",
+        "Se duplica el cliente",
+        "Los precios se suman entre sí"
+      ],
+      "explicacion": "El borrado también hay que apuntarlo.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-a-la-vez-05",
+      "tema": "a-la-vez",
+      "conceptos": [
+        "sistemas-a-la-vez-vale"
+      ],
+      "enunciado": "¿Para qué dato vale «gana el último»?",
+      "correcta": "La última posición del repartidor",
+      "distractores": [
+        "El saldo de una cuenta",
+        "Las existencias",
+        "El carrito con varios dispositivos a la vez"
+      ],
+      "explicacion": "Perder una posición antigua da igual.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-a-la-vez-06",
+      "tema": "a-la-vez",
+      "conceptos": [
+        "sistemas-a-la-vez-evitar"
+      ],
+      "enunciado": "¿Cómo evitas los conflictos desde el principio?",
+      "correcta": "Un solo sitio escribe cada dato",
+      "distractores": [
+        "Más copias",
+        "Relojes más caros",
+        "Escribiendo dos veces cada cambio"
+      ],
+      "explicacion": "Es lo que da una primaria.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-reparar-copias-01",
+      "tema": "reparar-copias",
+      "conceptos": [
+        "sistemas-reparar-copias-merkle"
+      ],
+      "enunciado": "¿Para qué sirve un árbol de Merkle entre dos copias?",
+      "correcta": "Encontrar lo distinto comparando poco",
+      "distractores": [
+        "Cifrar los datos",
+        "Ordenar las filas",
+        "Guardar una copia más pequeña de las filas"
+      ],
+      "explicacion": "Con 1.024 filas bastaron 21 comparaciones.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-reparar-copias-02",
+      "tema": "reparar-copias",
+      "conceptos": [
+        "sistemas-reparar-copias-lapida"
+      ],
+      "enunciado": "¿Qué es una lápida?",
+      "correcta": "Una marca de «borrado»",
+      "distractores": [
+        "Una copia averiada",
+        "Un disco lleno",
+        "La última fila que se escribió antes de caer"
+      ],
+      "explicacion": "Sin ella, el dato viejo parece uno que falta.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-reparar-copias-03",
+      "tema": "reparar-copias",
+      "conceptos": [
+        "sistemas-reparar-copias-zombi"
+      ],
+      "enunciado": "Reaparecen clientes borrados hace un mes. ¿Qué pasó?",
+      "correcta": "Volvió una copia tras caducar las lápidas",
+      "distractores": [
+        "Alguien los registró otra vez",
+        "Falló un índice",
+        "El árbol de Merkle se construyó al revés"
+      ],
+      "explicacion": "Ya nadie recordaba que se borraron.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-reparar-copias-04",
+      "tema": "reparar-copias",
+      "conceptos": [
+        "sistemas-reparar-copias-hints"
+      ],
+      "enunciado": "¿Bastan las notas pendientes si una copia falta dos días?",
+      "correcta": "No, solo se guardan unas horas",
+      "distractores": [
+        "Sí, siempre",
+        "Sí, si hay disco",
+        "No, porque solo sirven para los borrados"
+      ],
+      "explicacion": "Después hace falta reparar comparando.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-reparar-copias-05",
+      "tema": "reparar-copias",
+      "conceptos": [
+        "sistemas-reparar-copias-lectura"
+      ],
+      "enunciado": "¿Qué deja sin arreglar la reparación al leer?",
+      "correcta": "Lo que nadie lee",
+      "distractores": [
+        "Lo más pedido",
+        "Los borrados recientes",
+        "Los datos que se acaban de escribir"
+      ],
+      "explicacion": "Por eso hace falta comparar todo cada cierto tiempo.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-reparar-copias-06",
+      "tema": "reparar-copias",
+      "conceptos": [
+        "sistemas-reparar-copias-arriba"
+      ],
+      "enunciado": "Los *hashes* de arriba de los dos árboles coinciden. ¿Qué sabes?",
+      "correcta": "Que todo es igual",
+      "distractores": [
+        "Que falta comparar la mitad",
+        "Nada",
+        "Que tienen el mismo número de filas, solo eso"
+      ],
+      "explicacion": "Una sola comparación y se acabó.",
+      "fuente": "https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-partir-01",
+      "tema": "partir",
+      "conceptos": [
+        "sistemas-partir-creciente"
+      ],
+      "enunciado": "Partes por rango con un id que crece. ¿A dónde van las altas?",
+      "correcta": "Todas al último trozo",
+      "distractores": [
+        "Repartidas",
+        "Al trozo más vacío",
+        "A todos los trozos a la vez"
+      ],
+      "explicacion": "Pagas varias máquinas y escribe una.",
+      "fuente": "https://www.mongodb.com/docs/manual/core/sharding-shard-key/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-partir-02",
+      "tema": "partir",
+      "conceptos": [
+        "sistemas-partir-hash"
+      ],
+      "enunciado": "¿Qué pierdes al partir por *hash*?",
+      "correcta": "Pedir intervalos en un solo sitio",
+      "distractores": [
+        "El reparto equilibrado",
+        "Las claves únicas",
+        "La posibilidad de añadir más máquinas"
+      ],
+      "explicacion": "Los vecinos acaban en trozos distintos.",
+      "fuente": "https://www.mongodb.com/docs/manual/core/sharding-shard-key/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-partir-03",
+      "tema": "partir",
+      "conceptos": [
+        "sistemas-partir-clave"
+      ],
+      "enunciado": "¿Qué miras primero para elegir la clave de partición?",
+      "correcta": "Las consultas más frecuentes",
+      "distractores": [
+        "El tipo de la columna",
+        "El orden alfabético",
+        "La primera columna que tenga la tabla"
+      ],
+      "explicacion": "La clave tiene que estar en ellas.",
+      "fuente": "https://www.mongodb.com/docs/manual/core/sharding-shard-key/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-partir-04",
+      "tema": "partir",
+      "conceptos": [
+        "sistemas-partir-replicas"
+      ],
+      "enunciado": "La base no da abasto con las escrituras. ¿Ayudan más réplicas?",
+      "correcta": "No: cada una las repite todas",
+      "distractores": [
+        "Sí, se reparten",
+        "Sí, si son síncronas",
+        "No, porque las réplicas no guardan datos"
+      ],
+      "explicacion": "Reparten lecturas. Para las escrituras hay que partir.",
+      "fuente": "https://www.mongodb.com/docs/manual/core/sharding-shard-key/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-partir-05",
+      "tema": "partir",
+      "conceptos": [
+        "sistemas-partir-pais"
+      ],
+      "enunciado": "¿Por qué el país es mala clave?",
+      "correcta": "Pocos valores y muy desiguales",
+      "distractores": [
+        "Porque es un texto",
+        "Porque cambia cada año",
+        "Porque no se puede calcular su *hash*"
+      ],
+      "explicacion": "Uno solo puede llevarse la mitad.",
+      "fuente": "https://www.mongodb.com/docs/manual/core/sharding-shard-key/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-partir-06",
+      "tema": "partir",
+      "conceptos": [
+        "sistemas-partir-antes"
+      ],
+      "enunciado": "¿Qué pruebas antes de partir?",
+      "correcta": "Índices, archivar y una máquina mayor",
+      "distractores": [
+        "Partir en dos y ver",
+        "Cambiar de lenguaje",
+        "Quitar las claves foráneas de las tablas"
+      ],
+      "explicacion": "Partir complica uniones y transacciones para siempre.",
+      "fuente": "https://www.mongodb.com/docs/manual/core/sharding-shard-key/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-buscar-fuera-01",
+      "tema": "buscar-fuera",
+      "conceptos": [
+        "sistemas-buscar-fuera-todos"
+      ],
+      "enunciado": "Partes por cliente y buscas por correo. ¿A cuántos trozos preguntas?",
+      "correcta": "A todos",
+      "distractores": [
+        "A uno",
+        "A la mitad",
+        "A ninguno: da un error de sintaxis"
+      ],
+      "explicacion": "El correo no dice en qué trozo está.",
+      "fuente": "https://www.postgresql.org/docs/16/ddl-partitioning.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-buscar-fuera-02",
+      "tema": "buscar-fuera",
+      "conceptos": [
+        "sistemas-buscar-fuera-global"
+      ],
+      "enunciado": "¿Qué encarece un índice global?",
+      "correcta": "Las escrituras",
+      "distractores": [
+        "Las búsquedas",
+        "Los borrados solamente",
+        "Las lecturas por la clave de partición"
+      ],
+      "explicacion": "Cada cambio toca el dato y el índice, en sitios distintos.",
+      "fuente": "https://www.postgresql.org/docs/16/ddl-partitioning.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-buscar-fuera-03",
+      "tema": "buscar-fuera",
+      "conceptos": [
+        "sistemas-buscar-fuera-local"
+      ],
+      "enunciado": "¿Cuándo conviene un índice local?",
+      "correcta": "Se escribe mucho y se busca poco",
+      "distractores": [
+        "Se busca mucho por ese campo",
+        "Siempre",
+        "Cuando hay cien trozos o más"
+      ],
+      "explicacion": "Escribir toca un solo trozo.",
+      "fuente": "https://www.postgresql.org/docs/16/ddl-partitioning.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-buscar-fuera-04",
+      "tema": "buscar-fuera",
+      "conceptos": [
+        "sistemas-buscar-fuera-unico"
+      ],
+      "enunciado": "En PostgreSQL, tabla partida por fecha. ¿Puede ser único solo `id`?",
+      "correcta": "No, falta la fecha",
+      "distractores": [
+        "Sí, siempre",
+        "Sí, con un índice más",
+        "No, los `id` no admiten índices únicos"
+      ],
+      "explicacion": "Cada partición vigila solo lo suyo.",
+      "fuente": "https://www.postgresql.org/docs/16/ddl-partitioning.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-buscar-fuera-05",
+      "tema": "buscar-fuera",
+      "conceptos": [
+        "sistemas-buscar-fuera-numero"
+      ],
+      "enunciado": "¿Qué ganas con un pedido llamado `C507-8812`?",
+      "correcta": "Sabes en qué trozo buscar",
+      "distractores": [
+        "Es más bonito",
+        "Que no se repita",
+        "Que nadie pueda adivinar el siguiente"
+      ],
+      "explicacion": "El número ya lleva la clave de partición.",
+      "fuente": "https://www.postgresql.org/docs/16/ddl-partitioning.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-buscar-fuera-06",
+      "tema": "buscar-fuera",
+      "conceptos": [
+        "sistemas-buscar-fuera-nochevieja"
+      ],
+      "enunciado": "El 1 de enero fallan todas las altas de una tabla partida por año. ¿Por qué?",
+      "correcta": "Falta la partición nueva",
+      "distractores": [
+        "El reloj se atrasó",
+        "Se llenó el disco",
+        "El índice del año anterior ha caducado"
+      ],
+      "explicacion": "Hay que crearla antes, con una tarea programada.",
+      "fuente": "https://www.postgresql.org/docs/16/ddl-partitioning.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-mover-partes-01",
+      "tema": "mover-partes",
+      "conceptos": [
+        "sistemas-mover-partes-muchos"
+      ],
+      "enunciado": "¿Por qué muchos más trozos que máquinas?",
+      "correcta": "Para repartirlos al crecer",
+      "distractores": [
+        "Para gastar menos disco",
+        "Porque es más rápido leer",
+        "Para que cada cliente tenga el suyo"
+      ],
+      "explicacion": "Se mueven trozos enteros, unos pocos de cada máquina.",
+      "fuente": "https://www.mongodb.com/docs/manual/core/sharding-reshard-a-collection/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-mover-partes-02",
+      "tema": "mover-partes",
+      "conceptos": [
+        "sistemas-mover-partes-cuanto"
+      ],
+      "enunciado": "De cuatro máquinas a cinco, ¿qué parte de los datos se mueve si se hace bien?",
+      "correcta": "Una quinta parte",
+      "distractores": [
+        "Todos",
+        "La mitad",
+        "Ninguna: solo van los datos nuevos"
+      ],
+      "explicacion": "La que le toca a la nueva.",
+      "fuente": "https://www.mongodb.com/docs/manual/core/sharding-reshard-a-collection/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-mover-partes-03",
+      "tema": "mover-partes",
+      "conceptos": [
+        "sistemas-mover-partes-momento"
+      ],
+      "enunciado": "¿Cuándo se mueven los trozos?",
+      "correcta": "Con margen, antes del tope",
+      "distractores": [
+        "Al 95 %",
+        "Cuando ya no se puede escribir",
+        "En el pico, para notar antes la mejora"
+      ],
+      "explicacion": "Copiar también carga a las máquinas.",
+      "fuente": "https://www.mongodb.com/docs/manual/core/sharding-reshard-a-collection/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-mover-partes-04",
+      "tema": "mover-partes",
+      "conceptos": [
+        "sistemas-mover-partes-moved"
+      ],
+      "enunciado": "Un cliente de Redis Cluster recibe `MOVED`. ¿Qué significa?",
+      "correcta": "Esa clave está en otra máquina",
+      "distractores": [
+        "La clave se borró",
+        "Hay que esperar",
+        "El servidor ha cambiado de versión"
+      ],
+      "explicacion": "Actualiza su tabla y repite la petición.",
+      "fuente": "https://www.mongodb.com/docs/manual/core/sharding-reshard-a-collection/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-mover-partes-05",
+      "tema": "mover-partes",
+      "conceptos": [
+        "sistemas-mover-partes-detach"
+      ],
+      "enunciado": "¿Cómo tiras un año entero de una tabla partida por fecha?",
+      "correcta": "Separando su partición",
+      "distractores": [
+        "Con `delete`",
+        "Con `update`",
+        "Creando de nuevo la tabla completa"
+      ],
+      "explicacion": "1,3 ms frente a 97, y sin nada que limpiar.",
+      "fuente": "https://www.mongodb.com/docs/manual/core/sharding-reshard-a-collection/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-mover-partes-06",
+      "tema": "mover-partes",
+      "conceptos": [
+        "sistemas-mover-partes-automatico"
+      ],
+      "enunciado": "¿Qué riesgo tiene mover trozos de forma automática?",
+      "correcta": "Cargar más a un sistema que ya sufre",
+      "distractores": [
+        "Que se dupliquen los clientes",
+        "Ninguno",
+        "Que las claves cambien de nombre al moverse"
+      ],
+      "explicacion": "Una máquina lenta parece muerta, y el traslado frena a las demás.",
+      "fuente": "https://www.mongodb.com/docs/manual/core/sharding-reshard-a-collection/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-tope-01",
+      "tema": "cola-tope",
+      "conceptos": [
+        "sistemas-cola-tope-siempre"
+      ],
+      "enunciado": "Entran 120 por segundo siempre y salen 100. ¿Qué consigue una cola diez veces mayor?",
+      "correcta": "Más espera y las mismas pérdidas",
+      "distractores": [
+        "Que no se pierda nada",
+        "Más capacidad",
+        "Que cada mensaje se procese más deprisa"
+      ],
+      "explicacion": "Se llena igual. Una cola absorbe ráfagas, no falta de capacidad.",
+      "fuente": "https://www.rabbitmq.com/docs/maxlength",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-tope-02",
+      "tema": "cola-tope",
+      "conceptos": [
+        "sistemas-cola-tope-little"
+      ],
+      "enunciado": "Hay 600 mensajes y salen 50 por segundo. ¿Cuánto espera el último?",
+      "correcta": "12 segundos",
+      "distractores": [
+        "50 segundos",
+        "1,2 segundos",
+        "600 segundos"
+      ],
+      "explicacion": "600 / 50. Es la ley de Little.",
+      "fuente": "https://www.rabbitmq.com/docs/maxlength",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-tope-03",
+      "tema": "cola-tope",
+      "conceptos": [
+        "sistemas-cola-tope-tope"
+      ],
+      "enunciado": "Prometes atender en 3 segundos y sacas 40 por segundo. ¿Qué tope pones?",
+      "correcta": "120",
+      "distractores": [
+        "40",
+        "13",
+        "El máximo que quepa en memoria"
+      ],
+      "explicacion": "3 × 40. El tope sale de la promesa.",
+      "fuente": "https://www.rabbitmq.com/docs/maxlength",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-tope-04",
+      "tema": "cola-tope",
+      "conceptos": [
+        "sistemas-cola-tope-rafaga"
+      ],
+      "enunciado": "Una ráfaga de 10 s mete 150 por segundo y salen 100. ¿Cuántos se acumulan?",
+      "correcta": "500",
+      "distractores": [
+        "1.500",
+        "1.000",
+        "50, los que sobran en un segundo"
+      ],
+      "explicacion": "Sobran 50 por segundo durante 10.",
+      "fuente": "https://www.rabbitmq.com/docs/maxlength",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-tope-05",
+      "tema": "cola-tope",
+      "conceptos": [
+        "sistemas-cola-tope-confirmar"
+      ],
+      "enunciado": "¿Cómo sabe quien publica que la cola lo rechazó?",
+      "correcta": "Pidiendo confirmación",
+      "distractores": [
+        "Siempre salta una excepción",
+        "Leyendo la cola",
+        "No puede saberlo de ninguna manera"
+      ],
+      "explicacion": "Sin confirmación se pierde en silencio.",
+      "fuente": "https://www.rabbitmq.com/docs/maxlength",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-tope-06",
+      "tema": "cola-tope",
+      "conceptos": [
+        "sistemas-cola-tope-viejo"
+      ],
+      "enunciado": "¿Para qué dato vale tirar el más viejo cuando se llena?",
+      "correcta": "La posición de un repartidor",
+      "distractores": [
+        "Un pedido pagado",
+        "Una factura",
+        "La baja de un cliente que lo ha pedido"
+      ],
+      "explicacion": "La posición nueva sustituye a la vieja.",
+      "fuente": "https://www.rabbitmq.com/docs/maxlength",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-edad-01",
+      "tema": "cola-edad",
+      "conceptos": [
+        "sistemas-cola-edad-alarma"
+      ],
+      "enunciado": "Prometes el correo en cinco minutos. ¿Qué vigilas?",
+      "correcta": "La edad del más antiguo",
+      "distractores": [
+        "El número de mensajes",
+        "La memoria de la cola",
+        "Cuántos correos salieron ayer"
+      ],
+      "explicacion": "Se compara directamente con el plazo.",
+      "fuente": "https://www.rabbitmq.com/docs/ttl",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-edad-02",
+      "tema": "cola-edad",
+      "conceptos": [
+        "sistemas-cola-edad-drenar"
+      ],
+      "enunciado": "Hay 12.000 pendientes, salen 100 por segundo y llegan 60. ¿Cuánto tarda en vaciarse?",
+      "correcta": "5 minutos",
+      "distractores": [
+        "2 minutos",
+        "75 segundos",
+        "No se vaciará nunca"
+      ],
+      "explicacion": "12.000 / 40 = 300 segundos.",
+      "trampa": "Dividir entre 100 da 2 minutos: olvida lo que sigue llegando.",
+      "fuente": "https://www.rabbitmq.com/docs/ttl",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-edad-03",
+      "tema": "cola-edad",
+      "conceptos": [
+        "sistemas-cola-edad-parado"
+      ],
+      "enunciado": "Hay 3 mensajes y el más antiguo tiene dos horas. ¿Qué pasa?",
+      "correcta": "El consumidor está parado",
+      "distractores": [
+        "Todo va bien",
+        "Hay demasiada carga",
+        "La cola ha alcanzado su tope"
+      ],
+      "explicacion": "El número pequeño engaña.",
+      "fuente": "https://www.rabbitmq.com/docs/ttl",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-edad-04",
+      "tema": "cola-edad",
+      "conceptos": [
+        "sistemas-cola-edad-caduca"
+      ],
+      "enunciado": "Un código para entrar caducó en la cola. ¿Qué hace el consumidor?",
+      "correcta": "Descartarlo",
+      "distractores": [
+        "Mandarlo igual",
+        "Devolverlo a la cola",
+        "Mandarlo dos veces para asegurar"
+      ],
+      "explicacion": "Es trabajo que ya no sirve y retrasa a lo demás.",
+      "fuente": "https://www.rabbitmq.com/docs/ttl",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-edad-05",
+      "tema": "cola-edad",
+      "conceptos": [
+        "sistemas-cola-edad-no-caduca"
+      ],
+      "enunciado": "¿Qué mensaje no debería caducar?",
+      "correcta": "Una factura",
+      "distractores": [
+        "Un código de un solo uso",
+        "La posición de un coche",
+        "El aviso «alguien está escribiendo…»"
+      ],
+      "explicacion": "Aunque llegue tarde, hay que mandarla.",
+      "fuente": "https://www.rabbitmq.com/docs/ttl",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-edad-06",
+      "tema": "cola-edad",
+      "conceptos": [
+        "sistemas-cola-edad-negativo"
+      ],
+      "enunciado": "Salen 100 por segundo y llegan 110. ¿Cuándo se vacía?",
+      "correcta": "Nunca, a este ritmo",
+      "distractores": [
+        "En 10 segundos",
+        "Cuando llegue a su tope",
+        "En cuanto se reinicie el consumidor"
+      ],
+      "explicacion": "Crece 10 por segundo. Hay que sacar más o aceptar menos.",
+      "fuente": "https://www.rabbitmq.com/docs/ttl",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-carriles-01",
+      "tema": "cola-carriles",
+      "conceptos": [
+        "sistemas-cola-carriles-separar"
+      ],
+      "enunciado": "Avisos rápidos e informes lentos comparten cola. ¿Qué haces?",
+      "correcta": "Una cola para cada clase",
+      "distractores": [
+        "Una cola mayor",
+        "Quitar los avisos",
+        "Ordenarlos por orden alfabético"
+      ],
+      "explicacion": "Con los mismos trabajadores, el p99 pasó de 1,4 s a 14 ms.",
+      "fuente": "https://www.rabbitmq.com/docs/consumer-prefetch",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-carriles-02",
+      "tema": "cola-carriles",
+      "conceptos": [
+        "sistemas-cola-carriles-prefetch"
+      ],
+      "enunciado": "¿Qué es el prefetch?",
+      "correcta": "Cuántos mensajes se entregan por adelantado",
+      "distractores": [
+        "El tope de la cola",
+        "El número de reintentos",
+        "El tiempo máximo para hacer un trabajo"
+      ],
+      "explicacion": "Con 250, un consumidor puede acapararlos todos.",
+      "fuente": "https://www.rabbitmq.com/docs/consumer-prefetch",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-carriles-03",
+      "tema": "cola-carriles",
+      "conceptos": [
+        "sistemas-cola-carriles-largo"
+      ],
+      "enunciado": "Trabajos de un minuto y varios consumidores. ¿Qué prefetch eliges?",
+      "correcta": "1 o muy pocos",
+      "distractores": [
+        "250",
+        "El tamaño de la cola",
+        "Uno por cada mensaje que haya en espera"
+      ],
+      "explicacion": "Así cada uno pide al acabar y nadie acapara.",
+      "fuente": "https://www.rabbitmq.com/docs/consumer-prefetch",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-carriles-04",
+      "tema": "cola-carriles",
+      "conceptos": [
+        "sistemas-cola-carriles-hambre"
+      ],
+      "enunciado": "¿Qué riesgo tienen las prioridades?",
+      "correcta": "Que lo poco urgente no salga nunca",
+      "distractores": [
+        "Que la cola se borre",
+        "Que falle el orden alfabético",
+        "Que lo urgente se haga dos veces"
+      ],
+      "explicacion": "Si siempre llega algo urgente, lo demás espera sin fin.",
+      "fuente": "https://www.rabbitmq.com/docs/consumer-prefetch",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-carriles-05",
+      "tema": "cola-carriles",
+      "conceptos": [
+        "sistemas-cola-carriles-coste"
+      ],
+      "enunciado": "¿Qué cuesta separar en dos colas?",
+      "correcta": "Trabajadores parados a ratos",
+      "distractores": [
+        "El doble de mensajes",
+        "Se pierde el orden de llegada en cada cola",
+        "Nada: siempre conviene tener más colas"
+      ],
+      "explicacion": "El de informes no ayuda cuando no hay informes.",
+      "fuente": "https://www.rabbitmq.com/docs/consumer-prefetch",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-cola-carriles-06",
+      "tema": "cola-carriles",
+      "conceptos": [
+        "sistemas-cola-carriles-cliente"
+      ],
+      "enunciado": "Un cliente manda un millón de mensajes y los demás esperan. ¿Qué ayuda?",
+      "correcta": "Separar su trabajo del resto",
+      "distractores": [
+        "Una cola mayor",
+        "Bajar los reintentos",
+        "Borrar los mensajes de los demás"
+      ],
+      "explicacion": "Es el mismo problema: uno tapa a los otros.",
+      "fuente": "https://www.rabbitmq.com/docs/consumer-prefetch",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-entrega-01",
+      "tema": "entrega",
+      "conceptos": [
+        "sistemas-entrega-antes"
+      ],
+      "enunciado": "Avisas «hecho» antes de trabajar y te caes. ¿Qué pasa?",
+      "correcta": "Se pierde el mensaje",
+      "distractores": [
+        "Se repite",
+        "Nada",
+        "La cola lo guarda por si acaso"
+      ],
+      "explicacion": "La cola ya lo había borrado.",
+      "fuente": "https://www.rabbitmq.com/docs/confirms",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-entrega-02",
+      "tema": "entrega",
+      "conceptos": [
+        "sistemas-entrega-despues"
+      ],
+      "enunciado": "Avisas después de trabajar y te caes justo antes. ¿Qué pasa?",
+      "correcta": "Se hace dos veces",
+      "distractores": [
+        "Se pierde",
+        "Nada",
+        "La cola deshace el trabajo que hiciste"
+      ],
+      "explicacion": "La cola no sabe que terminaste.",
+      "fuente": "https://www.rabbitmq.com/docs/confirms",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-entrega-03",
+      "tema": "entrega",
+      "conceptos": [
+        "sistemas-entrega-mismo"
+      ],
+      "enunciado": "¿Dónde apuntas que un mensaje ya está hecho?",
+      "correcta": "En la misma transacción que el trabajo",
+      "distractores": [
+        "En memoria",
+        "En otra base",
+        "En un archivo del servidor, al terminar"
+      ],
+      "explicacion": "Si van aparte, cabe una caída entre los dos.",
+      "fuente": "https://www.rabbitmq.com/docs/confirms",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-entrega-04",
+      "tema": "entrega",
+      "conceptos": [
+        "sistemas-entrega-lento"
+      ],
+      "enunciado": "Un trabajo dura más que el plazo de la cola. ¿Qué ocurre?",
+      "correcta": "Otro consumidor lo hace a la vez",
+      "distractores": [
+        "La cola espera",
+        "Se borra",
+        "El primero se para en cuanto vence"
+      ],
+      "explicacion": "Lento no es muerto, pero desde fuera se ven igual.",
+      "fuente": "https://www.rabbitmq.com/docs/confirms",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-entrega-05",
+      "tema": "entrega",
+      "conceptos": [
+        "sistemas-entrega-exacta"
+      ],
+      "enunciado": "¿Qué se puede conseguir de «exactamente una vez»?",
+      "correcta": "Que el efecto ocurra una vez",
+      "distractores": [
+        "Que el mensaje viaje una vez",
+        "Nada",
+        "Que ningún programa se caiga nunca"
+      ],
+      "explicacion": "Llega varias veces y tu programa reconoce lo repetido.",
+      "fuente": "https://www.rabbitmq.com/docs/confirms",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-entrega-06",
+      "tema": "entrega",
+      "conceptos": [
+        "sistemas-entrega-elegir"
+      ],
+      "enunciado": "Perder pedidos no es aceptable. ¿Cuándo avisas?",
+      "correcta": "Al terminar, aguantando repetidos",
+      "distractores": [
+        "Al recibirlo",
+        "Al terminar, sin más",
+        "No avisas, y así la cola nunca lo borra"
+      ],
+      "explicacion": "Al menos una vez, más idempotencia.",
+      "fuente": "https://www.rabbitmq.com/docs/confirms",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-apartados-01",
+      "tema": "apartados",
+      "conceptos": [
+        "sistemas-apartados-veneno"
+      ],
+      "enunciado": "¿Qué es un mensaje envenenado?",
+      "correcta": "Uno que falla siempre",
+      "distractores": [
+        "Uno con virus",
+        "Uno muy grande",
+        "Uno que ha llegado dos veces seguidas"
+      ],
+      "explicacion": "Sin límite de intentos da vueltas sin parar.",
+      "fuente": "https://www.rabbitmq.com/docs/quorum-queues",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-apartados-02",
+      "tema": "apartados",
+      "conceptos": [
+        "sistemas-apartados-nack"
+      ],
+      "enunciado": "RabbitMQ 4.4 con límite 3 y `basicNack` reencolando. ¿Qué pasa?",
+      "correcta": "Se repite sin fin",
+      "distractores": [
+        "Se aparta al cuarto",
+        "Se borra",
+        "Da error al declarar la cola con límite"
+      ],
+      "explicacion": "Desde la 4.3 `nack` no cuenta para el límite; `reject` sí.",
+      "fuente": "https://www.rabbitmq.com/docs/quorum-queues",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-apartados-03",
+      "tema": "apartados",
+      "conceptos": [
+        "sistemas-apartados-definitivo"
+      ],
+      "enunciado": "A un mensaje le falta un campo obligatorio. ¿Qué haces?",
+      "correcta": "Apartarlo a la primera",
+      "distractores": [
+        "Reintentar con espera",
+        "Reintentar 20 veces",
+        "Inventar un valor para que pueda pasar"
+      ],
+      "explicacion": "Repetirlo no hace aparecer el campo.",
+      "fuente": "https://www.rabbitmq.com/docs/quorum-queues",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-apartados-04",
+      "tema": "apartados",
+      "conceptos": [
+        "sistemas-apartados-de-paso"
+      ],
+      "enunciado": "La base no contesta. ¿Cómo reintentas?",
+      "correcta": "Con esperas cada vez mayores",
+      "distractores": [
+        "Al instante, tres veces",
+        "Nunca",
+        "Apartando todos los mensajes de la cola"
+      ],
+      "explicacion": "Tres intentos en un segundo apartarían pedidos buenos.",
+      "fuente": "https://www.rabbitmq.com/docs/quorum-queues",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-apartados-05",
+      "tema": "apartados",
+      "conceptos": [
+        "sistemas-apartados-mirar"
+      ],
+      "enunciado": "¿Qué necesita una cola de apartados para servir?",
+      "correcta": "Una alarma y alguien que la mire",
+      "distractores": [
+        "Más memoria",
+        "Vaciarse sola cada noche",
+        "Un consumidor que borre lo que llega"
+      ],
+      "explicacion": "Sin eso es una papelera.",
+      "fuente": "https://www.rabbitmq.com/docs/quorum-queues",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-apartados-06",
+      "tema": "apartados",
+      "conceptos": [
+        "sistemas-apartados-devolver"
+      ],
+      "enunciado": "¿Qué haces antes de devolver los apartados?",
+      "correcta": "Arreglar la causa",
+      "distractores": [
+        "Vaciar la cola principal",
+        "Reiniciar",
+        "Subir el límite de intentos a mil"
+      ],
+      "explicacion": "Si no, vuelven a caer.",
+      "fuente": "https://www.rabbitmq.com/docs/quorum-queues",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-bandeja-salida-01",
+      "tema": "bandeja-salida",
+      "conceptos": [
+        "sistemas-bandeja-salida-dos"
+      ],
+      "enunciado": "Guardas en la base y publicas en la cola. ¿Qué falla?",
+      "correcta": "Una caída entre las dos cosas",
+      "distractores": [
+        "Nada",
+        "Que es lento",
+        "Que la cola no admite números de pedido"
+      ],
+      "explicacion": "Queda hecha una y no la otra.",
+      "fuente": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-bandeja-salida-02",
+      "tema": "bandeja-salida",
+      "conceptos": [
+        "sistemas-bandeja-salida-transaccional"
+      ],
+      "enunciado": "¿Arregla `@Transactional` ese problema?",
+      "correcta": "No, la cola no participa",
+      "distractores": [
+        "Sí",
+        "Sí, si es la primera línea",
+        "No, porque solo sirve para leer"
+      ],
+      "explicacion": "La transacción es de la base de datos.",
+      "fuente": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-bandeja-salida-03",
+      "tema": "bandeja-salida",
+      "conceptos": [
+        "sistemas-bandeja-salida-tabla"
+      ],
+      "enunciado": "¿Dónde se guarda el aviso con una bandeja de salida?",
+      "correcta": "En la misma base que el pedido",
+      "distractores": [
+        "En la cola",
+        "En un archivo",
+        "En la memoria del programa que lo envía"
+      ],
+      "explicacion": "Así las dos filas van en una transacción.",
+      "fuente": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-bandeja-salida-04",
+      "tema": "bandeja-salida",
+      "conceptos": [
+        "sistemas-bandeja-salida-skip"
+      ],
+      "enunciado": "¿Para qué sirve `skip locked`?",
+      "correcta": "Dos repartidores no cogen lo mismo",
+      "distractores": [
+        "Para ir sin transacción",
+        "Para borrar lo enviado",
+        "Para que las filas salgan ordenadas"
+      ],
+      "explicacion": "Cada uno se salta lo que el otro tiene cogido.",
+      "fuente": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-bandeja-salida-05",
+      "tema": "bandeja-salida",
+      "conceptos": [
+        "sistemas-bandeja-salida-repetido"
+      ],
+      "enunciado": "¿Puede la bandeja de salida mandar un aviso dos veces?",
+      "correcta": "Sí, si cae antes de marcarlo",
+      "distractores": [
+        "No, nunca",
+        "Solo si hay dos bases",
+        "No, porque la cola descarta los repetidos"
+      ],
+      "explicacion": "Quien recibe tiene que aguantar repetidos.",
+      "fuente": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-bandeja-salida-06",
+      "tema": "bandeja-salida",
+      "conceptos": [
+        "sistemas-bandeja-salida-hueco"
+      ],
+      "enunciado": "Los avisos van 1, 3, 4. ¿Se perdió el 2?",
+      "correcta": "No: su transacción se deshizo",
+      "distractores": [
+        "Sí, hay que reenviarlo",
+        "Sí, falló la cola",
+        "No: lo tiene guardado el otro repartidor"
+      ],
+      "explicacion": "El número se gasta aunque no quede fila.",
+      "fuente": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-registro-01",
+      "tema": "registro",
+      "conceptos": [
+        "sistemas-registro-queda"
+      ],
+      "enunciado": "¿Qué pasa con un mensaje de Kafka tras leerlo?",
+      "correcta": "Sigue ahí hasta que vence el plazo",
+      "distractores": [
+        "Se borra",
+        "Pasa a otra cola",
+        "Se marca y ya nadie más puede leerlo"
+      ],
+      "explicacion": "Lo que avanza es el marcador del lector.",
+      "fuente": "https://kafka.apache.org/documentation/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-registro-02",
+      "tema": "registro",
+      "conceptos": [
+        "sistemas-registro-orden"
+      ],
+      "enunciado": "¿Dónde garantiza Kafka el orden?",
+      "correcta": "Dentro de una partición",
+      "distractores": [
+        "En todo el tema",
+        "En ningún sitio",
+        "Entre dos particiones del mismo grupo"
+      ],
+      "explicacion": "Entre particiones no hay orden.",
+      "fuente": "https://kafka.apache.org/documentation/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-registro-03",
+      "tema": "registro",
+      "conceptos": [
+        "sistemas-registro-clave"
+      ],
+      "enunciado": "«Creado» y «cancelado» de un pedido deben ir en orden. ¿Qué clave usas?",
+      "correcta": "El número de pedido",
+      "distractores": [
+        "La hora",
+        "Ninguna",
+        "El tipo de mensaje: creado o cancelado"
+      ],
+      "explicacion": "Misma clave, misma partición.",
+      "fuente": "https://kafka.apache.org/documentation/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-registro-04",
+      "tema": "registro",
+      "conceptos": [
+        "sistemas-registro-releer"
+      ],
+      "enunciado": "Un informe se calculó mal toda la semana. ¿Qué permite un registro?",
+      "correcta": "Volver a leer desde el lunes",
+      "distractores": [
+        "Nada, ya se leyó",
+        "Pedir los mensajes por correo",
+        "Cambiar los mensajes que ya están escritos"
+      ],
+      "explicacion": "Se mueve el marcador hacia atrás.",
+      "fuente": "https://kafka.apache.org/documentation/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-registro-05",
+      "tema": "registro",
+      "conceptos": [
+        "sistemas-registro-plazo"
+      ],
+      "enunciado": "Un lector lleva parado más que el plazo de conservación. ¿Qué pasa?",
+      "correcta": "Pierde mensajes sin leer",
+      "distractores": [
+        "Kafka le espera",
+        "Los lee otro grupo por él",
+        "Los mensajes se guardan en otra partición"
+      ],
+      "explicacion": "Se borran los haya leído alguien o no.",
+      "fuente": "https://kafka.apache.org/documentation/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-registro-06",
+      "tema": "registro",
+      "conceptos": [
+        "sistemas-registro-otro"
+      ],
+      "enunciado": "Un equipo nuevo quiere los mismos mensajes. ¿Qué hace en Kafka?",
+      "correcta": "Leer con otro grupo",
+      "distractores": [
+        "Pedir que se envíen dos veces",
+        "Quitárselos al primero",
+        "Esperar a que el primer grupo termine"
+      ],
+      "explicacion": "Cada grupo lleva su propio marcador.",
+      "fuente": "https://kafka.apache.org/documentation/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-grupos-01",
+      "tema": "grupos",
+      "conceptos": [
+        "sistemas-grupos-sobran"
+      ],
+      "enunciado": "Hay 6 particiones y 8 lectores en un grupo. ¿Cuántos trabajan?",
+      "correcta": "6",
+      "distractores": [
+        "8",
+        "2",
+        "14"
+      ],
+      "explicacion": "Cada partición la lee uno solo.",
+      "fuente": "https://kafka.apache.org/documentation/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-grupos-02",
+      "tema": "grupos",
+      "conceptos": [
+        "sistemas-grupos-guardar"
+      ],
+      "enunciado": "Guardas el marcador al recibir el lote y te caes a la mitad. ¿Qué pasa?",
+      "correcta": "Se pierde el resto del lote",
+      "distractores": [
+        "Se repite el lote",
+        "Nada",
+        "Otro lector retoma justo en ese mensaje"
+      ],
+      "explicacion": "El marcador ya decía que estaba hecho.",
+      "fuente": "https://kafka.apache.org/documentation/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-grupos-03",
+      "tema": "grupos",
+      "conceptos": [
+        "sistemas-grupos-cuantas"
+      ],
+      "enunciado": "Entran 4.000 por segundo y cada lector hace 250. ¿Cuántas particiones como mínimo?",
+      "correcta": "16",
+      "distractores": [
+        "4",
+        "250",
+        "4.000"
+      ],
+      "explicacion": "4.000 / 250, y conviene dejar margen.",
+      "fuente": "https://kafka.apache.org/documentation/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-grupos-04",
+      "tema": "grupos",
+      "conceptos": [
+        "sistemas-grupos-anadir"
+      ],
+      "enunciado": "¿Qué efecto tiene añadir particiones a un tema con claves?",
+      "correcta": "Muchas claves cambian de partición",
+      "distractores": [
+        "Se borran los mensajes",
+        "Ninguno",
+        "Los mensajes viejos se reparten de nuevo"
+      ],
+      "explicacion": "Durante un rato no hay orden para esas claves.",
+      "fuente": "https://kafka.apache.org/documentation/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-grupos-05",
+      "tema": "grupos",
+      "conceptos": [
+        "sistemas-grupos-no-mejora"
+      ],
+      "enunciado": "Hay retraso, añades lectores y todo sigue igual. ¿Qué miras?",
+      "correcta": "Si ya hay uno por partición",
+      "distractores": [
+        "La versión de Java",
+        "El nombre del grupo",
+        "Si los mensajes llevan la hora correcta"
+      ],
+      "explicacion": "El tope de lectores es el número de particiones.",
+      "fuente": "https://kafka.apache.org/documentation/",
+      "verificada": true
+    },
+    {
+      "id": "sistemas-grupos-06",
+      "tema": "grupos",
+      "conceptos": [
+        "sistemas-grupos-elegir"
+      ],
+      "enunciado": "Mandar correos, una vez cada uno y con reintentos. ¿Qué encaja mejor?",
+      "correcta": "Una cola",
+      "distractores": [
+        "Un registro",
+        "Las dos a la vez",
+        "Una réplica de la base de datos"
+      ],
+      "explicacion": "Nadie más los necesita ni hay que releerlos.",
+      "fuente": "https://kafka.apache.org/documentation/",
+      "verificada": true
+    }
+  ]
+}

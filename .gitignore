@@ -1,0 +1,11 @@
+# Ajustes de este equipo
+.claude/
+.vscode/
+
+# Lo que Blender vuelve a generar
+blender/*.blend1
+blender/intro/
+__pycache__/
+
+node_modules/
+*.log

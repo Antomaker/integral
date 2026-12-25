@@ -1,0 +1,8 @@
+{
+  "baratosDeUnaCategoria": "va directa",
+  "porCodigo": "va directa",
+  "porTalla": "va directa",
+  "productos": 3000,
+  "tresIndicesComoMaximo": true,
+  "codigoRepetido": "rechazado"
+}

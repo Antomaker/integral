@@ -1,0 +1,31 @@
+{
+  "titulo": "El archivo automático",
+  "pasos": [
+    {
+      "titulo": "Sin índice",
+      "texto": "Piden los pedidos del cliente 42. El robot no sabe dónde están, así que **abre todas las cajas**. Encuentra dos y ha perdido el tiempo con las demás.",
+      "rotulos": { "r-robot": "Seq Scan", "r-estantes": "pedidos" }
+    },
+    {
+      "titulo": "Con índice",
+      "texto": "El fichero guarda los números de cliente en orden. El robot elige rama tres veces, lee las direcciones y va **directo a las dos cajas**.",
+      "rotulos": { "r-fichero": "índice (cliente_id)", "r-estantes": "pedidos" }
+    },
+    {
+      "titulo": "Dos columnas",
+      "texto": "Ahora, dentro de cada cliente, las fichas van por fecha. Los últimos pedidos están **juntos y en orden**: se cogen seguidos y no hay nada que ordenar después.",
+      "rotulos": { "r-fichero": "(cliente_id, creado)", "r-fichas": "Cliente 42, por fecha" }
+    },
+    {
+      "titulo": "Cada alta, en todas partes",
+      "texto": "Entra un pedido nuevo. Se guarda en el estante y, además, **en cada fichero**, en su sitio exacto. Con tres índices son cuatro escrituras en lugar de una.",
+      "rotulos": { "r-nuevo": "1 pedido", "r-ficheros": "3 índices" }
+    }
+  ],
+  "cede": "Lees antes a cambio de escribir más despacio y ocupar más. Cada índice sirve a unas consultas y cobra en todas las altas. El que nadie usa solo cobra.",
+  "documentacion": [
+    { "titulo": "Índices, en el manual de PostgreSQL (en inglés)", "url": "https://www.postgresql.org/docs/16/indexes.html" },
+    { "titulo": "Usar EXPLAIN, en el manual de PostgreSQL (en inglés)", "url": "https://www.postgresql.org/docs/16/using-explain.html" },
+    { "titulo": "Índices, en el manual de MongoDB (en inglés)", "url": "https://www.mongodb.com/docs/manual/indexes/" }
+  ]
+}

@@ -1,0 +1,2453 @@
+{
+  "titulo": "Algoritmos",
+  "ruta": "java",
+  "simulacro": {
+    "preguntas": 20,
+    "minutos": 25
+  },
+  "temas": {
+    "coste": {
+      "titulo": "Cuánto cuesta un programa",
+      "doc": "https://algs4.cs.princeton.edu/14analysis/"
+    },
+    "arreglos": {
+      "titulo": "Arreglos por dentro",
+      "doc": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html"
+    },
+    "dos-punteros": {
+      "titulo": "Dos punteros",
+      "doc": "https://algs4.cs.princeton.edu/11model/"
+    },
+    "ventana": {
+      "titulo": "Una ventana que se mueve",
+      "doc": "https://algs4.cs.princeton.edu/11model/"
+    },
+    "enlazadas": {
+      "titulo": "Listas enlazadas",
+      "doc": "https://algs4.cs.princeton.edu/13stacks/"
+    },
+    "pilas": {
+      "titulo": "Pilas",
+      "doc": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayDeque.html"
+    },
+    "fila": {
+      "titulo": "Colas",
+      "doc": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Queue.html"
+    },
+    "tablas-hash": {
+      "titulo": "Tablas hash",
+      "doc": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html"
+    },
+    "busqueda-binaria": {
+      "titulo": "Búsqueda binaria",
+      "doc": "https://algs4.cs.princeton.edu/11model/"
+    },
+    "ordenacion": {
+      "titulo": "Ordenar",
+      "doc": "https://algs4.cs.princeton.edu/22mergesort/"
+    },
+    "recursion": {
+      "titulo": "Recursión",
+      "doc": "https://algs4.cs.princeton.edu/11model/"
+    },
+    "arboles": {
+      "titulo": "Recorrer un árbol",
+      "doc": "https://algs4.cs.princeton.edu/32bst/"
+    },
+    "arbol-busqueda": {
+      "titulo": "Árboles de búsqueda",
+      "doc": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html"
+    },
+    "monticulo": {
+      "titulo": "Montículos",
+      "doc": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PriorityQueue.html"
+    },
+    "prefijos": {
+      "titulo": "Buscar por prefijo",
+      "doc": "https://algs4.cs.princeton.edu/52trie/"
+    },
+    "grafos": {
+      "titulo": "Qué es un grafo",
+      "doc": "https://algs4.cs.princeton.edu/41graph/"
+    },
+    "anchura": {
+      "titulo": "El camino con menos pasos",
+      "doc": "https://algs4.cs.princeton.edu/41graph/"
+    },
+    "profundidad": {
+      "titulo": "Hasta el fondo y en orden",
+      "doc": "https://algs4.cs.princeton.edu/42digraph/"
+    },
+    "caminos": {
+      "titulo": "El camino más barato",
+      "doc": "https://algs4.cs.princeton.edu/44sp/"
+    },
+    "vuelta-atras": {
+      "titulo": "Probar y deshacer",
+      "doc": "https://algs4.cs.princeton.edu/11model/"
+    },
+    "voraz": {
+      "titulo": "Elegir lo mejor ahora",
+      "doc": "https://algs4.cs.princeton.edu/11model/"
+    },
+    "dinamica": {
+      "titulo": "Programación dinámica",
+      "doc": "https://algs4.cs.princeton.edu/11model/"
+    },
+    "elegir-tecnica": {
+      "titulo": "Reconocer qué usar",
+      "doc": "https://algs4.cs.princeton.edu/cheatsheet/"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "algoritmos-coste-01",
+      "tema": "coste",
+      "conceptos": [
+        "algoritmos-coste-cuadratico"
+      ],
+      "enunciado": "Un método `O(n²)` tarda 1 segundo. ¿Cuánto tardará con 10 veces más datos?",
+      "correcta": "Unos 100 segundos",
+      "distractores": [
+        "10 segundos",
+        "20 segundos",
+        "1 segundo, si hay memoria de sobra"
+      ],
+      "explicacion": "10² = 100.",
+      "fuente": "https://algs4.cs.princeton.edu/14analysis/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-coste-02",
+      "tema": "coste",
+      "conceptos": [
+        "algoritmos-coste-constantes"
+      ],
+      "enunciado": "Recorres la lista dos veces, una detrás de otra. ¿Coste?",
+      "correcta": "`O(n)`",
+      "distractores": [
+        "`O(n²)`",
+        "`O(2ⁿ)`",
+        "`O(n log n)`, porque son dos pasadas"
+      ],
+      "explicacion": "2n crece igual que n: los números fijos se quitan.",
+      "trampa": "Dos bucles seguidos no son dos bucles anidados.",
+      "fuente": "https://algs4.cs.princeton.edu/14analysis/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-coste-03",
+      "tema": "coste",
+      "conceptos": [
+        "algoritmos-coste-repetido"
+      ],
+      "enunciado": "¿Cómo sabes si hay repetidos en una sola pasada?",
+      "correcta": "Con un `HashSet`",
+      "distractores": [
+        "Con dos bucles",
+        "Con un `ArrayList` y `contains`",
+        "Comparando cada número con el siguiente, sin ordenar"
+      ],
+      "explicacion": "`add` devuelve `false` si ya estaba.",
+      "fuente": "https://algs4.cs.princeton.edu/14analysis/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-coste-04",
+      "tema": "coste",
+      "conceptos": [
+        "algoritmos-coste-logaritmo"
+      ],
+      "enunciado": "Partes los datos por la mitad en cada paso. ¿Cuántos pasos para 1.000.000?",
+      "correcta": "Unos 20",
+      "distractores": [
+        "500.000",
+        "1.000",
+        "Unos 100, uno por cada 10.000"
+      ],
+      "explicacion": "2²⁰ pasa del millón.",
+      "fuente": "https://algs4.cs.princeton.edu/14analysis/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-coste-05",
+      "tema": "coste",
+      "conceptos": [
+        "algoritmos-coste-memoria"
+      ],
+      "enunciado": "¿Qué se suele gastar para ganar tiempo?",
+      "correcta": "Memoria",
+      "distractores": [
+        "Red",
+        "Precisión",
+        "Líneas de código, que lo hacen más lento"
+      ],
+      "explicacion": "Recordar lo visto evita volver a buscarlo.",
+      "fuente": "https://algs4.cs.princeton.edu/14analysis/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-coste-06",
+      "tema": "coste",
+      "conceptos": [
+        "algoritmos-coste-peor"
+      ],
+      "enunciado": "¿Por qué se mide el peor caso?",
+      "correcta": "Dice cuánto puede llegar a tardar",
+      "distractores": [
+        "Es el más frecuente",
+        "Es el más fácil de programar",
+        "Porque la media siempre es igual al peor"
+      ],
+      "explicacion": "Un repetido al principio haría parecer rápida cualquier solución.",
+      "fuente": "https://algs4.cs.princeton.edu/14analysis/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arreglos-01",
+      "tema": "arreglos",
+      "conceptos": [
+        "algoritmos-arreglos-indice"
+      ],
+      "enunciado": "¿Por qué leer `a[500]` es inmediato?",
+      "correcta": "Se calcula dónde está",
+      "distractores": [
+        "Se recorre muy deprisa",
+        "Java lo guarda en caché",
+        "Porque los arreglos siempre están ordenados"
+      ],
+      "explicacion": "Las casillas van seguidas y miden lo mismo.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arreglos-02",
+      "tema": "arreglos",
+      "conceptos": [
+        "algoritmos-arreglos-insertar"
+      ],
+      "enunciado": "¿Qué cuesta insertar al principio de un `ArrayList`?",
+      "correcta": "`O(n)`: corre todo lo demás",
+      "distractores": [
+        "`O(1)`",
+        "`O(log n)`",
+        "`O(n²)`, aunque solo insertes un elemento"
+      ],
+      "explicacion": "Cada elemento se mueve una casilla.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arreglos-03",
+      "tema": "arreglos",
+      "conceptos": [
+        "algoritmos-arreglos-amortizado"
+      ],
+      "enunciado": "Un `ArrayList` lleno copia todo al crecer. ¿Coste medio de añadir al final?",
+      "correcta": "`O(1)`",
+      "distractores": [
+        "`O(n)`",
+        "`O(n²)`",
+        "`O(log n)`, por las veces que crece"
+      ],
+      "explicacion": "Crece en proporción, así que copia pocas veces: es coste amortizado.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arreglos-04",
+      "tema": "arreglos",
+      "conceptos": [
+        "algoritmos-arreglos-uno"
+      ],
+      "enunciado": "¿Qué pasaría si creciera de una casilla en una?",
+      "correcta": "Copiaría todo cada vez",
+      "distractores": [
+        "Gastaría menos tiempo",
+        "Nada",
+        "Perdería los elementos que ya tenía guardados"
+      ],
+      "explicacion": "Añadir n elementos sería `O(n²)`.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arreglos-05",
+      "tema": "arreglos",
+      "conceptos": [
+        "algoritmos-arreglos-escondido"
+      ],
+      "enunciado": "`for (…) if (lista.contains(x))`, con una `ArrayList`. ¿Coste?",
+      "correcta": "`O(n²)`",
+      "distractores": [
+        "`O(n)`",
+        "`O(1)`",
+        "`O(log n)`, porque `contains` parte la lista"
+      ],
+      "explicacion": "`contains` recorre la lista: es un bucle escondido.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arreglos-06",
+      "tema": "arreglos",
+      "conceptos": [
+        "algoritmos-arreglos-capacidad"
+      ],
+      "enunciado": "Sabes que guardarás 100.000. ¿Qué ayuda?",
+      "correcta": "Dar la capacidad al crearla",
+      "distractores": [
+        "Usar `add(0, x)`",
+        "Llamar a `size()`",
+        "Crear 100.000 listas de un solo elemento"
+      ],
+      "explicacion": "Evita las copias por el camino.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-dos-punteros-01",
+      "tema": "dos-punteros",
+      "conceptos": [
+        "algoritmos-dos-punteros-requisito"
+      ],
+      "enunciado": "¿Qué necesita la búsqueda de una pareja con dos marcas?",
+      "correcta": "Datos ordenados",
+      "distractores": [
+        "Un `HashMap`",
+        "Números positivos",
+        "Que haya un número par de elementos"
+      ],
+      "explicacion": "El orden es lo que permite descartar.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-dos-punteros-02",
+      "tema": "dos-punteros",
+      "conceptos": [
+        "algoritmos-dos-punteros-falta"
+      ],
+      "enunciado": "La suma de los dos extremos se queda corta. ¿Qué mueves?",
+      "correcta": "El izquierdo, hacia la derecha",
+      "distractores": [
+        "El derecho",
+        "Los dos",
+        "Ninguno: no existe la pareja que buscas"
+      ],
+      "explicacion": "Es la única forma de que la suma suba.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-dos-punteros-03",
+      "tema": "dos-punteros",
+      "conceptos": [
+        "algoritmos-dos-punteros-coste"
+      ],
+      "enunciado": "¿Cuánto cuesta recorrer con dos marcas que se acercan?",
+      "correcta": "`O(n)`",
+      "distractores": [
+        "`O(n²)`",
+        "`O(log n)`",
+        "`O(2n²)`, porque son dos marcas"
+      ],
+      "explicacion": "Entre las dos dan como mucho n pasos.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-dos-punteros-04",
+      "tema": "dos-punteros",
+      "conceptos": [
+        "algoritmos-dos-punteros-descartar"
+      ],
+      "enunciado": "¿Por qué se puede descartar el pequeño si no llega con el mayor?",
+      "correcta": "No llegará con ningún otro",
+      "distractores": [
+        "Porque ya se ha usado",
+        "Porque está repetido",
+        "Porque el mayor siempre forma parte de la pareja"
+      ],
+      "explicacion": "Los demás son aún menores que el mayor.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-dos-punteros-05",
+      "tema": "dos-punteros",
+      "conceptos": [
+        "algoritmos-dos-punteros-escribir"
+      ],
+      "enunciado": "Quitar repetidos de un arreglo ordenado, sin otro arreglo. ¿Cómo?",
+      "correcta": "Una marca lee y otra escribe",
+      "distractores": [
+        "Con un `HashSet`",
+        "Con dos arreglos",
+        "Borrando y corriendo el resto en cada repetido"
+      ],
+      "explicacion": "La que escribe solo avanza con un valor nuevo.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-dos-punteros-06",
+      "tema": "dos-punteros",
+      "conceptos": [
+        "algoritmos-dos-punteros-desordenado"
+      ],
+      "enunciado": "Buscas una pareja y la lista no está ordenada. ¿Lo más rápido?",
+      "correcta": "Un `HashMap`, en `O(n)`",
+      "distractores": [
+        "Dos punteros tal cual",
+        "Dos bucles",
+        "Ordenar primero, que siempre cuesta `O(n)`"
+      ],
+      "explicacion": "Ordenar cuesta `O(n log n)`.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-ventana-01",
+      "tema": "ventana",
+      "conceptos": [
+        "algoritmos-ventana-mover"
+      ],
+      "enunciado": "Sumas 7 días y pasas a los 7 siguientes, un día después. ¿Qué haces?",
+      "correcta": "Sumar el que entra y restar el que sale",
+      "distractores": [
+        "Sumar los 7 otra vez",
+        "Ordenar los días",
+        "Guardar todas las sumas posibles en un mapa"
+      ],
+      "explicacion": "Solo cambian dos días.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-ventana-02",
+      "tema": "ventana",
+      "conceptos": [
+        "algoritmos-ventana-tamano"
+      ],
+      "enunciado": "Pasas de una ventana de 7 días a una de 300. ¿Cómo cambia el coste?",
+      "correcta": "Sigue siendo `O(n)`",
+      "distractores": [
+        "Se multiplica por 43",
+        "Es `O(n²)`",
+        "Baja, porque hay menos ventanas que mirar"
+      ],
+      "explicacion": "Cada dato entra y sale una vez.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-ventana-03",
+      "tema": "ventana",
+      "conceptos": [
+        "algoritmos-ventana-pista"
+      ],
+      "enunciado": "¿Qué frase del enunciado sugiere una ventana?",
+      "correcta": "«El tramo seguido más largo»",
+      "distractores": [
+        "«Todas las combinaciones»",
+        "«El camino más barato»",
+        "«Los tres mayores, en cualquier posición»"
+      ],
+      "explicacion": "Tiene que ser un trozo sin saltos.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-ventana-04",
+      "tema": "ventana",
+      "conceptos": [
+        "algoritmos-ventana-retroceder"
+      ],
+      "enunciado": "Al buscar el tramo sin letras repetidas, ¿qué error hace fallar `abba`?",
+      "correcta": "Dejar que el inicio retroceda",
+      "distractores": [
+        "Usar un `HashMap`",
+        "Empezar en 0",
+        "Mirar cada letra una sola vez en lugar de dos"
+      ],
+      "explicacion": "La `a` del principio ya está fuera de la ventana.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-ventana-05",
+      "tema": "ventana",
+      "conceptos": [
+        "algoritmos-ventana-negativos"
+      ],
+      "enunciado": "Buscas un tramo que sume 10 y hay números negativos. ¿Qué pasa?",
+      "correcta": "Estirar y encoger deja de servir",
+      "distractores": [
+        "Va más deprisa",
+        "Nada cambia",
+        "Hay que empezar la ventana por el final"
+      ],
+      "explicacion": "Al estirar, la suma ya no crece siempre.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-ventana-06",
+      "tema": "ventana",
+      "conceptos": [
+        "algoritmos-ventana-no-seguido"
+      ],
+      "enunciado": "Piden los tres números mayores, estén donde estén. ¿Vale una ventana?",
+      "correcta": "No, no van seguidos",
+      "distractores": [
+        "Sí, de tamaño 3",
+        "Sí, si es corta",
+        "No, porque las ventanas solo sirven con textos"
+      ],
+      "explicacion": "Para eso está el montículo.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-enlazadas-01",
+      "tema": "enlazadas",
+      "conceptos": [
+        "algoritmos-enlazadas-acceso"
+      ],
+      "enunciado": "¿Qué cuesta llegar al elemento 500 de una lista enlazada?",
+      "correcta": "`O(n)`: hay que andar",
+      "distractores": [
+        "`O(1)`",
+        "`O(log n)`",
+        "`O(1)`, si la lista es de números enteros"
+      ],
+      "explicacion": "Cada nodo solo conoce al siguiente.",
+      "fuente": "https://algs4.cs.princeton.edu/13stacks/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-enlazadas-02",
+      "tema": "enlazadas",
+      "conceptos": [
+        "algoritmos-enlazadas-insertar"
+      ],
+      "enunciado": "Ya tienes el nodo. ¿Qué cuesta insertar otro justo detrás?",
+      "correcta": "`O(1)`",
+      "distractores": [
+        "`O(n)`",
+        "`O(log n)`",
+        "`O(n)`, porque se corren todos los demás"
+      ],
+      "explicacion": "Se cambian dos enlaces.",
+      "fuente": "https://algs4.cs.princeton.edu/13stacks/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-enlazadas-03",
+      "tema": "enlazadas",
+      "conceptos": [
+        "algoritmos-enlazadas-invertir"
+      ],
+      "enunciado": "Al invertir, ¿qué guardas antes de cambiar `sig`?",
+      "correcta": "El nodo siguiente",
+      "distractores": [
+        "El último nodo",
+        "El tamaño",
+        "Una copia completa de la lista original"
+      ],
+      "explicacion": "Si no, pierdes el resto de la lista.",
+      "fuente": "https://algs4.cs.princeton.edu/13stacks/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-enlazadas-04",
+      "tema": "enlazadas",
+      "conceptos": [
+        "algoritmos-enlazadas-ciclo"
+      ],
+      "enunciado": "¿Cómo detectas un círculo sin gastar memoria?",
+      "correcta": "Con dos marcas a distinta velocidad",
+      "distractores": [
+        "Contando hasta mil",
+        "Ordenando la lista",
+        "Guardando en un `HashSet` todos los nodos vistos"
+      ],
+      "explicacion": "La rápida acaba alcanzando a la lenta.",
+      "fuente": "https://algs4.cs.princeton.edu/13stacks/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-enlazadas-05",
+      "tema": "enlazadas",
+      "conceptos": [
+        "algoritmos-enlazadas-bucle"
+      ],
+      "enunciado": "`for (i…) enlazada.get(i)`. ¿Qué pasa?",
+      "correcta": "Es `O(n²)`",
+      "distractores": [
+        "Es `O(n)`",
+        "Lanza una excepción",
+        "Es `O(n)`, porque Java recuerda la posición"
+      ],
+      "explicacion": "Cada `get` vuelve a andar. Recorre con `for (x : lista)`.",
+      "fuente": "https://algs4.cs.princeton.edu/13stacks/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-enlazadas-06",
+      "tema": "enlazadas",
+      "conceptos": [
+        "algoritmos-enlazadas-casos"
+      ],
+      "enunciado": "¿Qué casos pruebas siempre?",
+      "correcta": "Lista vacía y un solo nodo",
+      "distractores": [
+        "Una lista de mil",
+        "Solo números pares",
+        "Dos listas iguales en orden distinto"
+      ],
+      "explicacion": "Ahí es donde aparece el `null`.",
+      "fuente": "https://algs4.cs.princeton.edu/13stacks/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-pilas-01",
+      "tema": "pilas",
+      "conceptos": [
+        "algoritmos-pilas-orden"
+      ],
+      "enunciado": "¿Qué elemento sale primero de una pila?",
+      "correcta": "El último que entró",
+      "distractores": [
+        "El primero que entró",
+        "El menor",
+        "El que lleva más tiempo sin usarse"
+      ],
+      "explicacion": "Como un montón de platos.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayDeque.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-pilas-02",
+      "tema": "pilas",
+      "conceptos": [
+        "algoritmos-pilas-clase"
+      ],
+      "enunciado": "¿Qué se recomienda en Java para una pila?",
+      "correcta": "`ArrayDeque`",
+      "distractores": [
+        "`Stack`",
+        "`PriorityQueue`",
+        "`LinkedHashMap`, que recuerda el orden"
+      ],
+      "explicacion": "La documentación de `Stack` aconseja usar `Deque`.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayDeque.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-pilas-03",
+      "tema": "pilas",
+      "conceptos": [
+        "algoritmos-pilas-parentesis"
+      ],
+      "enunciado": "¿Por qué `([)]` está mal cerrado?",
+      "correcta": "Al llegar `)`, lo último abierto es `[`",
+      "distractores": [
+        "Hay dos de cada",
+        "Falta uno",
+        "Porque los corchetes van siempre por fuera"
+      ],
+      "explicacion": "Se cierra en orden inverso al que se abre.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayDeque.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-pilas-04",
+      "tema": "pilas",
+      "conceptos": [
+        "algoritmos-pilas-final"
+      ],
+      "enunciado": "El texto se acaba y la pila no está vacía. ¿Qué significa?",
+      "correcta": "Algo quedó sin cerrar",
+      "distractores": [
+        "Está bien",
+        "Sobra un cierre",
+        "Que el texto era demasiado largo para la pila"
+      ],
+      "explicacion": "Por eso se termina con `isEmpty()`.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayDeque.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-pilas-05",
+      "tema": "pilas",
+      "conceptos": [
+        "algoritmos-pilas-coste"
+      ],
+      "enunciado": "En «días hasta que haga más calor» hay un `while` dentro del `for`. ¿Coste?",
+      "correcta": "`O(n)`",
+      "distractores": [
+        "`O(n²)`",
+        "`O(log n)`",
+        "`O(n²)` si las temperaturas van bajando"
+      ],
+      "explicacion": "Cada día entra una vez y sale como mucho una.",
+      "trampa": "Mira cuántas veces se toca cada dato, no cuántos bucles hay.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayDeque.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-pilas-06",
+      "tema": "pilas",
+      "conceptos": [
+        "algoritmos-pilas-uso"
+      ],
+      "enunciado": "¿Qué función del navegador es una pila?",
+      "correcta": "El botón atrás",
+      "distractores": [
+        "Los marcadores",
+        "Las descargas",
+        "La búsqueda en el historial por fecha"
+      ],
+      "explicacion": "Vuelve a la última página visitada.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayDeque.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-fila-01",
+      "tema": "fila",
+      "conceptos": [
+        "algoritmos-fila-orden"
+      ],
+      "enunciado": "¿Qué elemento sale primero de una cola?",
+      "correcta": "El primero que entró",
+      "distractores": [
+        "El último que entró",
+        "El mayor",
+        "El que tenga la clave más pequeña"
+      ],
+      "explicacion": "Como la fila de una tienda.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Queue.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-fila-02",
+      "tema": "fila",
+      "conceptos": [
+        "algoritmos-fila-poll"
+      ],
+      "enunciado": "La cola está vacía. ¿Qué devuelve `poll()`?",
+      "correcta": "`null`",
+      "distractores": [
+        "Una excepción",
+        "0",
+        "Espera hasta que llegue un elemento"
+      ],
+      "explicacion": "`remove()` es el que lanza la excepción.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Queue.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-fila-03",
+      "tema": "fila",
+      "conceptos": [
+        "algoritmos-fila-circular"
+      ],
+      "enunciado": "¿Qué evita una cola circular?",
+      "correcta": "Correr todo al sacar el primero",
+      "distractores": [
+        "Los repetidos",
+        "Que se llene",
+        "Tener que guardar cuántos elementos hay"
+      ],
+      "explicacion": "Se mueve la marca de inicio, no los datos.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Queue.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-fila-04",
+      "tema": "fila",
+      "conceptos": [
+        "algoritmos-fila-resto"
+      ],
+      "enunciado": "¿Para qué sirve `%` en una cola circular?",
+      "correcta": "Para volver a la casilla 0",
+      "distractores": [
+        "Para ordenar",
+        "Para saber si es par",
+        "Para calcular qué porcentaje está ocupado"
+      ],
+      "explicacion": "Tras la última casilla viene la primera.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Queue.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-fila-05",
+      "tema": "fila",
+      "conceptos": [
+        "algoritmos-fila-dos-pilas"
+      ],
+      "enunciado": "Una cola con dos pilas. ¿Cuándo vuelcas una en otra?",
+      "correcta": "Cuando la de salida está vacía",
+      "distractores": [
+        "En cada `poner`",
+        "En cada `sacar`",
+        "Cuando la de entrada tiene más elementos"
+      ],
+      "explicacion": "Si no, se mezcla el orden.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Queue.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-fila-06",
+      "tema": "fila",
+      "conceptos": [
+        "algoritmos-fila-llena"
+      ],
+      "enunciado": "Una cola con tope se llena. ¿Qué hay que decidir?",
+      "correcta": "Rechazar, esperar o crecer",
+      "distractores": [
+        "El color",
+        "Nada, borra sola",
+        "Si se convierte en pila hasta que se vacíe"
+      ],
+      "explicacion": "Cada opción tiene su precio.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Queue.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-tablas-hash-01",
+      "tema": "tablas-hash",
+      "conceptos": [
+        "algoritmos-tablas-hash-casilla"
+      ],
+      "enunciado": "¿Cómo encuentra un `HashMap` una clave?",
+      "correcta": "Calcula su casilla con `hashCode()`",
+      "distractores": [
+        "Recorre todas",
+        "Las ordena",
+        "Busca por la mitad entre claves ordenadas"
+      ],
+      "explicacion": "Va directo; después confirma con `equals()`.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-tablas-hash-02",
+      "tema": "tablas-hash",
+      "conceptos": [
+        "algoritmos-tablas-hash-colision"
+      ],
+      "enunciado": "Dos claves distintas caen en la misma casilla. ¿Qué pasa?",
+      "correcta": "Conviven y `equals()` las distingue",
+      "distractores": [
+        "La segunda borra la primera",
+        "Error",
+        "Se busca otro `hashCode()` para la segunda"
+      ],
+      "explicacion": "Es una colisión. Muchas lo vuelven lento.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-tablas-hash-03",
+      "tema": "tablas-hash",
+      "conceptos": [
+        "algoritmos-tablas-hash-constante"
+      ],
+      "enunciado": "`hashCode()` devuelve siempre 1. ¿Qué ocurre?",
+      "correcta": "Funciona, pero muy lento",
+      "distractores": [
+        "No compila",
+        "Pierde datos",
+        "Va más rápido, porque no hay que calcular nada"
+      ],
+      "explicacion": "Todo cae en la misma casilla.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-tablas-hash-04",
+      "tema": "tablas-hash",
+      "conceptos": [
+        "algoritmos-tablas-hash-mutable"
+      ],
+      "enunciado": "Cambias un campo de la clave después de guardarla. ¿Qué pasa?",
+      "correcta": "El mapa ya no la encuentra",
+      "distractores": [
+        "Se actualiza sola",
+        "Se borra",
+        "El mapa lanza una excepción al instante"
+      ],
+      "explicacion": "Mira en otra casilla. Usa claves inmutables.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-tablas-hash-05",
+      "tema": "tablas-hash",
+      "conceptos": [
+        "algoritmos-tablas-hash-dos-suma"
+      ],
+      "enunciado": "Dos números que sumen 10, en una pasada. Vas por el 3. ¿Qué preguntas?",
+      "correcta": "Si ya pasó un 7",
+      "distractores": [
+        "Si hay otro 3",
+        "Si el siguiente es 7",
+        "Cuánto suman todos los números anteriores"
+      ],
+      "explicacion": "El mapa recuerda los que ya viste.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-tablas-hash-06",
+      "tema": "tablas-hash",
+      "conceptos": [
+        "algoritmos-tablas-hash-agrupar"
+      ],
+      "enunciado": "Agrupas palabras con las mismas letras. ¿Qué clave usas?",
+      "correcta": "Sus letras ordenadas",
+      "distractores": [
+        "Su primera letra",
+        "Su longitud",
+        "La palabra completa, tal como está escrita"
+      ],
+      "explicacion": "«roma» y «amor» dan la misma: `amor`.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-busqueda-binaria-01",
+      "tema": "busqueda-binaria",
+      "conceptos": [
+        "algoritmos-busqueda-binaria-requisito"
+      ],
+      "enunciado": "¿Qué hace falta para una búsqueda binaria?",
+      "correcta": "Que los datos estén ordenados",
+      "distractores": [
+        "Que no haya repetidos",
+        "Que sean números",
+        "Que el número de datos sea una potencia de 2"
+      ],
+      "explicacion": "Sin orden no se puede descartar una mitad.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-busqueda-binaria-02",
+      "tema": "busqueda-binaria",
+      "conceptos": [
+        "algoritmos-busqueda-binaria-igual"
+      ],
+      "enunciado": "`while (izq < der)` al buscar un valor, con `der` en el último. ¿Qué falla?",
+      "correcta": "No mira el último que queda",
+      "distractores": [
+        "No acaba nunca",
+        "Se desborda",
+        "Nada, es solo una forma de escribirlo"
+      ],
+      "explicacion": "Hace falta `<=`: puede quedar uno por mirar.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-busqueda-binaria-03",
+      "tema": "busqueda-binaria",
+      "conceptos": [
+        "algoritmos-busqueda-binaria-medio"
+      ],
+      "enunciado": "¿Por qué no `(izq + der) / 2`?",
+      "correcta": "La suma puede desbordarse",
+      "distractores": [
+        "Es más lento",
+        "Redondea mal",
+        "Porque no funciona si hay un número impar"
+      ],
+      "explicacion": "Con índices enormes sale un número negativo.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-busqueda-binaria-04",
+      "tema": "busqueda-binaria",
+      "conceptos": [
+        "algoritmos-busqueda-binaria-infinito"
+      ],
+      "enunciado": "Escribes `izq = medio` en vez de `medio + 1`. ¿Riesgo?",
+      "correcta": "Que no acabe nunca",
+      "distractores": [
+        "Que se salte uno",
+        "Ninguno",
+        "Que devuelva la posición con uno de más"
+      ],
+      "explicacion": "Con dos elementos, `medio` puede no avanzar.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-busqueda-binaria-05",
+      "tema": "busqueda-binaria",
+      "conceptos": [
+        "algoritmos-busqueda-binaria-version"
+      ],
+      "enunciado": "La versión 1 va bien y la 900 falla. ¿Cuántas pruebas para hallar la culpable?",
+      "correcta": "Unas 10",
+      "distractores": [
+        "900",
+        "450",
+        "Unas 30, la raíz cuadrada de 900"
+      ],
+      "explicacion": "2¹⁰ = 1.024. Es lo que hace `git bisect`.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-busqueda-binaria-06",
+      "tema": "busqueda-binaria",
+      "conceptos": [
+        "algoritmos-busqueda-binaria-una-vez"
+      ],
+      "enunciado": "Lista desordenada y una sola búsqueda. ¿Qué conviene?",
+      "correcta": "Recorrerla",
+      "distractores": [
+        "Ordenar y buscar",
+        "Un árbol",
+        "Ordenarla dos veces para asegurar el orden"
+      ],
+      "explicacion": "Ordenar cuesta más que una pasada.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-ordenacion-01",
+      "tema": "ordenacion",
+      "conceptos": [
+        "algoritmos-ordenacion-mezcla"
+      ],
+      "enunciado": "¿Coste de ordenar por mezcla?",
+      "correcta": "`O(n log n)`",
+      "distractores": [
+        "`O(n)`",
+        "`O(n²)`",
+        "`O(log n)`, porque parte por la mitad"
+      ],
+      "explicacion": "Unos log n niveles, y en cada uno se juntan n.",
+      "fuente": "https://algs4.cs.princeton.edu/22mergesort/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-ordenacion-02",
+      "tema": "ordenacion",
+      "conceptos": [
+        "algoritmos-ordenacion-insercion"
+      ],
+      "enunciado": "¿Cuándo va bien la inserción?",
+      "correcta": "Si ya está casi ordenado",
+      "distractores": [
+        "Con millones al azar",
+        "Si está al revés",
+        "Siempre: es la que usa menos comparaciones"
+      ],
+      "explicacion": "Cada elemento se mueve muy poco.",
+      "fuente": "https://algs4.cs.princeton.edu/22mergesort/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-ordenacion-03",
+      "tema": "ordenacion",
+      "conceptos": [
+        "algoritmos-ordenacion-estable"
+      ],
+      "enunciado": "¿Qué significa que un orden sea estable?",
+      "correcta": "Los empates mantienen su orden",
+      "distractores": [
+        "No falla nunca",
+        "Tarda siempre igual",
+        "Que no gasta memoria adicional al ordenar"
+      ],
+      "explicacion": "Así puedes ordenar por fecha y después por cliente.",
+      "fuente": "https://algs4.cs.princeton.edu/22mergesort/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-ordenacion-04",
+      "tema": "ordenacion",
+      "conceptos": [
+        "algoritmos-ordenacion-mayor"
+      ],
+      "enunciado": "Solo necesitas el mayor. ¿Ordenas?",
+      "correcta": "No, basta una pasada",
+      "distractores": [
+        "Sí, siempre",
+        "Sí, con mezcla",
+        "No, hace falta antes una tabla hash"
+      ],
+      "explicacion": "`O(n)` frente a `O(n log n)`.",
+      "fuente": "https://algs4.cs.princeton.edu/22mergesort/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-ordenacion-05",
+      "tema": "ordenacion",
+      "conceptos": [
+        "algoritmos-ordenacion-quicksort"
+      ],
+      "enunciado": "¿Qué problema puede tener *quicksort*?",
+      "correcta": "Malos pivotes: `O(n²)`",
+      "distractores": [
+        "Falla con repetidos",
+        "Pierde datos",
+        "Necesita el doble de memoria que mezcla"
+      ],
+      "explicacion": "Si el pivote deja casi todo a un lado, no parte.",
+      "fuente": "https://algs4.cs.princeton.edu/22mergesort/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-ordenacion-06",
+      "tema": "ordenacion",
+      "conceptos": [
+        "algoritmos-ordenacion-limite"
+      ],
+      "enunciado": "¿Se puede ordenar comparando en menos de `O(n log n)`?",
+      "correcta": "No",
+      "distractores": [
+        "Sí, con dos hilos",
+        "Sí, con mezcla",
+        "Sí, si el arreglo cabe entero en memoria"
+      ],
+      "explicacion": "Está demostrado para cualquier método que compare.",
+      "fuente": "https://algs4.cs.princeton.edu/22mergesort/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-recursion-01",
+      "tema": "recursion",
+      "conceptos": [
+        "algoritmos-recursion-partes"
+      ],
+      "enunciado": "¿Qué dos partes necesita una recursión?",
+      "correcta": "Cuándo parar y un paso que acerca",
+      "distractores": [
+        "Dos bucles",
+        "Un `try` y un `catch`",
+        "Una variable global y un contador de llamadas"
+      ],
+      "explicacion": "Sin la primera, no acaba.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-recursion-02",
+      "tema": "recursion",
+      "conceptos": [
+        "algoritmos-recursion-pila"
+      ],
+      "enunciado": "Una recursión demasiado profunda. ¿Qué pasa en Java?",
+      "correcta": "`StackOverflowError`",
+      "distractores": [
+        "`OutOfMemoryError`",
+        "Se para sola",
+        "Java la convierte en un bucle automáticamente"
+      ],
+      "explicacion": "Cada llamada pendiente ocupa sitio en la pila.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-recursion-03",
+      "tema": "recursion",
+      "conceptos": [
+        "algoritmos-recursion-fib"
+      ],
+      "enunciado": "¿Por qué es tan lento `fib(n - 1) + fib(n - 2)`?",
+      "correcta": "Repite los mismos cálculos",
+      "distractores": [
+        "Las sumas son lentas",
+        "Usa `long`",
+        "Porque cada llamada crea un hilo nuevo"
+      ],
+      "explicacion": "`fib(40)` hizo 331 millones de llamadas.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-recursion-04",
+      "tema": "recursion",
+      "conceptos": [
+        "algoritmos-recursion-leer"
+      ],
+      "enunciado": "¿Cómo se comprueba una recursión sin perderse?",
+      "correcta": "Confiar en la llamada y mirar tu paso",
+      "distractores": [
+        "Seguir todas las llamadas",
+        "No se puede",
+        "Escribir el resultado de cada llamada en papel"
+      ],
+      "explicacion": "Si el paso y la parada son correctos, el resto también.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-recursion-05",
+      "tema": "recursion",
+      "conceptos": [
+        "algoritmos-recursion-pista"
+      ],
+      "enunciado": "¿Qué datos piden recursión?",
+      "correcta": "Datos dentro de datos",
+      "distractores": [
+        "Una lista corta",
+        "Un número",
+        "Un arreglo que se recorre de principio a fin"
+      ],
+      "explicacion": "Carpetas, menús, comentarios con respuestas.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-recursion-06",
+      "tema": "recursion",
+      "conceptos": [
+        "algoritmos-recursion-profunda"
+      ],
+      "enunciado": "La profundidad puede ser de un millón. ¿Qué haces?",
+      "correcta": "Un bucle con tu propia pila",
+      "distractores": [
+        "Más llamadas",
+        "Un `catch`",
+        "Declarar el método como `static`"
+      ],
+      "explicacion": "Tu pila vive en el montón, que es mucho mayor.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arboles-01",
+      "tema": "arboles",
+      "conceptos": [
+        "algoritmos-arboles-en-orden"
+      ],
+      "enunciado": "Izquierda, yo, derecha, en un árbol de búsqueda. ¿Qué sale?",
+      "correcta": "Los valores ordenados",
+      "distractores": [
+        "Al azar",
+        "Los niveles",
+        "Los valores de mayor a menor"
+      ],
+      "explicacion": "Primero los menores, después yo, después los mayores.",
+      "fuente": "https://algs4.cs.princeton.edu/32bst/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arboles-02",
+      "tema": "arboles",
+      "conceptos": [
+        "algoritmos-arboles-niveles"
+      ],
+      "enunciado": "¿Qué estructura usa el recorrido por niveles?",
+      "correcta": "Una cola",
+      "distractores": [
+        "Una pila",
+        "Un `HashMap`",
+        "Un montículo ordenado por altura"
+      ],
+      "explicacion": "Los de un nivel salen antes que sus hijos.",
+      "fuente": "https://algs4.cs.princeton.edu/32bst/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arboles-03",
+      "tema": "arboles",
+      "conceptos": [
+        "algoritmos-arboles-altura"
+      ],
+      "enunciado": "¿Qué altura tiene un nodo?",
+      "correcta": "1 + la mayor de sus hijos",
+      "distractores": [
+        "La suma de sus hijos",
+        "Su valor",
+        "El número de nodos que tiene por encima"
+      ],
+      "explicacion": "Y un árbol vacío, 0.",
+      "fuente": "https://algs4.cs.princeton.edu/32bst/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arboles-04",
+      "tema": "arboles",
+      "conceptos": [
+        "algoritmos-arboles-borrar"
+      ],
+      "enunciado": "Borras un árbol de carpetas. ¿Qué orden?",
+      "correcta": "Primero los hijos",
+      "distractores": [
+        "Primero la raíz",
+        "Por niveles",
+        "Da igual: se borran todas de una vez"
+      ],
+      "explicacion": "Una carpeta se borra cuando ya está vacía.",
+      "fuente": "https://algs4.cs.princeton.edu/32bst/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arboles-05",
+      "tema": "arboles",
+      "conceptos": [
+        "algoritmos-arboles-tamano-cola"
+      ],
+      "enunciado": "¿Por qué se guarda `cola.size()` antes de cada nivel?",
+      "correcta": "La cola crece mientras la recorres",
+      "distractores": [
+        "Es más rápido",
+        "`size()` falla",
+        "Porque la cola se vacía al preguntar su tamaño"
+      ],
+      "explicacion": "Si no, mezclas un nivel con el siguiente.",
+      "fuente": "https://algs4.cs.princeton.edu/32bst/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arboles-06",
+      "tema": "arboles",
+      "conceptos": [
+        "algoritmos-arboles-vacio"
+      ],
+      "enunciado": "¿Qué caso resuelve primero casi todo ejercicio de árboles?",
+      "correcta": "El árbol vacío",
+      "distractores": [
+        "El mayor",
+        "El equilibrado",
+        "El que tiene el mismo valor en todos los nodos"
+      ],
+      "explicacion": "Es donde se para la recursión.",
+      "fuente": "https://algs4.cs.princeton.edu/32bst/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arbol-busqueda-01",
+      "tema": "arbol-busqueda",
+      "conceptos": [
+        "algoritmos-arbol-busqueda-regla"
+      ],
+      "enunciado": "¿Qué regla cumple un árbol de búsqueda?",
+      "correcta": "Menores a la izquierda, mayores a la derecha",
+      "distractores": [
+        "El padre es el menor",
+        "Todos con dos hijos",
+        "Cada nivel tiene justo el doble que el anterior"
+      ],
+      "explicacion": "Y en todo el árbol, no solo entre padre e hijo.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arbol-busqueda-02",
+      "tema": "arbol-busqueda",
+      "conceptos": [
+        "algoritmos-arbol-busqueda-ordenados"
+      ],
+      "enunciado": "Metes 10.000 números ya ordenados. ¿Qué altura sale?",
+      "correcta": "10.000",
+      "distractores": [
+        "14",
+        "31",
+        "5.000, la mitad a cada lado"
+      ],
+      "explicacion": "Se vuelve una lista: todos van al mismo lado.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arbol-busqueda-03",
+      "tema": "arbol-busqueda",
+      "conceptos": [
+        "algoritmos-arbol-busqueda-equilibrio"
+      ],
+      "enunciado": "¿Qué hace `TreeMap` para evitarlo?",
+      "correcta": "Se equilibra al insertar",
+      "distractores": [
+        "Baraja los datos",
+        "Los rechaza",
+        "Reconstruye el árbol entero cada mil elementos"
+      ],
+      "explicacion": "Usa un árbol rojo-negro y asegura `O(log n)`.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arbol-busqueda-04",
+      "tema": "arbol-busqueda",
+      "conceptos": [
+        "algoritmos-arbol-busqueda-validar"
+      ],
+      "enunciado": "Para validar el árbol miras solo a los hijos. ¿Qué falla?",
+      "correcta": "Un nieto puede incumplirla",
+      "distractores": [
+        "Nada",
+        "Es más lento",
+        "Que los hijos pueden ser `null`"
+      ],
+      "explicacion": "Hay que pasar límites hacia abajo.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arbol-busqueda-05",
+      "tema": "arbol-busqueda",
+      "conceptos": [
+        "algoritmos-arbol-busqueda-elegir"
+      ],
+      "enunciado": "¿Cuándo prefieres `TreeMap` a `HashMap`?",
+      "correcta": "Para pedir «entre 10 y 20»",
+      "distractores": [
+        "Para ir más rápido",
+        "Para gastar menos",
+        "Cuando las claves no se pueden comparar"
+      ],
+      "explicacion": "El hash no sabe de orden.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-arbol-busqueda-06",
+      "tema": "arbol-busqueda",
+      "conceptos": [
+        "algoritmos-arbol-busqueda-indice"
+      ],
+      "enunciado": "¿Qué estructura usan por defecto los índices de PostgreSQL?",
+      "correcta": "Un B-tree",
+      "distractores": [
+        "Un montículo",
+        "Una pila",
+        "Un árbol binario con un solo valor por nodo"
+      ],
+      "explicacion": "Muchos hijos por nodo: menos lecturas de disco.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-monticulo-01",
+      "tema": "monticulo",
+      "conceptos": [
+        "algoritmos-monticulo-regla"
+      ],
+      "enunciado": "¿Qué garantiza un montículo de mínimos?",
+      "correcta": "El menor está arriba",
+      "distractores": [
+        "Todo está ordenado",
+        "No hay repetidos",
+        "Que los menores están siempre a la izquierda"
+      ],
+      "explicacion": "El resto está a medio ordenar.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PriorityQueue.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-monticulo-02",
+      "tema": "monticulo",
+      "conceptos": [
+        "algoritmos-monticulo-k"
+      ],
+      "enunciado": "Los 10 mayores de un millón, con poca memoria. ¿Qué usas?",
+      "correcta": "Un montículo de mínimos con 10",
+      "distractores": [
+        "Uno de máximos con todo",
+        "Ordenar todo",
+        "Diez pasadas, borrando el mayor en cada una"
+      ],
+      "explicacion": "Arriba queda el que hay que echar.",
+      "trampa": "Para los mayores, el montículo es de mínimos.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PriorityQueue.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-monticulo-03",
+      "tema": "monticulo",
+      "conceptos": [
+        "algoritmos-monticulo-recorrer"
+      ],
+      "enunciado": "Recorres una `PriorityQueue` con `for`. ¿Sale ordenada?",
+      "correcta": "No",
+      "distractores": [
+        "Sí",
+        "Sí, al revés",
+        "Sí, siempre que no haya elementos repetidos"
+      ],
+      "explicacion": "Solo `poll()` respeta el orden.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PriorityQueue.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-monticulo-04",
+      "tema": "monticulo",
+      "conceptos": [
+        "algoritmos-monticulo-coste"
+      ],
+      "enunciado": "¿Coste de sacar el menor?",
+      "correcta": "`O(log n)`",
+      "distractores": [
+        "`O(1)`",
+        "`O(n)`",
+        "`O(n log n)`, porque se vuelve a ordenar"
+      ],
+      "explicacion": "Mirarlo es `O(1)`; sacarlo obliga a recolocar una rama.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PriorityQueue.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-monticulo-05",
+      "tema": "monticulo",
+      "conceptos": [
+        "algoritmos-monticulo-hijos"
+      ],
+      "enunciado": "En el arreglo de un montículo, ¿dónde están los hijos de la casilla 3?",
+      "correcta": "En la 7 y la 8",
+      "distractores": [
+        "En la 4 y la 5",
+        "En la 6 y la 7",
+        "En la 9 y la 27"
+      ],
+      "explicacion": "2i + 1 y 2i + 2, contando desde 0.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PriorityQueue.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-monticulo-06",
+      "tema": "monticulo",
+      "conceptos": [
+        "algoritmos-monticulo-buscar"
+      ],
+      "enunciado": "¿Qué cuesta buscar un valor cualquiera en un montículo?",
+      "correcta": "`O(n)`",
+      "distractores": [
+        "`O(1)`",
+        "`O(log n)`",
+        "`O(log n)`, si es menor que la raíz"
+      ],
+      "explicacion": "No hay regla entre hermanos: hay que mirarlos.",
+      "fuente": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PriorityQueue.html",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-prefijos-01",
+      "tema": "prefijos",
+      "conceptos": [
+        "algoritmos-prefijos-comparten"
+      ],
+      "enunciado": "¿Qué comparten «casa» y «caja» en un *trie*?",
+      "correcta": "El camino `c-a`",
+      "distractores": [
+        "Nada",
+        "El nodo final",
+        "Todas las letras, en distinto orden"
+      ],
+      "explicacion": "Lo que empieza igual se guarda una vez.",
+      "fuente": "https://algs4.cs.princeton.edu/52trie/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-prefijos-02",
+      "tema": "prefijos",
+      "conceptos": [
+        "algoritmos-prefijos-fin"
+      ],
+      "enunciado": "¿Para qué sirve la marca `fin`?",
+      "correcta": "Distingue una palabra de un trozo",
+      "distractores": [
+        "Para borrar",
+        "Para ordenar",
+        "Para saber qué palabra se guardó la última"
+      ],
+      "explicacion": "`cas` es camino de `casa`, no una palabra guardada.",
+      "fuente": "https://algs4.cs.princeton.edu/52trie/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-prefijos-03",
+      "tema": "prefijos",
+      "conceptos": [
+        "algoritmos-prefijos-coste"
+      ],
+      "enunciado": "¿De qué depende llegar al nodo de un prefijo?",
+      "correcta": "De cuántas letras tiene",
+      "distractores": [
+        "De cuántas palabras hay",
+        "De la memoria",
+        "Del orden en que se guardaron las palabras"
+      ],
+      "explicacion": "Un paso por letra.",
+      "fuente": "https://algs4.cs.princeton.edu/52trie/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-prefijos-04",
+      "tema": "prefijos",
+      "conceptos": [
+        "algoritmos-prefijos-hash"
+      ],
+      "enunciado": "¿Por qué no basta un `HashMap` para autocompletar?",
+      "correcta": "Busca la clave entera",
+      "distractores": [
+        "No admite textos",
+        "Es más lento",
+        "Porque borra las palabras que empiezan igual"
+      ],
+      "explicacion": "Habría que repasar todas las claves.",
+      "fuente": "https://algs4.cs.princeton.edu/52trie/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-prefijos-05",
+      "tema": "prefijos",
+      "conceptos": [
+        "algoritmos-prefijos-memoria"
+      ],
+      "enunciado": "¿Qué cedes con un *trie*?",
+      "correcta": "Memoria",
+      "distractores": [
+        "Exactitud",
+        "El orden",
+        "Poder guardar palabras con letras repetidas"
+      ],
+      "explicacion": "Un mapa por nodo.",
+      "fuente": "https://algs4.cs.princeton.edu/52trie/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-prefijos-06",
+      "tema": "prefijos",
+      "conceptos": [
+        "algoritmos-prefijos-alternativa"
+      ],
+      "enunciado": "La lista de palabras no cambia nunca. ¿Otra opción que ocupa menos?",
+      "correcta": "Ordenarla y buscar por la mitad",
+      "distractores": [
+        "Una pila",
+        "Una cola",
+        "Un montículo con la palabra más larga arriba"
+      ],
+      "explicacion": "Las que empiezan igual quedan juntas.",
+      "fuente": "https://algs4.cs.princeton.edu/52trie/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-grafos-01",
+      "tema": "grafos",
+      "conceptos": [
+        "algoritmos-grafos-direccion"
+      ],
+      "enunciado": "«Spring necesita Java». ¿Qué tipo de conexión es?",
+      "correcta": "Con dirección",
+      "distractores": [
+        "Sin dirección",
+        "Con peso",
+        "En los dos sentidos, como una amistad"
+      ],
+      "explicacion": "Java no necesita Spring.",
+      "fuente": "https://algs4.cs.princeton.edu/41graph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-grafos-02",
+      "tema": "grafos",
+      "conceptos": [
+        "algoritmos-grafos-lista"
+      ],
+      "enunciado": "10.000 puntos y pocas conexiones. ¿Cómo lo guardas?",
+      "correcta": "Con la lista de vecinos",
+      "distractores": [
+        "Con una tabla de todos con todos",
+        "En una pila",
+        "En un arreglo ordenado por número de vecinos"
+      ],
+      "explicacion": "La tabla tendría 100 millones de casillas casi vacías.",
+      "fuente": "https://algs4.cs.princeton.edu/41graph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-grafos-03",
+      "tema": "grafos",
+      "conceptos": [
+        "algoritmos-grafos-visitados"
+      ],
+      "enunciado": "¿Qué pasa si no marcas los visitados?",
+      "correcta": "Puedes dar vueltas para siempre",
+      "distractores": [
+        "Va más rápido",
+        "Falta memoria",
+        "Que solo se visita la mitad de los puntos"
+      ],
+      "explicacion": "En un grafo puede haber círculos.",
+      "fuente": "https://algs4.cs.princeton.edu/41graph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-grafos-04",
+      "tema": "grafos",
+      "conceptos": [
+        "algoritmos-grafos-arbol"
+      ],
+      "enunciado": "¿Qué es un árbol, visto como grafo?",
+      "correcta": "Uno conectado y sin círculos",
+      "distractores": [
+        "Uno con pesos",
+        "Uno muy grande",
+        "Uno en el que todos se conectan con todos"
+      ],
+      "explicacion": "Entre dos puntos hay un solo camino.",
+      "fuente": "https://algs4.cs.princeton.edu/41graph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-grafos-05",
+      "tema": "grafos",
+      "conceptos": [
+        "algoritmos-grafos-cuadricula"
+      ],
+      "enunciado": "Un mapa de casillas. ¿Quiénes son los vecinos?",
+      "correcta": "Las de arriba, abajo y los lados",
+      "distractores": [
+        "Todas",
+        "Las de su fila",
+        "Las que tienen el mismo valor, estén donde estén"
+      ],
+      "explicacion": "No hace falta construir el grafo: se calculan.",
+      "fuente": "https://algs4.cs.princeton.edu/41graph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-grafos-06",
+      "tema": "grafos",
+      "conceptos": [
+        "algoritmos-grafos-reconocer"
+      ],
+      "enunciado": "¿Qué ejercicio es un grafo, aunque no lo diga?",
+      "correcta": "Cursos con requisitos",
+      "distractores": [
+        "Invertir un texto",
+        "Sumar una lista",
+        "Encontrar el mayor de un arreglo de números"
+      ],
+      "explicacion": "Los cursos son puntos; los requisitos, conexiones.",
+      "fuente": "https://algs4.cs.princeton.edu/41graph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-anchura-01",
+      "tema": "anchura",
+      "conceptos": [
+        "algoritmos-anchura-cola"
+      ],
+      "enunciado": "¿Qué estructura usa la búsqueda por anchura?",
+      "correcta": "Una cola",
+      "distractores": [
+        "Una pila",
+        "Un árbol",
+        "Un montículo con el más cercano arriba"
+      ],
+      "explicacion": "Lo que está a 2 sale antes que lo que está a 3.",
+      "fuente": "https://algs4.cs.princeton.edu/41graph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-anchura-02",
+      "tema": "anchura",
+      "conceptos": [
+        "algoritmos-anchura-primera"
+      ],
+      "enunciado": "¿Por qué la primera llegada es el camino con menos pasos?",
+      "correcta": "Se avanza de distancia en distancia",
+      "distractores": [
+        "Por suerte",
+        "Porque ordena",
+        "Porque prueba todos los caminos y se queda el menor"
+      ],
+      "explicacion": "Nada a distancia 3 se mira antes que lo de 2.",
+      "fuente": "https://algs4.cs.princeton.edu/41graph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-anchura-03",
+      "tema": "anchura",
+      "conceptos": [
+        "algoritmos-anchura-marcar"
+      ],
+      "enunciado": "¿Cuándo marcas un punto como visitado?",
+      "correcta": "Al meterlo en la cola",
+      "distractores": [
+        "Al sacarlo",
+        "Al final",
+        "Cuando ya se han visitado todos sus vecinos"
+      ],
+      "explicacion": "Si esperas, entra varias veces.",
+      "fuente": "https://algs4.cs.princeton.edu/41graph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-anchura-04",
+      "tema": "anchura",
+      "conceptos": [
+        "algoritmos-anchura-varios"
+      ],
+      "enunciado": "Hay cinco focos de contagio. ¿Cómo empiezas?",
+      "correcta": "Con los cinco en la cola",
+      "distractores": [
+        "Con uno al azar",
+        "Cinco búsquedas",
+        "Con el que tenga más vecinos sin contagiar"
+      ],
+      "explicacion": "La onda sale de todos a la vez.",
+      "fuente": "https://algs4.cs.princeton.edu/41graph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-anchura-05",
+      "tema": "anchura",
+      "conceptos": [
+        "algoritmos-anchura-pesos"
+      ],
+      "enunciado": "Las carreteras tienen kilómetros distintos. ¿Sirve?",
+      "correcta": "No: menos tramos no es más corto",
+      "distractores": [
+        "Sí",
+        "Sí, si hay pocos",
+        "No, porque la anchura no admite ciudades"
+      ],
+      "explicacion": "Hace falta Dijkstra.",
+      "fuente": "https://algs4.cs.princeton.edu/41graph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-anchura-06",
+      "tema": "anchura",
+      "conceptos": [
+        "algoritmos-anchura-coste"
+      ],
+      "enunciado": "¿Coste?",
+      "correcta": "`O(puntos + conexiones)`",
+      "distractores": [
+        "`O(puntos²)` siempre",
+        "`O(log puntos)`",
+        "`O(puntos × conexiones)`, por la cola"
+      ],
+      "explicacion": "Cada uno se mira una vez.",
+      "fuente": "https://algs4.cs.princeton.edu/41graph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-profundidad-01",
+      "tema": "profundidad",
+      "conceptos": [
+        "algoritmos-profundidad-islas"
+      ],
+      "enunciado": "¿Cómo cuentas islas?",
+      "correcta": "Al pisar una, la recorres y la marcas",
+      "distractores": [
+        "Contando los unos",
+        "Contando filas con tierra",
+        "Dividiendo la tierra entre el agua que la rodea"
+      ],
+      "explicacion": "Así cada isla se cuenta una sola vez.",
+      "fuente": "https://algs4.cs.princeton.edu/42digraph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-profundidad-02",
+      "tema": "profundidad",
+      "conceptos": [
+        "algoritmos-profundidad-corto"
+      ],
+      "enunciado": "¿Da la profundidad el camino más corto?",
+      "correcta": "No",
+      "distractores": [
+        "Sí",
+        "Sí, sin pesos",
+        "Sí, siempre que no haya círculos"
+      ],
+      "explicacion": "Puede llegar dando un rodeo.",
+      "fuente": "https://algs4.cs.princeton.edu/42digraph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-profundidad-03",
+      "tema": "profundidad",
+      "conceptos": [
+        "algoritmos-profundidad-topologico"
+      ],
+      "enunciado": "¿Por dónde empieza un orden con requisitos?",
+      "correcta": "Por lo que no pide nada",
+      "distractores": [
+        "Por el que más pide",
+        "Por el alfabeto",
+        "Por el que aparece en más requisitos"
+      ],
+      "explicacion": "Al terminarlo, se tacha en los demás.",
+      "fuente": "https://algs4.cs.princeton.edu/42digraph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-profundidad-04",
+      "tema": "profundidad",
+      "conceptos": [
+        "algoritmos-profundidad-circulo"
+      ],
+      "enunciado": "A pide B y B pide A. ¿Qué ocurre al ordenar?",
+      "correcta": "Ninguno llega a cero",
+      "distractores": [
+        "Sale A",
+        "Salen los dos juntos",
+        "El programa elige el primero que se añadió"
+      ],
+      "explicacion": "Así se detecta un círculo de dependencias.",
+      "fuente": "https://algs4.cs.princeton.edu/42digraph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-profundidad-05",
+      "tema": "profundidad",
+      "conceptos": [
+        "algoritmos-profundidad-modificar"
+      ],
+      "enunciado": "«Contar islas» hundiendo la tierra cambia el mapa. ¿Qué haces antes?",
+      "correcta": "Preguntar si puedes cambiarlo",
+      "distractores": [
+        "Nada",
+        "Ordenarlo",
+        "Convertir el mapa en una lista enlazada"
+      ],
+      "explicacion": "Si no, guarda aparte los visitados.",
+      "fuente": "https://algs4.cs.princeton.edu/42digraph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-profundidad-06",
+      "tema": "profundidad",
+      "conceptos": [
+        "algoritmos-profundidad-reventar"
+      ],
+      "enunciado": "Una isla de un millón de casillas y recursión. ¿Riesgo?",
+      "correcta": "`StackOverflowError`",
+      "distractores": [
+        "Contar dos",
+        "Ninguno",
+        "Que la isla se cuente como si fuera agua"
+      ],
+      "explicacion": "Usa una pila propia.",
+      "fuente": "https://algs4.cs.princeton.edu/42digraph/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-caminos-01",
+      "tema": "caminos",
+      "conceptos": [
+        "algoritmos-caminos-diferencia"
+      ],
+      "enunciado": "¿Qué cambia Dijkstra respecto a la anchura?",
+      "correcta": "Un montículo en vez de la cola",
+      "distractores": [
+        "Una pila en vez de la cola",
+        "Nada",
+        "Que visita cada punto exactamente dos veces"
+      ],
+      "explicacion": "Atiende al más cercano, no al que llegó antes.",
+      "fuente": "https://algs4.cs.princeton.edu/44sp/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-caminos-02",
+      "tema": "caminos",
+      "conceptos": [
+        "algoritmos-caminos-negativo"
+      ],
+      "enunciado": "¿Por qué falla Dijkstra con pesos negativos?",
+      "correcta": "Cierra un punto que aún podía mejorar",
+      "distractores": [
+        "No sabe restar",
+        "Se desborda",
+        "Porque el montículo no admite números negativos"
+      ],
+      "explicacion": "Supone que seguir solo puede sumar.",
+      "fuente": "https://algs4.cs.princeton.edu/44sp/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-caminos-03",
+      "tema": "caminos",
+      "conceptos": [
+        "algoritmos-caminos-cerrar"
+      ],
+      "enunciado": "¿Cuándo se da por definitiva una distancia?",
+      "correcta": "Al sacarla del montículo",
+      "distractores": [
+        "Al meterla",
+        "Al final",
+        "Cuando se han mirado la mitad de los puntos"
+      ],
+      "explicacion": "Antes puede aparecer un camino mejor.",
+      "fuente": "https://algs4.cs.princeton.edu/44sp/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-caminos-04",
+      "tema": "caminos",
+      "conceptos": [
+        "algoritmos-caminos-iguales"
+      ],
+      "enunciado": "Todas las conexiones cuestan lo mismo. ¿Qué usas?",
+      "correcta": "Anchura",
+      "distractores": [
+        "Dijkstra",
+        "Bellman-Ford",
+        "Vuelta atrás, probando todos los caminos"
+      ],
+      "explicacion": "Da lo mismo y es más simple.",
+      "fuente": "https://algs4.cs.princeton.edu/44sp/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-caminos-05",
+      "tema": "caminos",
+      "conceptos": [
+        "algoritmos-caminos-bellman"
+      ],
+      "enunciado": "Hay descuentos: algún peso es negativo. ¿Qué usas?",
+      "correcta": "Bellman-Ford",
+      "distractores": [
+        "Dijkstra",
+        "Anchura",
+        "Profundidad, que no mira los pesos"
+      ],
+      "explicacion": "Más lento, pero admite negativos.",
+      "fuente": "https://algs4.cs.princeton.edu/44sp/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-caminos-06",
+      "tema": "caminos",
+      "conceptos": [
+        "algoritmos-caminos-destino"
+      ],
+      "enunciado": "Solo te importa un destino. ¿Cuándo puedes parar?",
+      "correcta": "Al sacarlo del montículo",
+      "distractores": [
+        "Al verlo por primera vez",
+        "Nunca",
+        "Al sacar el primer punto que sea vecino suyo"
+      ],
+      "explicacion": "En ese momento su distancia ya es definitiva.",
+      "fuente": "https://algs4.cs.princeton.edu/44sp/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-vuelta-atras-01",
+      "tema": "vuelta-atras",
+      "conceptos": [
+        "algoritmos-vuelta-atras-pasos"
+      ],
+      "enunciado": "¿Qué tres pasos se repiten?",
+      "correcta": "Elegir, seguir y deshacer",
+      "distractores": [
+        "Leer, ordenar y guardar",
+        "Partir, ordenar y juntar",
+        "Contar, comparar y quedarse con el mayor"
+      ],
+      "explicacion": "Deshacer deja todo listo para la siguiente opción.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-vuelta-atras-02",
+      "tema": "vuelta-atras",
+      "conceptos": [
+        "algoritmos-vuelta-atras-copia"
+      ],
+      "enunciado": "Guardas la lista `llevo` sin copiarla. ¿Qué obtienes?",
+      "correcta": "La misma lista, vacía, muchas veces",
+      "distractores": [
+        "Lo correcto",
+        "Un error",
+        "Solo los grupos que tienen un elemento"
+      ],
+      "explicacion": "Es un único objeto que sigue cambiando.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-vuelta-atras-03",
+      "tema": "vuelta-atras",
+      "conceptos": [
+        "algoritmos-vuelta-atras-crece"
+      ],
+      "enunciado": "Añades un producto más. ¿Cuántos grupos posibles hay ahora?",
+      "correcta": "El doble",
+      "distractores": [
+        "Uno más",
+        "Diez más",
+        "Los mismos, si el producto es barato"
+      ],
+      "explicacion": "Cada grupo existe con él y sin él: `2ⁿ`.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-vuelta-atras-04",
+      "tema": "vuelta-atras",
+      "conceptos": [
+        "algoritmos-vuelta-atras-cortar"
+      ],
+      "enunciado": "¿Qué hace que esta técnica sea útil?",
+      "correcta": "Cortar en cuanto no puede salir bien",
+      "distractores": [
+        "Usar más memoria",
+        "Empezar por el final",
+        "Probar siempre todas las opciones hasta el final"
+      ],
+      "explicacion": "Con 8 reinas, de 16 millones de tableros a unas 15.700 pruebas.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-vuelta-atras-05",
+      "tema": "vuelta-atras",
+      "conceptos": [
+        "algoritmos-vuelta-atras-tamano"
+      ],
+      "enunciado": "¿Con cuántos datos te plantearías probar todos los grupos?",
+      "correcta": "Unos 20",
+      "distractores": [
+        "20.000",
+        "Un millón",
+        "Cualquiera, si el ordenador es rápido"
+      ],
+      "explicacion": "2²⁰ es un millón; 2⁴⁰, un billón.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-vuelta-atras-06",
+      "tema": "vuelta-atras",
+      "conceptos": [
+        "algoritmos-vuelta-atras-cuantas"
+      ],
+      "enunciado": "Solo piden cuántas combinaciones hay. ¿Qué miras antes?",
+      "correcta": "Si vale la programación dinámica",
+      "distractores": [
+        "Un montículo",
+        "Una cola",
+        "Ordenar las combinaciones por tamaño"
+      ],
+      "explicacion": "Contar no obliga a construirlas una a una.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-voraz-01",
+      "tema": "voraz",
+      "conceptos": [
+        "algoritmos-voraz-idea"
+      ],
+      "enunciado": "¿Qué hace un método voraz?",
+      "correcta": "Coge lo mejor ahora y no vuelve atrás",
+      "distractores": [
+        "Prueba todo",
+        "Recuerda resultados",
+        "Empieza por el final y avanza hacia el inicio"
+      ],
+      "explicacion": "Rápido, y no siempre correcto.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-voraz-02",
+      "tema": "voraz",
+      "conceptos": [
+        "algoritmos-voraz-reuniones"
+      ],
+      "enunciado": "Quieres el mayor número de reuniones en una sala. ¿Cuál coges primero?",
+      "correcta": "La que antes termina",
+      "distractores": [
+        "La que antes empieza",
+        "La más corta",
+        "La que tiene más personas invitadas"
+      ],
+      "explicacion": "Deja libre el mayor tiempo posible.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-voraz-03",
+      "tema": "voraz",
+      "conceptos": [
+        "algoritmos-voraz-monedas"
+      ],
+      "enunciado": "Dar 6 con monedas de 1, 3 y 4. ¿Qué da el método voraz?",
+      "correcta": "3 monedas, y se puede con 2",
+      "distractores": [
+        "2 monedas",
+        "6 monedas",
+        "3 monedas, que es lo mejor posible"
+      ],
+      "explicacion": "4 + 1 + 1 frente a 3 + 3.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-voraz-04",
+      "tema": "voraz",
+      "conceptos": [
+        "algoritmos-voraz-romper"
+      ],
+      "enunciado": "¿Cómo compruebas rápido si una idea voraz falla?",
+      "correcta": "Buscando un ejemplo pequeño que la rompa",
+      "distractores": [
+        "Con datos enormes",
+        "Midiendo el tiempo",
+        "Preguntando si el código compila sin avisos"
+      ],
+      "explicacion": "Un solo contraejemplo basta.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-voraz-05",
+      "tema": "voraz",
+      "conceptos": [
+        "algoritmos-voraz-justificar"
+      ],
+      "enunciado": "¿Qué te pedirán si propones un método voraz?",
+      "correcta": "Por qué elegir así no empeora nada",
+      "distractores": [
+        "Que lo hagas recursivo",
+        "Más memoria",
+        "Que lo escribas sin usar ningún bucle"
+      ],
+      "explicacion": "Sin esa razón no hay garantía.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-voraz-06",
+      "tema": "voraz",
+      "conceptos": [
+        "algoritmos-voraz-datos"
+      ],
+      "enunciado": "Con monedas de 1, 2, 5 y 10 funciona y con 1, 3 y 4 no. ¿Qué cambia?",
+      "correcta": "Los datos, no el código",
+      "distractores": [
+        "El código",
+        "El lenguaje",
+        "La cantidad, que en un caso es par"
+      ],
+      "explicacion": "Que funcione en tus pruebas no lo demuestra.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-dinamica-01",
+      "tema": "dinamica",
+      "conceptos": [
+        "algoritmos-dinamica-idea"
+      ],
+      "enunciado": "¿Qué idea hay detrás?",
+      "correcta": "Resolver cada parte una vez y apuntarla",
+      "distractores": [
+        "Usar memoria dinámica",
+        "Probar al azar",
+        "Cambiar el algoritmo mientras se ejecuta"
+      ],
+      "explicacion": "El nombre no ayuda; la idea es simple.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-dinamica-02",
+      "tema": "dinamica",
+      "conceptos": [
+        "algoritmos-dinamica-cuando"
+      ],
+      "enunciado": "¿Qué tiene que pasar para que sirva?",
+      "correcta": "Que las partes se repitan",
+      "distractores": [
+        "Que haya pocos datos",
+        "Que esté ordenado",
+        "Que cada parte sea distinta de las demás"
+      ],
+      "explicacion": "Si nada se repite, apuntar no ahorra.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-dinamica-03",
+      "tema": "dinamica",
+      "conceptos": [
+        "algoritmos-dinamica-casilla"
+      ],
+      "enunciado": "¿Qué decides primero?",
+      "correcta": "Qué significa cada casilla",
+      "distractores": [
+        "El tipo de bucle",
+        "El nombre del método",
+        "Cuánta memoria tiene el servidor"
+      ],
+      "explicacion": "Si no cabe en una frase, aún no está clara.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-dinamica-04",
+      "tema": "dinamica",
+      "conceptos": [
+        "algoritmos-dinamica-monedas"
+      ],
+      "enunciado": "Monedas de 1, 3 y 4. ¿De dónde sale `mejor[6]`?",
+      "correcta": "Del menor de tres casillas, más 1",
+      "distractores": [
+        "De `mejor[6]`",
+        "De `mejor[5]` solo",
+        "De sumar todas las casillas anteriores"
+      ],
+      "explicacion": "La última moneda fue un 1, un 3 o un 4.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-dinamica-05",
+      "tema": "dinamica",
+      "conceptos": [
+        "algoritmos-dinamica-fib"
+      ],
+      "enunciado": "`fib(40)` pasó de 331 millones de llamadas a…",
+      "correcta": "79",
+      "distractores": [
+        "40 millones",
+        "1.600",
+        "Un millón, una por cada casilla de la tabla"
+      ],
+      "explicacion": "Cada valor se calcula una vez.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-dinamica-06",
+      "tema": "dinamica",
+      "conceptos": [
+        "algoritmos-dinamica-memoria"
+      ],
+      "enunciado": "La tabla solo mira las dos últimas casillas. ¿Qué mejoras?",
+      "correcta": "Guardar solo esas dos",
+      "distractores": [
+        "Nada",
+        "El número de pasos",
+        "Usar una tabla el doble de grande"
+      ],
+      "explicacion": "La memoria pasa de `O(n)` a `O(1)`.",
+      "fuente": "https://algs4.cs.princeton.edu/11model/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-elegir-tecnica-01",
+      "tema": "elegir-tecnica",
+      "conceptos": [
+        "algoritmos-elegir-tecnica-ordenado"
+      ],
+      "enunciado": "El enunciado dice «ordenado». ¿Qué pruebas primero?",
+      "correcta": "Búsqueda binaria o dos punteros",
+      "distractores": [
+        "Vuelta atrás",
+        "Una pila",
+        "Una tabla hash, que aprovecha el orden"
+      ],
+      "explicacion": "El orden permite descartar.",
+      "fuente": "https://algs4.cs.princeton.edu/cheatsheet/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-elegir-tecnica-02",
+      "tema": "elegir-tecnica",
+      "conceptos": [
+        "algoritmos-elegir-tecnica-tamano"
+      ],
+      "enunciado": "Hay 1.000.000 de datos. ¿Qué descartas?",
+      "correcta": "`O(n²)`",
+      "distractores": [
+        "`O(n)`",
+        "`O(n log n)`",
+        "`O(log n)`, que es demasiado lento"
+      ],
+      "explicacion": "Sería un billón de pasos.",
+      "fuente": "https://algs4.cs.princeton.edu/cheatsheet/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-elegir-tecnica-03",
+      "tema": "elegir-tecnica",
+      "conceptos": [
+        "algoritmos-elegir-tecnica-veces"
+      ],
+      "enunciado": "«¿Qué palabra aparece más veces?» ¿Qué usas?",
+      "correcta": "Una tabla hash",
+      "distractores": [
+        "Dos punteros",
+        "Dijkstra",
+        "Una pila con la última palabra arriba"
+      ],
+      "explicacion": "Contar por clave es su trabajo.",
+      "fuente": "https://algs4.cs.princeton.edu/cheatsheet/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-elegir-tecnica-04",
+      "tema": "elegir-tecnica",
+      "conceptos": [
+        "algoritmos-elegir-tecnica-primero"
+      ],
+      "enunciado": "¿Qué haces antes de escribir código?",
+      "correcta": "Preguntar por los casos raros",
+      "distractores": [
+        "Elegir el editor",
+        "Optimizar",
+        "Escribir deprisa para que sobre tiempo"
+      ],
+      "explicacion": "¿Vacío? ¿Repetidos? ¿Negativos?",
+      "fuente": "https://algs4.cs.princeton.edu/cheatsheet/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-elegir-tecnica-05",
+      "tema": "elegir-tecnica",
+      "conceptos": [
+        "algoritmos-elegir-tecnica-simple"
+      ],
+      "enunciado": "Solo se te ocurre la solución lenta. ¿Qué haces?",
+      "correcta": "Decirla con su coste y mejorarla",
+      "distractores": [
+        "Callar",
+        "Rendirte",
+        "Escribir la rápida aunque no sepas si funciona"
+      ],
+      "explicacion": "Ya tienes algo que funciona y desde donde mejorar.",
+      "fuente": "https://algs4.cs.princeton.edu/cheatsheet/",
+      "verificada": true
+    },
+    {
+      "id": "algoritmos-elegir-tecnica-06",
+      "tema": "elegir-tecnica",
+      "conceptos": [
+        "algoritmos-elegir-tecnica-atasco"
+      ],
+      "enunciado": "Te atascas a mitad. ¿Qué ayuda?",
+      "correcta": "Decirlo y volver al ejemplo pequeño",
+      "distractores": [
+        "Callar hasta verlo",
+        "Borrar todo",
+        "Cambiar de problema sin decir por qué"
+      ],
+      "explicacion": "Si saben dónde estás, pueden darte una pista.",
+      "fuente": "https://algs4.cs.princeton.edu/cheatsheet/",
+      "verificada": true
+    }
+  ]
+}

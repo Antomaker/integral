@@ -1,0 +1,37 @@
+{
+  "titulo": "El archivo de pedidos",
+  "pasos": [
+    {
+      "titulo": "La clave tiene que encajar",
+      "texto": "El pedido trae el número de su cliente. El 1 encuentra a Ana y entra. El 99 no encuentra a nadie: la clave foránea lo rechaza y no se guarda.",
+      "rotulos": { "r-clientes": "clientes", "r-pedidos": "pedidos", "r-bueno": "cliente_id: 1", "r-malo": "cliente_id: 99" }
+    },
+    {
+      "titulo": "JOIN junta las dos mitades",
+      "texto": "Cada pedido va a buscar a su cliente y salen en la misma fila. Ana sale dos veces porque tiene dos pedidos. En las tablas no ha cambiado nada: lo que viaja es una copia.",
+      "rotulos": { "r-clientes": "clientes", "r-pedidos": "pedidos", "r-resultado": "2 filas" }
+    },
+    {
+      "titulo": "Luis no tiene pareja",
+      "texto": "Luis no ha comprado. Con `join` se queda fuera y nadie avisa. Con `left join` baja también su ficha, y el hueco del pedido queda en `null`.",
+      "rotulos": { "r-resultado": "left join: 3 filas", "r-luis": "Luis", "r-null": "null" }
+    },
+    {
+      "titulo": "La transacción lo deshace",
+      "texto": "Dentro de `begin`, las dos tazas salen del almacén. Falta el plato y la orden falla: se enciende la luz roja y las tazas **vuelven a su sitio**. Fuera, nadie llegó a verlas salir.",
+      "rotulos": { "r-almacen": "Taza: 2", "r-transaccion": "begin … rollback" }
+    },
+    {
+      "titulo": "El documento ya viene entero",
+      "texto": "El pedido de MongoDB lleva sus líneas dentro y sale en una sola lectura. Del cliente solo lleva el número: para ver su nombre hace falta otro viaje.",
+      "rotulos": { "r-documento": "1 lectura", "r-ficha": "clienteId: +1 lectura" }
+    }
+  ],
+  "cede": "Repartir evita contradicciones, pero ver un pedido exige juntar cuatro tablas. El documento se lee de una vez, pero nadie vigila que el cliente al que apunta exista.",
+  "documentacion": [
+    { "titulo": "Claves foráneas, en el manual de PostgreSQL (en inglés)", "url": "https://www.postgresql.org/docs/current/tutorial-fk.html" },
+    { "titulo": "JOIN entre tablas, en el manual de PostgreSQL (en inglés)", "url": "https://www.postgresql.org/docs/current/tutorial-join.html" },
+    { "titulo": "Transacciones, en el manual de PostgreSQL (en inglés)", "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html" },
+    { "titulo": "$lookup, en el manual de MongoDB (en inglés)", "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/" }
+  ]
+}

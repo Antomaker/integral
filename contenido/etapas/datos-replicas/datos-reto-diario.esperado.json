@@ -1,0 +1,8 @@
+[
+  { "tanda": 1, "nombre": "Taza", "existencias": 6, "version": 5 },
+  { "tanda": 1, "nombre": "Plato", "existencias": 5, "version": 7 },
+  { "tanda": 1, "nombre": "Libro", "existencias": 4, "version": 1 },
+  { "tanda": 2, "nombre": "Taza", "existencias": 6, "version": 5 },
+  { "tanda": 2, "nombre": "Plato hondo", "existencias": 3, "version": 10 },
+  { "tanda": 2, "nombre": "Libro", "existencias": 0, "version": 2 }
+]

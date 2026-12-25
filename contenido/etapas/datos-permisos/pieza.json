@@ -1,0 +1,36 @@
+{
+  "titulo": "La cámara de credenciales",
+  "pasos": [
+    {
+      "titulo": "Guardar la huella",
+      "texto": "Dos personas traen **la misma** contraseña. A cada una se le añade su sal y la prensa la convierte en una huella distinta. La contraseña no se guarda.",
+      "rotulos": { "r-prensa": "bcrypt", "r-caja": "Solo huellas" }
+    },
+    {
+      "titulo": "Llaves para el puesto",
+      "texto": "Las llaves cuelgan de **cada puesto**, no de cada persona. Ana tiene dos puestos: le llegan las llaves de los dos.",
+      "rotulos": { "r-personas": "Usuarios", "r-puestos": "Roles", "r-llaves": "Permisos" }
+    },
+    {
+      "titulo": "Seguir el camino",
+      "texto": "¿Puede Ana abrir esta puerta? De la persona al puesto y **del puesto a la llave**. Luis hace el mismo camino y al final no hay llave.",
+      "rotulos": { "r-personas": "Ana y Luis", "r-puerta": "pedidos:devolver" }
+    },
+    {
+      "titulo": "La orden por un lado, el dato por otro",
+      "texto": "Pegado a la orden, el texto del cliente la cambia y **salen todas las fichas**. Por su propio tubo, solo es un nombre que buscar: no hay nadie que se llame así.",
+      "rotulos": { "r-orden": "La orden", "r-dato": "' or '1'='1", "r-caja": "clientes" }
+    },
+    {
+      "titulo": "Lo justo",
+      "texto": "La web entraba con la llave maestra. Se le cambia por otra que abre **dos cajones**. Cuando alguien la roba y prueba en los demás, no se abren.",
+      "rotulos": { "r-robot": "tienda_web", "r-cajones": "grant select, insert" }
+    }
+  ],
+  "cede": "Cada permiso separado es una decisión que alguien mantendrá, y cada función nueva puede pedir uno más. A cambio, un descuido o un robo llegan mucho menos lejos.",
+  "documentacion": [
+    { "titulo": "Guardar contraseñas, en OWASP (en inglés)", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" },
+    { "titulo": "Evitar la inyección SQL, en OWASP (en inglés)", "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" },
+    { "titulo": "Permisos, en el manual de PostgreSQL (en inglés)", "url": "https://www.postgresql.org/docs/16/ddl-priv.html" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "titulo": "Pensar como quien entra",
+  "resumen": "Ya hay cerraduras. Ahora, mirar la tienda con los ojos de quien quiere entrar, decidir qué se protege primero y preparar lo que pasa cuando algo falla.",
+  "ruta": "arquitectura",
+  "capitulo": 4,
+  "requiere": ["spring-acceso", "arquitectura-cache"]
+}

@@ -1,0 +1,7 @@
+{
+  "titulo": "Quién llama a la puerta",
+  "resumen": "Visitantes, clientes y empleados comparten casi todo, menos lo que pueden ver. Escríbelo una vez y cierra la familia para que nadie se cuele.",
+  "ruta": "java",
+  "capitulo": 4,
+  "requiere": ["java-contrato"]
+}

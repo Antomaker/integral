@@ -1,0 +1,36 @@
+{
+  "titulo": "La despensa de cristal",
+  "pasos": [
+    {
+      "titulo": "Un fallo",
+      "texto": "Piden la taza y la despensa está **vacía**. Hay que bajar al almacén. De vuelta, se contesta y se deja una copia para el siguiente.",
+      "rotulos": { "r-cliente": "¿La taza?", "r-cache": "Caché", "r-base": "Base de datos" }
+    },
+    {
+      "titulo": "Un acierto",
+      "texto": "Piden la taza tres veces más. Las tres se contestan **desde la despensa**. El almacén no se ha movido.",
+      "rotulos": { "r-cache": "3 aciertos", "r-base": "0 lecturas" }
+    },
+    {
+      "titulo": "La copia envejece",
+      "texto": "En el almacén, el precio ha cambiado. La despensa sigue dando **el viejo**, hasta que se acaba su tiempo y la copia se tira sola.",
+      "rotulos": { "r-reloj": "TTL", "r-cache": "19,90 €", "r-base": "24 €" }
+    },
+    {
+      "titulo": "Borrar al cambiar",
+      "texto": "Ahora el cambio lo haces tú: **primero el almacén** y después, fuera la copia. Quien venga detrás ya se lleva el precio nuevo.",
+      "rotulos": { "r-base": "1. Cambiar", "r-cache": "2. Borrar" }
+    },
+    {
+      "titulo": "La avalancha",
+      "texto": "La copia caduca con seis personas delante. Las seis van al almacén **a la vez** y lo ponen en rojo. Con un turno, va una, y las demás esperan su copia.",
+      "rotulos": { "r-cliente": "6 a la vez", "r-turno": "synchronized", "r-base": "Base de datos" }
+    }
+  ],
+  "cede": "Contestas antes y la base descansa, a cambio de tener dos sitios con el mismo dato y de enseñar a veces el viejo. Y si la base se acostumbra a la caché, perderla es una avería.",
+  "documentacion": [
+    { "titulo": "El patrón cache-aside, en Azure (en inglés)", "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside" },
+    { "titulo": "Caché HTTP, en MDN", "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Caching" },
+    { "titulo": "Métodos synchronized, en Java (en inglés)", "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/syncmeth.html" }
+  ]
+}

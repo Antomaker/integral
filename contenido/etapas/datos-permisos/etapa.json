@@ -1,0 +1,7 @@
+{
+  "titulo": "Quién puede qué",
+  "resumen": "La puerta está abierta a la red. Antes de poner un portero hay que tener la lista: quién es cada uno, qué puede hacer y qué puede hacer tu propio programa.",
+  "ruta": "datos",
+  "capitulo": 4,
+  "requiere": ["datos-indices"]
+}

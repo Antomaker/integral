@@ -1,0 +1,37 @@
+{
+  "titulo": "La torre del todo o nada",
+  "pasos": [
+    {
+      "titulo": "La referencia se vuelve número",
+      "texto": "En memoria, el pedido está unido a Ana por un cable: es una referencia. Al guardarlo, Hibernate no copia a Ana en la fila. Escribe solo su número en `cliente_id`.",
+      "rotulos": { "r-pedido": "pedido.cliente()", "r-hibernate": "Hibernate", "r-pedidos": "cliente_id: 1" }
+    },
+    {
+      "titulo": "Guardas uno y van todos",
+      "texto": "Añades dos líneas al pedido y llamas una sola vez a `save`. La cascada manda las líneas detrás, cada una a su tabla.",
+      "rotulos": { "r-pedido": "save(pedido)", "r-pedidos": "pedidos", "r-lineas": "lineas: 2 filas" }
+    },
+    {
+      "titulo": "Cuatro viajes o uno",
+      "texto": "Pedir los pedidos es un viaje. Después, cada nombre es otro: tres clientes, tres viajes más. Las fichas rojas los cuentan. Con `join fetch` basta la ficha verde.",
+      "rotulos": { "r-cuatro": "1 + 3 consultas", "r-una": "join fetch: 1", "r-clientes": "clientes" }
+    },
+    {
+      "titulo": "La transacción lo deshace",
+      "texto": "Se abre la cúpula y salen dos tazas. Falta el plato y el método lanza una `RuntimeException`: se enciende la luz roja y Spring deshace. Las tazas vuelven y no queda ningún pedido.",
+      "rotulos": { "r-productos": "Taza: 2", "r-transaccion": "@Transactional" }
+    },
+    {
+      "titulo": "La llamada que no pasa por la puerta",
+      "texto": "La primera llamada llega de fuera, cruza el arco y el arco abre la transacción. La segunda nace dentro y va directa al otro método: nadie cruza el arco, así que no hay cúpula.",
+      "rotulos": { "r-proxy": "proxy", "r-servicio": "Tienda", "r-dentro": "this.guardar()" }
+    }
+  ],
+  "cede": "Escribes menos SQL y casi nada de transacciones, pero ahora importan cosas que no se ven: cuántas consultas hay detrás de un `for`, de quién hereda una excepción y desde dónde se llama a un método.",
+  "documentacion": [
+    { "titulo": "Transacciones con @Transactional, en Spring Framework (en inglés)", "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html" },
+    { "titulo": "Qué excepciones deshacen, en Spring Framework (en inglés)", "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html" },
+    { "titulo": "Consultas con @Query y @Modifying, en Spring Data JPA (en inglés)", "url": "https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html" },
+    { "titulo": "Asociaciones y carga, en la guía de Hibernate ORM (en inglés)", "url": "https://docs.hibernate.org/orm/7.4/userguide/html_single/" }
+  ]
+}

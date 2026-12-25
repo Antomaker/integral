@@ -1,0 +1,37 @@
+{
+  "titulo": "Las torres gemelas",
+  "pasos": [
+    {
+      "titulo": "La copia de anoche",
+      "texto": "La caja fuerte guarda la foto de anoche, con dos pedidos. Hoy han entrado otros dos. Se rompe el disco y se restaura la foto: vuelven los de ayer y **los de hoy no estaban en ella**.",
+      "rotulos": { "r-boveda": "Copia de anoche", "r-primaria": "Se restaura", "r-perdidos": "2 pedidos perdidos" }
+    },
+    {
+      "titulo": "No esperar",
+      "texto": "Copia asíncrona. La primaria confirma a la tienda en cuanto guarda, y después copia. El segundo pedido se confirma, pero la primaria cae antes de mandarlo. La réplica nunca supo de él.",
+      "rotulos": { "r-app": "Confirmado", "r-primaria": "Primaria", "r-replica": "Falta el 1002" }
+    },
+    {
+      "titulo": "Esperar",
+      "texto": "Copia síncrona. El pedido llega a las dos torres y solo entonces vuelve el «guardado». Tarda un viaje más. Cuando la primaria cae, en la réplica están los dos.",
+      "rotulos": { "r-app": "Confirmado", "r-primaria": "Primaria", "r-replica": "1001 y 1002" }
+    },
+    {
+      "titulo": "El relevo",
+      "texto": "El vigilante pregunta tres veces y no recibe respuesta. Primero aísla a la antigua, después le da el mando a la réplica. Si la antigua despierta, nadie le manda pedidos.",
+      "rotulos": { "r-vigia": "3 silencios", "r-primaria": "Aislada", "r-replica": "Nueva primaria" }
+    },
+    {
+      "titulo": "Reintentar con la misma clave",
+      "texto": "El pedido se guarda, pero la respuesta se pierde. La tienda reintenta con **la misma clave**. La base la reconoce, no guarda nada y contesta que ya estaba.",
+      "rotulos": { "r-app": "clave: 7b1e…", "r-replica": "unique (clave)" }
+    }
+  ],
+  "cede": "Cada torre que añades cuesta dinero y trae un fallo nuevo: réplicas que se retrasan, relevos que se equivocan, primarias dobles. Menos pérdida y menos espera a la vez no se consigue gratis.",
+  "documentacion": [
+    { "titulo": "Alta disponibilidad y réplicas, en el manual de PostgreSQL (en inglés)", "url": "https://www.postgresql.org/docs/16/high-availability.html" },
+    { "titulo": "Copia síncrona, en el manual de PostgreSQL (en inglés)", "url": "https://www.postgresql.org/docs/16/warm-standby.html#SYNCHRONOUS-REPLICATION" },
+    { "titulo": "pg_dump y pg_restore, en el manual de PostgreSQL (en inglés)", "url": "https://www.postgresql.org/docs/16/backup-dump.html" },
+    { "titulo": "INSERT … ON CONFLICT, en el manual de PostgreSQL (en inglés)", "url": "https://www.postgresql.org/docs/16/sql-insert.html#SQL-ON-CONFLICT" }
+  ]
+}

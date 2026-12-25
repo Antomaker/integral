@@ -1,0 +1,7 @@
+{
+  "titulo": "No preguntar dos veces",
+  "resumen": "Mil visitas miran la misma taza y la base la busca mil veces. Guarda la respuesta cerca, y aprende a convivir con un dato que puede estar viejo.",
+  "ruta": "arquitectura",
+  "capitulo": 3,
+  "requiere": ["arquitectura-caida", "java-contrato"]
+}

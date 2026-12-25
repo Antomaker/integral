@@ -1,0 +1,7 @@
+{
+  "titulo": "Encontrar sin recorrer",
+  "resumen": "Con cien pedidos todo va rápido. Con un millón, la misma consulta se arrastra. Dale a la base una forma de ir directa, y aprende qué te cobra por ella.",
+  "ruta": "datos",
+  "capitulo": 3,
+  "requiere": ["datos-pedido"]
+}

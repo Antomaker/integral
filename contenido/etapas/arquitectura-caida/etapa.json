@@ -1,0 +1,7 @@
+{
+  "titulo": "Cuando cae la base de datos",
+  "resumen": "Los pedidos de la tienda viven en un solo disco. Rómpelo antes de que se rompa solo y decide cuánto estás dispuesto a perder y cuánto a pagar.",
+  "ruta": "arquitectura",
+  "capitulo": 2,
+  "requiere": ["arquitectura-peticion", "datos-pedido"]
+}

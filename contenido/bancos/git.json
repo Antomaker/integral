@@ -1,0 +1,1708 @@
+{
+  "titulo": "Git",
+  "ruta": "arquitectura",
+  "simulacro": {
+    "preguntas": 20,
+    "minutos": 25
+  },
+  "temas": {
+    "repositorio": {
+      "titulo": "Qué guarda Git",
+      "doc": "https://git-scm.com/docs/git-init"
+    },
+    "preparar": {
+      "titulo": "El área de preparación",
+      "doc": "https://git-scm.com/docs/git-add"
+    },
+    "historial": {
+      "titulo": "Leer el historial",
+      "doc": "https://git-scm.com/docs/git-log"
+    },
+    "ramas": {
+      "titulo": "Ramas",
+      "doc": "https://git-scm.com/docs/git-switch"
+    },
+    "fusionar": {
+      "titulo": "Fusionar",
+      "doc": "https://git-scm.com/docs/git-merge"
+    },
+    "conflictos": {
+      "titulo": "Conflictos",
+      "doc": "https://git-scm.com/docs/git-merge#_how_conflicts_are_presented"
+    },
+    "deshacer": {
+      "titulo": "Deshacer antes de compartir",
+      "doc": "https://git-scm.com/docs/git-restore"
+    },
+    "reset-revert": {
+      "titulo": "Reset y revert",
+      "doc": "https://git-scm.com/docs/git-revert"
+    },
+    "rescate": {
+      "titulo": "Apartar, rescatar y marcar",
+      "doc": "https://git-scm.com/docs/git-stash"
+    },
+    "remotos": {
+      "titulo": "Remotos",
+      "doc": "https://git-scm.com/docs/git-push"
+    },
+    "rebase": {
+      "titulo": "Rebase",
+      "doc": "https://git-scm.com/docs/git-rebase"
+    },
+    "equipo": {
+      "titulo": "Trabajar en equipo",
+      "doc": "https://git-scm.com/docs/gitworkflows"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "git-repositorio-01",
+      "tema": "repositorio",
+      "conceptos": [
+        "commit"
+      ],
+      "enunciado": "¿Qué guarda Git en cada commit?",
+      "correcta": "Una foto de todos los archivos seguidos en ese momento, con autor, fecha, mensaje y el commit anterior",
+      "distractores": [
+        "Solo las líneas que cambiaron respecto al commit anterior",
+        "Una copia de la carpeta entera, incluida la carpeta .git",
+        "La lista de archivos que cambiaron, sin su contenido"
+      ],
+      "explicacion": "Git guarda instantáneas completas. Los archivos que no cambian no se copian: el commit apunta a la misma versión de antes.",
+      "trampa": "Ver diferencias es lo que hace `git diff` al mostrarlas, no cómo las guarda.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-repositorio-02",
+      "tema": "repositorio",
+      "conceptos": [
+        "init"
+      ],
+      "enunciado": "¿Qué crea `git init` en una carpeta?",
+      "correcta": "La carpeta oculta .git, donde vive todo el historial",
+      "distractores": [
+        "Un repositorio en GitHub",
+        "Un primer commit vacío",
+        "Una copia de seguridad de la carpeta"
+      ],
+      "explicacion": "`git init` solo prepara la carpeta: crea `.git` y no guarda nada hasta el primer commit.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-repositorio-03",
+      "tema": "repositorio",
+      "conceptos": [
+        "init"
+      ],
+      "enunciado": "¿Qué pasa si borras la carpeta .git de un proyecto?",
+      "correcta": "Pierdes todo el historial; los archivos de trabajo se quedan como estaban",
+      "distractores": [
+        "Se borran también tus archivos",
+        "Git la vuelve a crear con el historial",
+        "Solo pierdes las ramas, no los commits"
+      ],
+      "explicacion": "Todo el historial, las ramas y las etiquetas viven en `.git`. Sin ella, la carpeta es una carpeta normal.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-repositorio-04",
+      "tema": "repositorio",
+      "conceptos": [
+        "hash"
+      ],
+      "enunciado": "¿Qué identifica a un commit?",
+      "correcta": "Un hash calculado a partir de su contenido, como 5bd3dd7",
+      "distractores": [
+        "Un número correlativo: 1, 2, 3…",
+        "La fecha y la hora en que se hizo",
+        "El nombre de la rama en la que se hizo"
+      ],
+      "explicacion": "El hash sale del contenido, el autor, la fecha, el mensaje y el commit anterior. Lo corto (7 caracteres) basta para nombrarlo.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-repositorio-05",
+      "tema": "repositorio",
+      "conceptos": [
+        "distribuido"
+      ],
+      "enunciado": "¿Por qué se dice que Git es distribuido?",
+      "correcta": "Cada copia del repositorio tiene el historial completo y puede trabajar sin red",
+      "distractores": [
+        "Porque reparte los archivos entre varios servidores",
+        "Porque necesita un servidor central para guardar commits",
+        "Porque cada persona solo tiene sus propios commits"
+      ],
+      "explicacion": "Commit, log, ramas y diff funcionan sin conexión. El servidor es una copia más que el equipo acuerda usar como central.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-repositorio-06",
+      "tema": "repositorio",
+      "conceptos": [
+        "configuracion"
+      ],
+      "enunciado": "¿Qué hace `git config --global user.name \"Ana\"`?",
+      "correcta": "Pone el nombre de autor que llevarán tus próximos commits en todos tus repositorios",
+      "distractores": [
+        "Crea una cuenta en GitHub",
+        "Cambia el autor de los commits ya hechos",
+        "Da permiso a Ana para subir cambios"
+      ],
+      "explicacion": "Es solo una etiqueta que se copia en cada commit nuevo. No da acceso a nada ni cambia lo ya guardado.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-repositorio-07",
+      "tema": "repositorio",
+      "conceptos": [
+        "hash",
+        "historial-inmutable"
+      ],
+      "enunciado": "Si cambiaras una sola letra de un commit antiguo, ¿qué pasaría con los hashes?",
+      "correcta": "Cambia el suyo y el de todos los commits que vienen detrás",
+      "distractores": [
+        "Solo cambia el hash de ese commit",
+        "No cambia ninguno: dependen de la fecha",
+        "Git no deja cambiar un commit de ninguna forma"
+      ],
+      "explicacion": "Cada commit incluye el hash del anterior, así que un cambio se propaga hacia delante. Por eso reescribir historia compartida molesta a los demás.",
+      "trampa": "Git sí deja reescribir (amend, rebase), pero crea commits nuevos.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-repositorio-08",
+      "tema": "repositorio",
+      "conceptos": [
+        "commit"
+      ],
+      "enunciado": "¿Cómo debería ser un buen commit?",
+      "correcta": "Un cambio con un solo propósito que deja el código funcionando",
+      "distractores": [
+        "Todo lo hecho en el día",
+        "Un commit por cada archivo tocado",
+        "Lo más grande posible, para tener pocos"
+      ],
+      "explicacion": "Un commit pequeño y con un propósito se entiende, se revisa y se puede deshacer solo.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-preparar-01",
+      "tema": "preparar",
+      "conceptos": [
+        "staging"
+      ],
+      "enunciado": "¿Cuáles son los tres sitios por los que pasa un cambio en Git?",
+      "correcta": "Carpeta de trabajo, área de preparación y repositorio",
+      "distractores": [
+        "Rama, remoto y etiqueta",
+        "Disco, memoria y servidor",
+        "Archivo, commit y push"
+      ],
+      "explicacion": "Editas en la carpeta, eliges con `git add` lo que entra (preparación) y `git commit` lo guarda en el repositorio.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-preparar-02",
+      "tema": "preparar",
+      "conceptos": [
+        "add"
+      ],
+      "enunciado": "¿Qué hace `git add Producto.java`?",
+      "correcta": "Copia el estado actual del archivo al área de preparación para el próximo commit",
+      "distractores": [
+        "Guarda el archivo en el historial",
+        "Sube el archivo al servidor",
+        "Empieza a vigilarlo y, desde entonces, cada cambio entra solo en el commit"
+      ],
+      "explicacion": "`add` es una foto del momento. Si vuelves a cambiar el archivo, ese cambio no entra hasta otro `add`.",
+      "trampa": "No es «seguir el archivo para siempre»: es preparar esta versión.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-preparar-03",
+      "tema": "preparar",
+      "conceptos": [
+        "status"
+      ],
+      "enunciado": "`git status --short` muestra `?? A.java`. ¿Qué significa?",
+      "correcta": "Es un archivo nuevo que Git aún no sigue",
+      "distractores": [
+        "Tiene un conflicto",
+        "Se ha borrado",
+        "Ya está preparado para el commit"
+      ],
+      "explicacion": "`??` es «sin seguir». Con `git add` pasa a `A ` (añadido y preparado).",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-preparar-04",
+      "tema": "preparar",
+      "conceptos": [
+        "status"
+      ],
+      "enunciado": "`git status --short` muestra ` M Producto.java`, con la M en la segunda columna. ¿Qué significa?",
+      "correcta": "Está modificado en la carpeta de trabajo y aún sin preparar",
+      "distractores": [
+        "Está preparado para el commit",
+        "Se fusionó sin conflictos",
+        "Se movió de carpeta"
+      ],
+      "explicacion": "La primera columna es el área de preparación y la segunda, la carpeta de trabajo. `M ` sería preparado.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-preparar-05",
+      "tema": "preparar",
+      "conceptos": [
+        "diff"
+      ],
+      "enunciado": "¿Qué compara `git diff` sin opciones?",
+      "correcta": "La carpeta de trabajo con el área de preparación: lo que aún no has añadido",
+      "distractores": [
+        "El último commit con el anterior",
+        "Tu rama con la del servidor",
+        "Todo lo cambiado desde el último commit, preparado o no"
+      ],
+      "explicacion": "Para ver lo que ya preparaste, `git diff --staged`.",
+      "trampa": "Si ya hiciste `add` de todo, `git diff` sale vacío aunque haya cambios.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-preparar-06",
+      "tema": "preparar",
+      "conceptos": [
+        "staging"
+      ],
+      "enunciado": "¿Para qué sirve el área de preparación?",
+      "correcta": "Para elegir qué cambios entran en cada commit, aunque hayas tocado más cosas",
+      "distractores": [
+        "Para que Git vaya más rápido",
+        "Porque sin add los archivos no se guardan en disco",
+        "Para enviar los cambios al servidor antes del commit"
+      ],
+      "explicacion": "Puedes arreglar dos cosas y guardarlas en dos commits con propósito propio.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-preparar-07",
+      "tema": "preparar",
+      "conceptos": [
+        "commit-a"
+      ],
+      "enunciado": "¿Qué hace `git commit -am \"Precio\"`?",
+      "correcta": "Prepara y guarda los archivos ya seguidos que cambiaron; los nuevos no entran",
+      "distractores": [
+        "Prepara y guarda todo, incluidos los archivos nuevos",
+        "Modifica el último commit",
+        "Guarda el cambio en todas las ramas"
+      ],
+      "explicacion": "`-a` solo recoge archivos que Git ya sigue. Un archivo nuevo necesita su `git add`.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-preparar-08",
+      "tema": "preparar",
+      "conceptos": [
+        "add"
+      ],
+      "enunciado": "Cambias un archivo, haces `git add` y lo vuelves a cambiar. Al hacer `git commit`, ¿qué versión entra?",
+      "correcta": "La del momento del add; el segundo cambio queda fuera hasta otro add",
+      "distractores": [
+        "La más reciente",
+        "Ninguna: Git pide resolverlo antes",
+        "Las dos, en dos commits"
+      ],
+      "explicacion": "Comprobado: tras el commit, `git status` sigue mostrando el archivo modificado con el segundo cambio.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-historial-01",
+      "tema": "historial",
+      "conceptos": [
+        "log"
+      ],
+      "enunciado": "¿Qué muestra `git log --oneline`?",
+      "correcta": "Un commit por línea: el hash corto y la primera línea del mensaje",
+      "distractores": [
+        "Solo los archivos cambiados",
+        "Las ramas del servidor",
+        "Las órdenes que escribiste en la terminal"
+      ],
+      "explicacion": "Del más nuevo al más antiguo. Con `--graph` dibuja además las ramas.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-historial-02",
+      "tema": "historial",
+      "conceptos": [
+        "gitignore"
+      ],
+      "enunciado": "Pones `*.class` en `.gitignore`. ¿Qué consigue?",
+      "correcta": "Git deja de proponer los .class como archivos nuevos",
+      "distractores": [
+        "Borra los .class del disco",
+        "Quita del historial los .class ya guardados",
+        "Impide compilar"
+      ],
+      "explicacion": "Solo afecta a archivos que Git aún no sigue. Lo ya guardado sigue guardado.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-historial-03",
+      "tema": "historial",
+      "conceptos": [
+        "gitignore",
+        "secretos"
+      ],
+      "enunciado": "Un `.env` con una clave ya se guardó en un commit. Lo añades a `.gitignore` y haces commit. ¿Qué pasa con la clave?",
+      "correcta": "Sigue en el historial: deja de seguirlo con git rm --cached y cambia la clave",
+      "distractores": [
+        "Desaparece del historial",
+        "Git borra el archivo del disco",
+        "Basta con borrar el archivo y hacer commit"
+      ],
+      "explicacion": "Comprobado: tras quitarlo, `git show HEAD~1:.env` todavía enseña la clave. Un secreto que tocó el repositorio se da por comprometido.",
+      "trampa": "Borrarlo arregla el futuro, no el pasado.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-historial-04",
+      "tema": "historial",
+      "conceptos": [
+        "show"
+      ],
+      "enunciado": "¿Qué muestra `git show 5bd3dd7`?",
+      "correcta": "El autor, la fecha, el mensaje y los cambios de ese commit",
+      "distractores": [
+        "Solo el mensaje",
+        "El estado de la rama",
+        "Los archivos que no cambiaron"
+      ],
+      "explicacion": "Con `git show 5bd3dd7 --stat` ves solo qué archivos tocó.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-historial-05",
+      "tema": "historial",
+      "conceptos": [
+        "mensajes"
+      ],
+      "enunciado": "¿Cuál es el mejor mensaje de commit?",
+      "correcta": "«Valida que el precio no sea negativo»",
+      "distractores": [
+        "«cambios»",
+        "«arreglo»",
+        "«viernes»"
+      ],
+      "explicacion": "El mensaje dice qué hace el cambio para quien lo lea dentro de meses. El cómo ya está en el diff.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-historial-06",
+      "tema": "historial",
+      "conceptos": [
+        "log"
+      ],
+      "enunciado": "¿Para qué sirve `git log --oneline --graph`?",
+      "correcta": "Para ver el historial como un dibujo, con las ramas y sus fusiones",
+      "distractores": [
+        "Para dibujar cuántas líneas escribió cada autor",
+        "Para ver la velocidad del repositorio",
+        "Para exportar el historial a una imagen"
+      ],
+      "explicacion": "Las líneas `|\\` y `|/` marcan dónde salió y dónde volvió una rama.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-historial-07",
+      "tema": "historial",
+      "conceptos": [
+        "blame"
+      ],
+      "enunciado": "¿Qué muestra `git blame Producto.java`?",
+      "correcta": "Quién cambió por última vez cada línea, y en qué commit",
+      "distractores": [
+        "Quién rompió el programa",
+        "Las líneas que tienen errores",
+        "Quién creó el archivo"
+      ],
+      "explicacion": "Sirve para encontrar el commit, y con él el porqué, de una línea concreta.",
+      "trampa": "El nombre asusta, pero no busca culpables: busca contexto.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-historial-08",
+      "tema": "historial",
+      "conceptos": [
+        "diff"
+      ],
+      "enunciado": "¿Qué muestra `git diff main descuentos`?",
+      "correcta": "Las diferencias entre lo último de main y lo último de descuentos",
+      "distractores": [
+        "Los commits de descuentos que no están en main",
+        "Los archivos en conflicto",
+        "Lo que falta por preparar en las dos ramas"
+      ],
+      "explicacion": "Compara las dos puntas. Para ver commits que faltan, `git log main..descuentos`.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-ramas-01",
+      "tema": "ramas",
+      "conceptos": [
+        "rama"
+      ],
+      "enunciado": "¿Qué es una rama en Git?",
+      "correcta": "Un nombre que apunta a un commit y avanza con cada commit nuevo",
+      "distractores": [
+        "Una copia de todos los archivos en otra carpeta",
+        "Un repositorio aparte",
+        "Una lista de cambios pendientes"
+      ],
+      "explicacion": "Por eso crearla es instantáneo: no copia nada.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-ramas-02",
+      "tema": "ramas",
+      "conceptos": [
+        "head"
+      ],
+      "enunciado": "¿Qué es HEAD?",
+      "correcta": "El commit en el que estás ahora, normalmente a través de una rama",
+      "distractores": [
+        "El primer commit del repositorio",
+        "La rama del servidor",
+        "El commit más reciente de todas las ramas"
+      ],
+      "explicacion": "Al hacer commit, avanza la rama a la que apunta HEAD.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-ramas-03",
+      "tema": "ramas",
+      "conceptos": [
+        "switch"
+      ],
+      "enunciado": "¿Qué hace `git switch -c descuentos`?",
+      "correcta": "Crea la rama descuentos desde donde estás y te cambia a ella",
+      "distractores": [
+        "Cambia a descuentos solo si existe en el servidor",
+        "Borra la rama y la vuelve a crear",
+        "Copia los commits de descuentos a la rama actual"
+      ],
+      "explicacion": "Sin `-c`, `git switch descuentos` cambia a una rama que ya existe.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-ramas-04",
+      "tema": "ramas",
+      "conceptos": [
+        "rama"
+      ],
+      "enunciado": "¿Cuánto cuesta crear una rama?",
+      "correcta": "Casi nada: guarda el hash de un commit",
+      "distractores": [
+        "Copia todo el proyecto",
+        "Hay que pedir permiso al servidor",
+        "Duplica el historial"
+      ],
+      "explicacion": "Una rama son unos pocos bytes. Crear una por tarea es lo normal.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-ramas-05",
+      "tema": "ramas",
+      "conceptos": [
+        "rama"
+      ],
+      "enunciado": "¿Para qué se trabaja en una rama por tarea?",
+      "correcta": "Para cambiar algo sin romper main y juntarlo cuando funcione",
+      "distractores": [
+        "Porque Git no deja más de diez commits por rama",
+        "Para que cada persona tenga su propio repositorio",
+        "Para que los cambios no ocupen disco"
+      ],
+      "explicacion": "main se queda estable mientras la tarea está a medias.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-ramas-06",
+      "tema": "ramas",
+      "conceptos": [
+        "switch"
+      ],
+      "enunciado": "Tienes cambios sin guardar en un archivo que la otra rama también cambió. Intentas `git switch otra`. ¿Qué pasa?",
+      "correcta": "Git se niega para no pisar tu trabajo: guarda o aparta antes",
+      "distractores": [
+        "Git pierde tus cambios",
+        "Git los fusiona solo",
+        "Git hace un commit automático"
+      ],
+      "explicacion": "Comprobado: responde «Your local changes to the following files would be overwritten». `git stash` o un commit lo resuelven.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-ramas-07",
+      "tema": "ramas",
+      "conceptos": [
+        "borrar-rama"
+      ],
+      "enunciado": "¿Qué hace `git branch -d descuentos` si la rama no se ha fusionado?",
+      "correcta": "Se niega: avisa de que la rama no está fusionada",
+      "distractores": [
+        "La borra con sus commits",
+        "La fusiona antes de borrarla",
+        "La borra solo en el servidor"
+      ],
+      "explicacion": "Comprobado: «the branch is not fully merged». Forzarlo es `-D`, y esos commits quedan sin nombre.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-ramas-08",
+      "tema": "ramas",
+      "conceptos": [
+        "rama"
+      ],
+      "enunciado": "¿Qué muestra `git branch` sin argumentos?",
+      "correcta": "Las ramas locales, con un asterisco en la actual",
+      "distractores": [
+        "Las ramas del servidor",
+        "El historial de la rama actual",
+        "Los commits sin fusionar"
+      ],
+      "explicacion": "Con `-a` incluye también las del remoto (`origin/…`).",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-fusionar-01",
+      "tema": "fusionar",
+      "conceptos": [
+        "fast-forward"
+      ],
+      "enunciado": "¿Cuándo hace Git un fast-forward al fusionar?",
+      "correcta": "Cuando main no ha avanzado desde que saliste: Git solo mueve el nombre hacia delante",
+      "distractores": [
+        "Cuando las dos ramas cambiaron archivos distintos",
+        "Siempre que no hay conflictos",
+        "Cuando la rama tiene un solo commit"
+      ],
+      "explicacion": "Comprobado: «Updating 5bd3dd7..18e905e Fast-forward». No hay commit de fusión.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-fusionar-02",
+      "tema": "fusionar",
+      "conceptos": [
+        "merge-commit"
+      ],
+      "enunciado": "Si las dos ramas avanzaron por separado, ¿qué crea `git merge`?",
+      "correcta": "Un commit de fusión con dos padres",
+      "distractores": [
+        "Una copia de los commits de la otra rama",
+        "Nada: solo mueve el nombre",
+        "Un commit por cada archivo"
+      ],
+      "explicacion": "En `git log --graph` se ve como una línea que se abre y se cierra.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-fusionar-03",
+      "tema": "fusionar",
+      "conceptos": [
+        "merge"
+      ],
+      "enunciado": "Estás en main y escribes `git merge descuentos`. ¿Qué pasa?",
+      "correcta": "Los cambios de descuentos entran en main",
+      "distractores": [
+        "Los cambios de main entran en descuentos",
+        "Las dos se unen en una rama nueva",
+        "Se borra descuentos"
+      ],
+      "explicacion": "Se fusiona hacia la rama en la que estás. descuentos no cambia.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-fusionar-04",
+      "tema": "fusionar",
+      "conceptos": [
+        "merge-base"
+      ],
+      "enunciado": "¿Con qué compara Git las dos ramas al fusionar?",
+      "correcta": "Con su base común: el último commit que comparten",
+      "distractores": [
+        "Con el primer commit del repositorio",
+        "Solo entre ellas, línea por línea",
+        "Con la versión del servidor"
+      ],
+      "explicacion": "Lo que cambió una sola rama desde la base entra solo; lo que cambiaron las dos en el mismo sitio es conflicto.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-fusionar-05",
+      "tema": "fusionar",
+      "conceptos": [
+        "merge-commit"
+      ],
+      "enunciado": "¿Qué indica «Merge made by the 'ort' strategy»?",
+      "correcta": "Git juntó las ramas en un commit de fusión sin conflictos",
+      "distractores": [
+        "Que hubo un conflicto",
+        "Que hizo un fast-forward",
+        "Que la fusión falló"
+      ],
+      "explicacion": "`ort` es el método de fusión por defecto. Si hubiera conflicto, lo diría con «CONFLICT».",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-fusionar-06",
+      "tema": "fusionar",
+      "conceptos": [
+        "no-ff"
+      ],
+      "enunciado": "¿Para qué sirve `git merge --no-ff`?",
+      "correcta": "Para crear commit de fusión aunque bastara un fast-forward, y que se vea dónde estuvo la rama",
+      "distractores": [
+        "Para fusionar sin comprobar conflictos",
+        "Para fusionar sin crear commits",
+        "Para fusionar más rápido"
+      ],
+      "explicacion": "Algunos equipos lo prefieren para leer el historial por tareas. Cuesta un commit más por fusión.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-fusionar-07",
+      "tema": "fusionar",
+      "conceptos": [
+        "ramas-largas"
+      ],
+      "enunciado": "¿Qué cuesta mantener una rama abierta muchas semanas?",
+      "correcta": "Cuanto más tiempo separadas, más conflictos al juntarlas",
+      "distractores": [
+        "Git va más lento",
+        "Ocupa mucho disco",
+        "No se puede fusionar si tiene más de cien commits"
+      ],
+      "explicacion": "Las ramas cortas, que vuelven pronto a main, chocan menos.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-fusionar-08",
+      "tema": "fusionar",
+      "conceptos": [
+        "merge"
+      ],
+      "enunciado": "¿Qué conviene comprobar antes de fusionar una rama en main?",
+      "correcta": "Que compila y pasan las pruebas en la rama",
+      "distractores": [
+        "Que la rama tiene un solo commit",
+        "Que nadie más ha hecho commits",
+        "Que el servidor está apagado"
+      ],
+      "explicacion": "Una fusión sin conflictos puede romper igual: Git junta texto, no comprueba que funcione.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-conflictos-01",
+      "tema": "conflictos",
+      "conceptos": [
+        "conflicto"
+      ],
+      "enunciado": "¿Cuándo hay un conflicto al fusionar?",
+      "correcta": "Cuando las dos ramas cambiaron las mismas líneas de forma distinta",
+      "distractores": [
+        "Cuando las dos ramas tocaron el mismo archivo",
+        "Cuando una rama es más nueva que la otra",
+        "Cuando hay archivos nuevos"
+      ],
+      "explicacion": "Cambios en partes distintas de un archivo se juntan solos.",
+      "trampa": "Mismo archivo no basta: tienen que ser las mismas líneas.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-conflictos-02",
+      "tema": "conflictos",
+      "conceptos": [
+        "marcas"
+      ],
+      "enunciado": "En un conflicto, ¿qué hay entre `<<<<<<< HEAD` y `=======`?",
+      "correcta": "Tu versión: la de la rama en la que estás",
+      "distractores": [
+        "La versión de la otra rama",
+        "La base común",
+        "La versión final"
+      ],
+      "explicacion": "Comprobado: entre `=======` y `>>>>>>> a` está la de la rama que traes.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-conflictos-03",
+      "tema": "conflictos",
+      "conceptos": [
+        "resolver"
+      ],
+      "enunciado": "¿Cómo se termina una fusión con conflicto?",
+      "correcta": "Dejando el archivo como debe quedar, sin marcas, con git add y git commit",
+      "distractores": [
+        "Repitiendo git merge",
+        "Borrando el archivo",
+        "Con git push"
+      ],
+      "explicacion": "`git add` marca el archivo como resuelto; el commit cierra la fusión.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-conflictos-04",
+      "tema": "conflictos",
+      "conceptos": [
+        "merge-abort"
+      ],
+      "enunciado": "¿Qué hace `git merge --abort` en medio de un conflicto?",
+      "correcta": "Vuelve al estado de antes de la fusión",
+      "distractores": [
+        "Acepta tu versión en todos los archivos",
+        "Borra la otra rama",
+        "Guarda la fusión a medias"
+      ],
+      "explicacion": "Comprobado: tras el abort, `git status` queda como antes de fusionar.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-conflictos-05",
+      "tema": "conflictos",
+      "conceptos": [
+        "status"
+      ],
+      "enunciado": "`git status --short` muestra `UU Producto.java`. ¿Qué significa?",
+      "correcta": "Hay un conflicto pendiente en ese archivo",
+      "distractores": [
+        "Lo cambiaron dos personas a la vez en el servidor",
+        "Está actualizado en las dos ramas",
+        "Está sin seguir"
+      ],
+      "explicacion": "UU es «sin fusionar» en las dos columnas. Desaparece al hacer `git add`.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-conflictos-06",
+      "tema": "conflictos",
+      "conceptos": [
+        "resolver"
+      ],
+      "enunciado": "Una rama pone `int precio` y la otra `long precio`. ¿Cómo se resuelve el conflicto?",
+      "correcta": "Decidiendo qué debe quedar: una de las dos o una mezcla",
+      "distractores": [
+        "Siempre gana HEAD",
+        "Siempre gana la más reciente",
+        "Git lo decide al hacer commit"
+      ],
+      "explicacion": "Resolver es una decisión de código. Git solo te enseña las dos versiones.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-conflictos-07",
+      "tema": "conflictos",
+      "conceptos": [
+        "conflicto"
+      ],
+      "enunciado": "¿Qué evita más conflictos?",
+      "correcta": "Ramas cortas que se fusionan pronto, y traer main a menudo",
+      "distractores": [
+        "No usar ramas",
+        "Trabajar todos en el mismo archivo",
+        "Hacer push --force"
+      ],
+      "explicacion": "Cuanto menos se separan las ramas, menos hay que reconciliar.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-conflictos-08",
+      "tema": "conflictos",
+      "conceptos": [
+        "resolver"
+      ],
+      "enunciado": "Has quitado las marcas de un conflicto. ¿Qué haces antes del commit?",
+      "correcta": "Compilar y pasar las pruebas: lo resuelto puede no funcionar",
+      "distractores": [
+        "Nada: sin marcas ya es correcto",
+        "Hacer push",
+        "Borrar la otra rama"
+      ],
+      "explicacion": "Dos cambios correctos por separado pueden romperse al juntarse.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-deshacer-01",
+      "tema": "deshacer",
+      "conceptos": [
+        "restore"
+      ],
+      "enunciado": "¿Qué hace `git restore Producto.java`?",
+      "correcta": "Descarta los cambios sin preparar y deja el archivo como estaba",
+      "distractores": [
+        "Recupera el archivo del servidor",
+        "Saca el archivo del área de preparación",
+        "Deshace el último commit"
+      ],
+      "explicacion": "Lo descartado no va a ninguna papelera: no se puede recuperar.",
+      "trampa": "Es la orden que más trabajo borra sin preguntar.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-deshacer-02",
+      "tema": "deshacer",
+      "conceptos": [
+        "restore-staged"
+      ],
+      "enunciado": "¿Qué hace `git restore --staged N.txt`?",
+      "correcta": "Lo saca del área de preparación sin tocar tus cambios",
+      "distractores": [
+        "Borra el archivo",
+        "Descarta sus cambios",
+        "Lo guarda en un commit"
+      ],
+      "explicacion": "Comprobado: pasa de `A ` a `??`. El archivo sigue en la carpeta.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-deshacer-03",
+      "tema": "deshacer",
+      "conceptos": [
+        "amend"
+      ],
+      "enunciado": "¿Qué hace `git commit --amend -m \"Otro mensaje\"`?",
+      "correcta": "Sustituye el último commit por uno nuevo con lo preparado y ese mensaje",
+      "distractores": [
+        "Añade un commit nuevo detrás del último",
+        "Cambia el mensaje sin cambiar el hash",
+        "Deshace el último commit"
+      ],
+      "explicacion": "El commit corregido es otro, con otro hash.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-deshacer-04",
+      "tema": "deshacer",
+      "conceptos": [
+        "amend",
+        "historial-inmutable"
+      ],
+      "enunciado": "¿Por qué no se hace `--amend` de un commit que ya está en el servidor?",
+      "correcta": "Cambia su hash: quien ya lo tenga verá una historia distinta",
+      "distractores": [
+        "Porque Git no lo permite",
+        "Porque borra el commit del servidor",
+        "Porque pierde el mensaje"
+      ],
+      "explicacion": "Para corregir algo compartido se hace un commit nuevo, o `git revert`.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-deshacer-05",
+      "tema": "deshacer",
+      "conceptos": [
+        "restore-source"
+      ],
+      "enunciado": "¿Qué hace `git restore --source=HEAD~2 Producto.java`?",
+      "correcta": "Trae a la carpeta la versión de dos commits atrás",
+      "distractores": [
+        "Borra los dos últimos commits",
+        "Cambia de rama dos veces",
+        "Compara el archivo con dos commits atrás"
+      ],
+      "explicacion": "Comprobado: el archivo vuelve a esa versión y aparece como modificado, listo para guardarlo si quieres.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-deshacer-06",
+      "tema": "deshacer",
+      "conceptos": [
+        "head"
+      ],
+      "enunciado": "¿Qué significa `HEAD~1`?",
+      "correcta": "El commit anterior a donde estás",
+      "distractores": [
+        "El primer commit",
+        "El siguiente commit",
+        "La rama anterior"
+      ],
+      "explicacion": "`HEAD~2` es dos atrás. Sirve en reset, restore, diff y show.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-deshacer-07",
+      "tema": "deshacer",
+      "conceptos": [
+        "switch",
+        "restore"
+      ],
+      "enunciado": "¿Por qué existen `git switch` y `git restore` si ya existía `git checkout`?",
+      "correcta": "checkout hacía dos cosas distintas, cambiar de rama y descartar cambios; ahora cada orden hace una",
+      "distractores": [
+        "checkout se borró de Git",
+        "switch y restore son más rápidos",
+        "checkout solo funciona en Linux"
+      ],
+      "explicacion": "checkout sigue existiendo. Las órdenes nuevas evitan descartar cambios cuando querías cambiar de rama.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-deshacer-08",
+      "tema": "deshacer",
+      "conceptos": [
+        "restore"
+      ],
+      "enunciado": "¿Qué conviene hacer antes de un `git restore` del que no estás seguro?",
+      "correcta": "Un git stash o un commit: lo descartado con restore no vuelve",
+      "distractores": [
+        "Un git push",
+        "Un git log",
+        "Nada: Git guarda una copia"
+      ],
+      "explicacion": "Con `git stash` el cambio queda apartado y se recupera con `git stash pop`.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-reset-revert-01",
+      "tema": "reset-revert",
+      "conceptos": [
+        "revert"
+      ],
+      "enunciado": "¿Qué hace `git revert HEAD`?",
+      "correcta": "Crea un commit nuevo que deshace el último, sin borrar nada del historial",
+      "distractores": [
+        "Borra el último commit",
+        "Vuelve la carpeta al último commit",
+        "Cambia el mensaje del último commit"
+      ],
+      "explicacion": "Comprobado: aparece «Revert \"Cambio malo\"» y el commit malo sigue en el historial.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-reset-revert-02",
+      "tema": "reset-revert",
+      "conceptos": [
+        "revert"
+      ],
+      "enunciado": "Un commit malo ya está en el servidor y otros lo tienen. ¿Cómo se deshace?",
+      "correcta": "Con git revert: un commit nuevo que lo anula",
+      "distractores": [
+        "Con git reset --hard y push --force",
+        "Borrando el commit en el servidor",
+        "Con git commit --amend"
+      ],
+      "explicacion": "revert no reescribe nada: los demás reciben el arreglo como un commit más.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-reset-revert-03",
+      "tema": "reset-revert",
+      "conceptos": [
+        "reset"
+      ],
+      "enunciado": "¿Qué hace `git reset --soft HEAD~1`?",
+      "correcta": "Quita el último commit y deja sus cambios preparados",
+      "distractores": [
+        "Quita el commit y borra sus cambios",
+        "Quita el commit y deja los cambios sin preparar",
+        "Crea un commit que lo deshace"
+      ],
+      "explicacion": "Comprobado: el archivo queda como `A `. Útil para rehacer el commit.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-reset-revert-04",
+      "tema": "reset-revert",
+      "conceptos": [
+        "reset"
+      ],
+      "enunciado": "¿Qué hace `git reset HEAD~1`, sin opciones?",
+      "correcta": "Quita el último commit y deja sus cambios en la carpeta, sin preparar",
+      "distractores": [
+        "Quita el commit y borra sus cambios",
+        "Quita el commit y deja los cambios preparados",
+        "No hace nada sin --hard"
+      ],
+      "explicacion": "Es el modo `--mixed`, el de por defecto.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-reset-revert-05",
+      "tema": "reset-revert",
+      "conceptos": [
+        "reset-hard"
+      ],
+      "enunciado": "¿Qué hace `git reset --hard HEAD~1`?",
+      "correcta": "Quita el último commit y descarta sus cambios de la carpeta",
+      "distractores": [
+        "Quita el commit y deja los cambios",
+        "Deshace el commit con otro commit",
+        "Borra el repositorio"
+      ],
+      "explicacion": "Comprobado: el archivo del commit desaparece de la carpeta. El commit aún se puede encontrar con `git reflog`.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-reset-revert-06",
+      "tema": "reset-revert",
+      "conceptos": [
+        "reset"
+      ],
+      "enunciado": "¿Qué mueve `git reset`?",
+      "correcta": "La rama actual a otro commit",
+      "distractores": [
+        "Todas las ramas a la vez",
+        "Los archivos a otra carpeta",
+        "El servidor a tu versión"
+      ],
+      "explicacion": "Los modos deciden qué pasa con los cambios: soft los prepara, mixed los deja en la carpeta y hard los descarta.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-reset-revert-07",
+      "tema": "reset-revert",
+      "conceptos": [
+        "revert"
+      ],
+      "enunciado": "¿Qué cedes al usar revert en vez de reset?",
+      "correcta": "El historial guarda el error y su arreglo: más commits, pero nadie pierde nada",
+      "distractores": [
+        "Pierdes los cambios del commit",
+        "Revert no funciona en ramas",
+        "Tienes que hacer push --force"
+      ],
+      "explicacion": "Es la opción segura en lo compartido.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-reset-revert-08",
+      "tema": "reset-revert",
+      "conceptos": [
+        "reset-hard"
+      ],
+      "enunciado": "Tienes cambios sin guardar y haces `git reset --hard`. ¿Qué pasa con ellos?",
+      "correcta": "Se pierden: los archivos seguidos vuelven al último commit",
+      "distractores": [
+        "Git los aparta solo",
+        "Se guardan en un commit",
+        "Se quedan en la carpeta"
+      ],
+      "explicacion": "Lo que no estaba en un commit no aparece en el reflog.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rescate-01",
+      "tema": "rescate",
+      "conceptos": [
+        "stash"
+      ],
+      "enunciado": "¿Qué hace `git stash`?",
+      "correcta": "Aparta los cambios sin guardar y deja la carpeta limpia para recuperarlos después",
+      "distractores": [
+        "Borra los cambios sin guardar",
+        "Hace un commit temporal en el servidor",
+        "Guarda una copia de la rama"
+      ],
+      "explicacion": "Sirve para atender otra cosa y volver.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rescate-02",
+      "tema": "rescate",
+      "conceptos": [
+        "stash"
+      ],
+      "enunciado": "¿Qué hace `git stash pop`?",
+      "correcta": "Vuelve a aplicar lo último apartado y lo quita de la lista",
+      "distractores": [
+        "Muestra lo apartado sin aplicarlo",
+        "Borra todo lo apartado",
+        "Aplica lo apartado y lo deja en la lista"
+      ],
+      "explicacion": "Si hay conflicto al aplicarlo, lo deja en la lista. `git stash list` muestra lo apartado.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rescate-03",
+      "tema": "rescate",
+      "conceptos": [
+        "stash"
+      ],
+      "enunciado": "Haces `git stash` con un archivo nuevo que Git no sigue. ¿Qué le pasa?",
+      "correcta": "Se queda en la carpeta: stash no lo aparta salvo con -u",
+      "distractores": [
+        "Se aparta con los demás",
+        "Se borra",
+        "Git lo añade solo"
+      ],
+      "explicacion": "Comprobado: tras `git stash`, el archivo nuevo sigue apareciendo como `??`.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rescate-04",
+      "tema": "rescate",
+      "conceptos": [
+        "reflog"
+      ],
+      "enunciado": "¿Qué es `git reflog`?",
+      "correcta": "El registro local de dónde ha estado HEAD: permite volver a commits que ya no están en ninguna rama",
+      "distractores": [
+        "El historial del servidor",
+        "La lista de ramas borradas",
+        "Los mensajes de error de Git"
+      ],
+      "explicacion": "Comprobado: tras un `reset --hard`, el reflog sigue mostrando el commit «T».",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rescate-05",
+      "tema": "rescate",
+      "conceptos": [
+        "reflog"
+      ],
+      "enunciado": "¿Qué límite tiene el reflog?",
+      "correcta": "Solo existe en tu copia y sus entradas caducan con el tiempo",
+      "distractores": [
+        "Solo guarda los diez últimos movimientos",
+        "Se comparte al hacer push",
+        "No registra los reset"
+      ],
+      "explicacion": "Por defecto guarda unos 90 días. No sirve para trabajo que nunca llegó a un commit.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rescate-06",
+      "tema": "rescate",
+      "conceptos": [
+        "tag"
+      ],
+      "enunciado": "¿Qué es una etiqueta como `v1`?",
+      "correcta": "Un nombre fijo para un commit que, a diferencia de una rama, no avanza",
+      "distractores": [
+        "Una rama de solo lectura",
+        "Un comentario en un commit",
+        "Una copia del proyecto"
+      ],
+      "explicacion": "Se usa para marcar versiones que se publicaron o que funcionan.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rescate-07",
+      "tema": "rescate",
+      "conceptos": [
+        "tag"
+      ],
+      "enunciado": "¿En qué se diferencia una etiqueta anotada (`git tag -a v1 -m \"…\"`) de una ligera?",
+      "correcta": "La anotada guarda autor, fecha y mensaje; la ligera es solo un nombre",
+      "distractores": [
+        "La ligera no se puede borrar",
+        "La anotada se sube sola al servidor",
+        "No hay diferencia"
+      ],
+      "explicacion": "Para versiones publicadas se recomienda la anotada.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rescate-08",
+      "tema": "rescate",
+      "conceptos": [
+        "tag",
+        "push"
+      ],
+      "enunciado": "¿Sube `git push` tus etiquetas al servidor?",
+      "correcta": "No: hay que pedirlo con git push origin v1, o --tags",
+      "distractores": [
+        "Sí, siempre",
+        "Solo las anotadas",
+        "Solo si la rama es main"
+      ],
+      "explicacion": "Las etiquetas viajan aparte de las ramas.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-remotos-01",
+      "tema": "remotos",
+      "conceptos": [
+        "origin"
+      ],
+      "enunciado": "¿Qué es `origin`?",
+      "correcta": "El nombre por defecto del repositorio del que clonaste",
+      "distractores": [
+        "La rama principal",
+        "El primer commit",
+        "Una copia de seguridad automática"
+      ],
+      "explicacion": "Es solo un nombre: `git remote -v` muestra a qué dirección apunta.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-remotos-02",
+      "tema": "remotos",
+      "conceptos": [
+        "fetch"
+      ],
+      "enunciado": "¿Qué hace `git fetch`?",
+      "correcta": "Descarga lo nuevo del remoto a origin/main sin tocar tu rama",
+      "distractores": [
+        "Descarga y fusiona en tu rama",
+        "Sube tus commits",
+        "Borra tus cambios locales"
+      ],
+      "explicacion": "Comprobado: tras el fetch, `git status -sb` dice `[behind 1]` y tu main sigue igual.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-remotos-03",
+      "tema": "remotos",
+      "conceptos": [
+        "pull"
+      ],
+      "enunciado": "¿Qué hace `git pull`?",
+      "correcta": "Un fetch y después junta lo descargado con tu rama",
+      "distractores": [
+        "Solo descarga, sin tocar tu rama",
+        "Sube tus commits",
+        "Sustituye tu rama por la del servidor"
+      ],
+      "explicacion": "Por defecto junta con un merge; con `--rebase`, pone tus commits encima.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-remotos-04",
+      "tema": "remotos",
+      "conceptos": [
+        "push-rechazado"
+      ],
+      "enunciado": "`git push` responde `! [rejected] main -> main (fetch first)`. ¿Qué pasa?",
+      "correcta": "El servidor tiene commits que tú no: trae primero con git pull y vuelve a subir",
+      "distractores": [
+        "No tienes permiso para subir",
+        "Tu rama tiene un conflicto",
+        "El servidor está caído"
+      ],
+      "explicacion": "Comprobado: tras `git pull --rebase`, el push entra.",
+      "trampa": "La salida rápida, `push --force`, borraría el trabajo del otro.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-remotos-05",
+      "tema": "remotos",
+      "conceptos": [
+        "seguimiento"
+      ],
+      "enunciado": "`git status -sb` muestra `## main...origin/main [behind 1]`. ¿Qué significa?",
+      "correcta": "origin/main tiene un commit que tu main no tiene",
+      "distractores": [
+        "Tu main tiene un commit sin subir",
+        "Hay un conflicto",
+        "La rama está borrada en el servidor"
+      ],
+      "explicacion": "`ahead` sería al revés: tienes commits sin subir.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-remotos-06",
+      "tema": "remotos",
+      "conceptos": [
+        "clone"
+      ],
+      "enunciado": "¿Qué hace `git clone`?",
+      "correcta": "Copia el repositorio entero con su historial y configura origin",
+      "distractores": [
+        "Copia solo el último commit",
+        "Copia los archivos sin historial",
+        "Crea un repositorio vacío en el servidor"
+      ],
+      "explicacion": "Después de clonar, tu copia es tan completa como la del servidor.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-remotos-07",
+      "tema": "remotos",
+      "conceptos": [
+        "push"
+      ],
+      "enunciado": "¿Qué hace `git push -u origin main`?",
+      "correcta": "Sube main y la liga a origin/main, para que push y pull funcionen sin argumentos",
+      "distractores": [
+        "Sube todas las ramas",
+        "Fusiona main con origin",
+        "Borra la rama en el servidor"
+      ],
+      "explicacion": "Comprobado: `git branch -vv` muestra `[origin/main]` junto a main.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-remotos-08",
+      "tema": "remotos",
+      "conceptos": [
+        "push-force"
+      ],
+      "enunciado": "¿Qué pasa si haces `git push --force` sobre una rama compartida?",
+      "correcta": "Sustituye la historia del servidor por la tuya y borra lo que otros subieron",
+      "distractores": [
+        "Sube más rápido",
+        "Resuelve los conflictos solo",
+        "Crea una rama nueva"
+      ],
+      "explicacion": "Si hace falta, `--force-with-lease` se niega cuando el servidor tiene algo que no has visto.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rebase-01",
+      "tema": "rebase",
+      "conceptos": [
+        "rebase"
+      ],
+      "enunciado": "¿Qué hace `git rebase main` estando en tu rama?",
+      "correcta": "Vuelve a aplicar tus commits encima de main, uno a uno, como commits nuevos",
+      "distractores": [
+        "Fusiona main en tu rama con un commit de fusión",
+        "Borra los commits de main",
+        "Copia tu rama dentro de main"
+      ],
+      "explicacion": "Los commits reaplicados tienen hashes nuevos.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rebase-02",
+      "tema": "rebase",
+      "conceptos": [
+        "rebase",
+        "merge"
+      ],
+      "enunciado": "¿Qué ganas y qué cedes con rebase frente a merge?",
+      "correcta": "Ganas un historial en línea recta; cedes que tus commits se reescriben con hashes nuevos",
+      "distractores": [
+        "Ganas velocidad; cedes los conflictos",
+        "Ganas seguridad; cedes historial",
+        "No hay diferencia"
+      ],
+      "explicacion": "merge conserva cómo pasó todo; rebase lo cuenta como si hubiera sido en fila.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rebase-03",
+      "tema": "rebase",
+      "conceptos": [
+        "regla-de-oro"
+      ],
+      "enunciado": "¿Cuál es la regla de oro del rebase?",
+      "correcta": "No rebasar commits que otros ya tienen",
+      "distractores": [
+        "Rebasar siempre antes de un merge",
+        "No rebasar ramas con conflictos",
+        "Hacer rebase solo en main"
+      ],
+      "explicacion": "Si los demás tienen los commits viejos y tú subes los nuevos, la historia se duplica.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rebase-04",
+      "tema": "rebase",
+      "conceptos": [
+        "pull-rebase"
+      ],
+      "enunciado": "¿Qué hace `git pull --rebase`?",
+      "correcta": "Trae lo del servidor y pone tus commits locales encima, sin commit de fusión",
+      "distractores": [
+        "Trae lo del servidor y crea un commit de fusión",
+        "Sube tus commits y luego descarga",
+        "Descarta tus commits locales"
+      ],
+      "explicacion": "Comprobado: «Successfully rebased» y el historial queda en línea.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rebase-05",
+      "tema": "rebase",
+      "conceptos": [
+        "rebase",
+        "conflicto"
+      ],
+      "enunciado": "Un rebase se para con un conflicto. ¿Cómo sigues?",
+      "correcta": "Resuelves, haces git add y git rebase --continue; o git rebase --abort para volver atrás",
+      "distractores": [
+        "Con git commit y git merge",
+        "Con git push --force",
+        "Borrando la rama"
+      ],
+      "explicacion": "El rebase va commit a commit, así que puede pararse varias veces.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rebase-06",
+      "tema": "rebase",
+      "conceptos": [
+        "rebase-interactivo"
+      ],
+      "enunciado": "¿Para qué sirve `git rebase -i HEAD~3`?",
+      "correcta": "Para reordenar, unir o reescribir los tres últimos commits antes de compartirlos",
+      "distractores": [
+        "Para deshacer los tres últimos commits",
+        "Para fusionar tres ramas",
+        "Para ver los tres últimos commits"
+      ],
+      "explicacion": "Se abre un editor con una línea por commit y una orden delante (pick, squash, reword…).",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rebase-07",
+      "tema": "rebase",
+      "conceptos": [
+        "squash"
+      ],
+      "enunciado": "¿Qué es hacer squash de varios commits?",
+      "correcta": "Unirlos en uno solo",
+      "distractores": [
+        "Borrarlos",
+        "Separarlos en ramas",
+        "Subirlos a la vez"
+      ],
+      "explicacion": "Útil para limpiar «arreglo», «otro arreglo» antes de proponer el cambio.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-rebase-08",
+      "tema": "rebase",
+      "conceptos": [
+        "rebase"
+      ],
+      "enunciado": "¿Qué información se pierde al usar rebase en vez de merge?",
+      "correcta": "Que esos commits se hicieron en paralelo con los de main",
+      "distractores": [
+        "Los cambios de tus commits",
+        "Los mensajes de los commits",
+        "Los autores"
+      ],
+      "explicacion": "El contenido y los autores se conservan; cambia el orden aparente y los hashes.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-equipo-01",
+      "tema": "equipo",
+      "conceptos": [
+        "pull-request"
+      ],
+      "enunciado": "¿Qué es una pull request?",
+      "correcta": "Una petición para fusionar una rama, donde otros revisan y comentan antes de que entre",
+      "distractores": [
+        "Una orden de Git para traer cambios",
+        "Un permiso para hacer push",
+        "Una copia del repositorio"
+      ],
+      "explicacion": "No es parte de Git: la dan servicios como GitHub o GitLab sobre las ramas.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-equipo-02",
+      "tema": "equipo",
+      "conceptos": [
+        "trunk-based"
+      ],
+      "enunciado": "¿Qué es trabajar «basado en el tronco» (trunk-based)?",
+      "correcta": "Todos integran en main a menudo, con ramas que duran horas o un día",
+      "distractores": [
+        "Cada persona tiene su main propio",
+        "Nadie usa ramas nunca",
+        "Se fusiona una vez al mes"
+      ],
+      "explicacion": "Menos conflictos y entrega continua, a cambio de necesitar buenas pruebas automáticas.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-equipo-03",
+      "tema": "equipo",
+      "conceptos": [
+        "git-flow"
+      ],
+      "enunciado": "¿Qué propone Git Flow?",
+      "correcta": "Ramas largas de develop, release y hotfix para preparar versiones",
+      "distractores": [
+        "Una sola rama para todo",
+        "Fusionar siempre con rebase",
+        "Una rama por persona"
+      ],
+      "explicacion": "Da control sobre cada versión, a cambio de más fusiones y ramas que se separan más.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-equipo-04",
+      "tema": "equipo",
+      "conceptos": [
+        "secretos"
+      ],
+      "enunciado": "Una contraseña se subió al repositorio hace tres meses y ya la borraste del archivo. ¿Cómo está?",
+      "correcta": "Comprometida: el historial la conserva, hay que cambiarla",
+      "distractores": [
+        "Segura: ya no está en el archivo",
+        "Segura si el repositorio es privado",
+        "Depende del lenguaje"
+      ],
+      "explicacion": "Cualquiera con una copia puede leer el commit antiguo. Cambiar la contraseña es la única salida segura.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-equipo-05",
+      "tema": "equipo",
+      "conceptos": [
+        "proteger-main"
+      ],
+      "enunciado": "¿Qué es proteger la rama main en el servidor?",
+      "correcta": "Que solo entren cambios por pull request, con revisión y pruebas",
+      "distractores": [
+        "Cifrar la rama",
+        "Hacer copias de main cada día",
+        "Impedir que nadie la lea"
+      ],
+      "explicacion": "Evita que un push directo rompa lo que todos usan.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-equipo-06",
+      "tema": "equipo",
+      "conceptos": [
+        "integracion-continua"
+      ],
+      "enunciado": "¿Qué es la integración continua?",
+      "correcta": "Que cada push ejecute la compilación y las pruebas automáticamente",
+      "distractores": [
+        "Fusionar cada noche a mano",
+        "Hacer push cada cinco minutos",
+        "Que Git resuelva los conflictos solo"
+      ],
+      "explicacion": "El servidor avisa si un cambio rompe algo antes de fusionarlo.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-equipo-07",
+      "tema": "equipo",
+      "conceptos": [
+        "fork"
+      ],
+      "enunciado": "¿Qué es un fork?",
+      "correcta": "Una copia de un repositorio en tu cuenta para proponer cambios sin permiso de escritura en el original",
+      "distractores": [
+        "Una rama del repositorio original",
+        "Un conflicto entre dos ramas",
+        "Un repositorio borrado"
+      ],
+      "explicacion": "Es lo habitual en código abierto: cambias tu copia y abres una pull request al original.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    },
+    {
+      "id": "git-equipo-08",
+      "tema": "equipo",
+      "conceptos": [
+        "squash"
+      ],
+      "enunciado": "Al cerrar una pull request eliges «Squash and merge». ¿Qué entra en main?",
+      "correcta": "Un solo commit con todos los cambios de la rama",
+      "distractores": [
+        "Todos los commits de la rama, tal cual",
+        "Un commit de fusión con dos padres",
+        "Nada hasta que hagas push"
+      ],
+      "explicacion": "main queda limpio, a cambio de perder los pasos intermedios de la rama.",
+      "fuente": "Documentación de Git (git-scm.com), comprobada con git 2.52",
+      "verificada": true
+    }
+  ]
+}

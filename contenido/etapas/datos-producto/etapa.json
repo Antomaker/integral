@@ -1,0 +1,8 @@
+{
+  "titulo": "Tabla o documento",
+  "resumen": "Guarda el mismo producto en PostgreSQL y en MongoDB, y descubre qué te exige y qué te permite cada uno.",
+  "ruta": "datos",
+  "capitulo": 1,
+  "requiere": ["java-producto"],
+  "escudos": ["mongodb-documentos", "spring-cimientos"]
+}

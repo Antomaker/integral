@@ -1,0 +1,31 @@
+{
+  "titulo": "La torre de productos",
+  "pasos": [
+    {
+      "titulo": "Llegan los datos",
+      "texto": "`new Producto(\"Taza\", precio)` mete un nombre y un precio en la máquina. Todavía no hay un producto: solo datos sueltos en la cinta.",
+      "rotulos": { "r-constructor": "Constructor", "r-dato": "\"Taza\", 10" }
+    },
+    {
+      "titulo": "El constructor comprueba",
+      "texto": "El precio cumple la regla, así que el constructor rellena los campos y sale un `Producto`. Por la cinta nunca pasa uno a medio hacer.",
+      "rotulos": { "r-constructor": "precio ≥ 0 ✓", "r-producto": "Producto" }
+    },
+    {
+      "titulo": "Un precio imposible",
+      "texto": "Con −5 el constructor lanza una excepción y termina ahí. `new` no devuelve nada: quien llamó se entera en el momento, no semanas después en una factura.",
+      "rotulos": { "r-constructor": "precio ≥ 0 ✗", "r-malo": "\"Taza\", −5", "r-excepcion": "IllegalArgumentException" }
+    },
+    {
+      "titulo": "Nadie lo toca desde fuera",
+      "texto": "`private` es la funda: otro código puede pedir el precio con un método, pero `taza.precio = -5` ni siquiera compila.",
+      "rotulos": { "r-brazo": "Otra clase", "r-producto": "private precio" }
+    }
+  ],
+  "cede": "Cada regla es código que escribes y pruebas, y cambiar el precio obliga a pasar por un método o a crear otro objeto.",
+  "documentacion": [
+    { "titulo": "Constructores, en el tutorial de Java", "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html" },
+    { "titulo": "Control de acceso: private y los demás", "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html" },
+    { "titulo": "IllegalArgumentException, en la API de Java 25", "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" }
+  ]
+}

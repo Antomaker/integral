@@ -1,0 +1,8 @@
+{
+  "titulo": "Del portátil a la calle",
+  "resumen": "La API funciona en tu equipo. Pruébala como la usará un cliente, métela en una imagen y enséñale a decir si está bien, para poder cambiarla sin cerrar.",
+  "ruta": "spring",
+  "capitulo": 5,
+  "requiere": ["spring-acceso", "java-pruebas"],
+  "escudos": ["spring-produccion"]
+}

@@ -1,0 +1,114 @@
+{
+  "titulo": "SQL",
+  "ruta": "datos",
+  "temas": {
+    "agrupar": {
+      "titulo": "Filtrar y agrupar",
+      "doc": "https://www.postgresql.org/docs/current/tutorial-agg.html"
+    },
+    "join": {
+      "titulo": "JOIN",
+      "doc": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+    },
+    "relaciones-sql": {
+      "titulo": "Relaciones entre tablas",
+      "doc": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    },
+    "modificar": {
+      "titulo": "Modificar datos",
+      "doc": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "sp-14-10",
+      "tema": "agrupar",
+      "conceptos": ["agrupar"],
+      "enunciado": "¿Qué cláusula filtra filas ANTES de agrupar?",
+      "correcta": "WHERE",
+      "distractores": [
+        "HAVING",
+        "GROUP BY",
+        "ORDER BY"
+      ],
+      "explicacion": "`WHERE` quita filas antes de formar los grupos; `HAVING` quita grupos ya formados.",
+      "fuente": "Spring_learn (14-10), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-11",
+      "tema": "join",
+      "conceptos": ["join"],
+      "enunciado": "¿Qué JOIN devuelve todas las filas de la tabla izquierda aunque no haya coincidencias?",
+      "correcta": "LEFT JOIN",
+      "distractores": [
+        "INNER JOIN",
+        "RIGHT JOIN",
+        "CROSS JOIN"
+      ],
+      "explicacion": "Las filas sin pareja salen con `NULL` en las columnas de la tabla derecha. `INNER JOIN` las descartaría.",
+      "fuente": "Spring_learn (14-11), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-13",
+      "tema": "relaciones-sql",
+      "conceptos": ["relaciones-sql"],
+      "enunciado": "Una FOREIGN KEY expresa…",
+      "correcta": "Una relación: la columna apunta a la PRIMARY KEY de otra tabla",
+      "distractores": [
+        "Una clave de cifrado",
+        "Un índice de texto",
+        "Una columna calculada"
+      ],
+      "explicacion": "La base rechaza un pedido de un cliente que no existe, y borrar un cliente con pedidos.",
+      "fuente": "Spring_learn (14-13), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-14",
+      "tema": "modificar",
+      "conceptos": ["modificar"],
+      "enunciado": "¿Qué hace `UPDATE usuarios SET activo = false` sin `WHERE`?",
+      "correcta": "Desactiva TODAS las filas de la tabla — clásico desastre",
+      "distractores": [
+        "Actualiza una fila",
+        "Falla por sintaxis",
+        "Nada"
+      ],
+      "explicacion": "Sin `WHERE` la condición la cumplen todas. Antes de un `UPDATE`, ejecuta un `SELECT` con el mismo `WHERE`.",
+      "fuente": "Spring_learn (14-14), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-15",
+      "tema": "agrupar",
+      "conceptos": ["agrupar"],
+      "enunciado": "Para contar cuántos usuarios hay por país:",
+      "correcta": "`SELECT pais, COUNT(*) FROM usuarios GROUP BY pais`",
+      "distractores": [
+        "`SELECT COUNT(pais) FROM usuarios`",
+        "`SELECT pais WHERE COUNT(*)`",
+        "`COUNT(usuarios) BY pais`"
+      ],
+      "explicacion": "`GROUP BY` forma un grupo por país y `COUNT(*)` cuenta las filas de cada uno.",
+      "fuente": "Spring_learn (14-15), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-17",
+      "tema": "relaciones-sql",
+      "conceptos": ["relaciones-sql"],
+      "enunciado": "\"No repitas datos: si el nombre del cliente aparece en 50 filas de compras, va en su propia tabla\" describe…",
+      "correcta": "Normalización",
+      "distractores": [
+        "Indexación",
+        "Replicación",
+        "Particionado"
+      ],
+      "explicacion": "El nombre se guarda una vez y se corrige en un solo sitio. A cambio, para verlo junto a la compra necesitas un `JOIN`.",
+      "fuente": "Spring_learn (14-17), explicación añadida",
+      "verificada": false
+    }
+  ]
+}

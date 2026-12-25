@@ -1,0 +1,12 @@
+spring:
+  application.name: taller
+  docker.compose.skip.in-tests: false
+server:
+  address: 127.0.0.1   # ejecuta código arbitrario: nunca debe escuchar fuera de este equipo
+  port: 8090
+taller:
+  origenes: [http://localhost:5173, http://localhost:4173]
+  postgres:
+    url: jdbc:postgresql://127.0.0.1:15432/retos?connectTimeout=3
+    usuario: alumno
+    clave: alumno

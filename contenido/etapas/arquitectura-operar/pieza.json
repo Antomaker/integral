@@ -1,0 +1,37 @@
+{
+  "titulo": "La torre de control",
+  "pasos": [
+    {
+      "titulo": "Más de lo que cabe",
+      "texto": "Entra más gente de la que sale. La fila crece, y al llenarse **la tienda no va más lenta: deja de atender**.",
+      "rotulos": { "r-fila": "Cada segundo, más", "r-tienda": "Atiende 300 por segundo" }
+    },
+    {
+      "titulo": "Esperar, decir que no, crecer",
+      "texto": "La cola guarda unos cuantos y **tiene tope**. Al que no cabe se le dice que no enseguida. La copia nueva llega, pero llega tarde.",
+      "rotulos": { "r-cola": "La cola, con tope", "r-no": "503: vuelve luego", "r-nueva": "La copia nueva" }
+    },
+    {
+      "titulo": "El presupuesto",
+      "texto": "Diez fichas para fallar este mes. Cada incidente gasta las suyas. Cuando no queda ninguna, **se baja la barrera**: no se publica nada nuevo.",
+      "rotulos": { "r-fichas": "Lo que se puede fallar", "r-barrera": "Publicar" }
+    },
+    {
+      "titulo": "Una máquina o muchas",
+      "texto": "A la izquierda, todo en una: si cae, cae todo. A la derecha cae una y **lo que tenía pasa a las otras**.",
+      "rotulos": { "r-una": "Una máquina", "r-muchas": "Varias, y quien las gobierna" }
+    },
+    {
+      "titulo": "Escrito",
+      "texto": "La decisión queda en una página: el contexto, lo que se descartó, **lo que se cede** y qué haría cambiarla. Alrededor, la ciudad que has levantado.",
+      "rotulos": { "r-decision": "La decisión 7", "r-cede": "Qué cedemos" }
+    }
+  ],
+  "cede": "Aguantar más, fallar menos y crecer solo cuestan dinero y piezas que alguien tiene que entender. La arquitectura adecuada es la que aguanta lo que de verdad va a pasar, y deja escrito lo que no aguantará.",
+  "documentacion": [
+    { "titulo": "Qué hacer cuando no das abasto, del libro de SRE (en inglés)", "url": "https://sre.google/sre-book/handling-overload/" },
+    { "titulo": "Aceptar el riesgo, del libro de SRE (en inglés)", "url": "https://sre.google/sre-book/embracing-risk/" },
+    { "titulo": "Qué es Kubernetes", "url": "https://kubernetes.io/es/docs/concepts/overview/" },
+    { "titulo": "Decisiones de arquitectura por escrito (en inglés)", "url": "https://adr.github.io/" }
+  ]
+}

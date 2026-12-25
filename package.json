@@ -1,0 +1,8 @@
+{
+  "name": "integral",
+  "private": true,
+  "scripts": {
+    "start": "node herramientas/arrancar.mjs",
+    "calidad": "node herramientas/calidad.mjs"
+  }
+}

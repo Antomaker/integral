@@ -1,0 +1,32 @@
+{
+  "titulo": "La central de pedidos",
+  "pasos": [
+    {
+      "titulo": "La lista guarda el orden y repite",
+      "texto": "`add` pone cada producto en el siguiente hueco: Taza, Plato y otra Taza. Están los tres, en orden. Para saber cuántas tazas hay, toca contarlas.",
+      "rotulos": { "r-lista": "List: 3 elementos" }
+    },
+    {
+      "titulo": "El mapa tiene un sitio por producto",
+      "texto": "Con `merge`, la segunda taza va al sitio de la primera y la cantidad sube a 2. Dos claves, dos valores: la cuenta ya está hecha.",
+      "rotulos": { "r-taza": "Taza → 2", "r-plato": "Plato → 1" }
+    },
+    {
+      "titulo": "Falla a medias",
+      "texto": "Las dos tazas ya han salido del almacén cuando se descubre que no queda plato. Salta la excepción, pero **nadie devuelve las tazas**: el almacén dice 0 y no se ha vendido nada.",
+      "rotulos": { "r-almacen": "Taza: 0", "r-excepcion": "SinExistencias", "r-hueco": "Plato: 0" }
+    },
+    {
+      "titulo": "Comprobar todo antes de tocar",
+      "texto": "Ahora la lupa mira primero las tazas y después el plato. La excepción es la misma, pero llega antes de mover nada: las dos tazas siguen en su sitio.",
+      "rotulos": { "r-almacen": "Taza: 2", "r-excepcion": "SinExistencias", "r-hueco": "Plato: 0" }
+    }
+  ],
+  "cede": "Recorres el pedido dos veces, y solo protege si nadie más toca el almacén a la vez. Para eso están las transacciones.",
+  "documentacion": [
+    { "titulo": "Colecciones, en dev.java (en inglés)", "url": "https://dev.java/learn/api/collections-framework/" },
+    { "titulo": "Map, en la API de Java 25", "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" },
+    { "titulo": "Excepciones, en dev.java (en inglés)", "url": "https://dev.java/learn/exceptions/" },
+    { "titulo": "Cuándo usar excepciones sin comprobar, en el tutorial de Java", "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html" }
+  ]
+}

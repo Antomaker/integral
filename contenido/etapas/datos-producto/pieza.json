@@ -1,0 +1,31 @@
+{
+  "titulo": "El almacén de dos formas",
+  "pasos": [
+    {
+      "titulo": "La tabla exige la misma forma",
+      "texto": "Cada hueco es una fila y todos tienen la misma forma, la que marcan las columnas. La taza completa entra. A la otra le falta el precio: `not null` la rechaza y no se guarda nada.",
+      "rotulos": { "r-tabla": "Tabla", "r-fila": "Taza, 10", "r-rara": "Taza, null" }
+    },
+    {
+      "titulo": "Sin repetidos",
+      "texto": "`unique` compara con las filas que ya están. La segunda «Taza» es correcta por sí sola, pero su nombre ya existe y la base devuelve un error.",
+      "rotulos": { "r-tabla": "unique (nombre)", "r-doble": "Taza, 12" }
+    },
+    {
+      "titulo": "La colección admite formas distintas",
+      "texto": "Un documento lleva su forma consigo: la taza tiene capacidad y la camiseta, tallas. Entran los dos en la misma colección sin cambiar nada antes.",
+      "rotulos": { "r-coleccion": "Colección", "r-taza": "{ capacidad }", "r-camiseta": "{ tallas: [S, M, L] }" }
+    },
+    {
+      "titulo": "Lo que va junto sale junto",
+      "texto": "La camiseta trae sus tallas dentro: una lectura. La taza solo guarda el id de su marca, así que hace falta ir a buscarla: otra consulta o un `$lookup`.",
+      "rotulos": { "r-camiseta": "1 lectura", "r-taza": "marcaId: 7", "r-marca": "+1 lectura" }
+    }
+  ],
+  "cede": "La tabla rechaza lo inválido, pero cambiar su forma exige migrar. El documento se adapta, pero sin validación también acepta `precio: \"gratis\"`, y no puede pasar de 16 MB.",
+  "documentacion": [
+    { "titulo": "Restricciones, en el manual de PostgreSQL", "url": "https://www.postgresql.org/docs/current/ddl-constraints.html" },
+    { "titulo": "Datos embebidos, en el manual de MongoDB", "url": "https://www.mongodb.com/docs/manual/data-modeling/embedding/" },
+    { "titulo": "Límites de MongoDB", "url": "https://www.mongodb.com/docs/manual/reference/limits/" }
+  ]
+}

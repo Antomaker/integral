@@ -1,0 +1,1610 @@
+{
+  "titulo": "React",
+  "ruta": "spring",
+  "simulacro": {
+    "preguntas": 20,
+    "minutos": 25
+  },
+  "temas": {
+    "javascript": {
+      "titulo": "El JavaScript que usa React",
+      "doc": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+    },
+    "tipos": {
+      "titulo": "Tipos para lo que manda la API",
+      "doc": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    },
+    "componentes": {
+      "titulo": "Componentes y props",
+      "doc": "https://react.dev/learn/passing-props-to-a-component"
+    },
+    "estado": {
+      "titulo": "Estado",
+      "doc": "https://react.dev/learn/state-as-a-snapshot"
+    },
+    "listas": {
+      "titulo": "Listas y condiciones",
+      "doc": "https://react.dev/learn/rendering-lists"
+    },
+    "peticiones": {
+      "titulo": "Pedir datos a la API",
+      "doc": "https://react.dev/reference/react/useEffect"
+    },
+    "carga": {
+      "titulo": "Cargando, vacío, error y datos",
+      "doc": "https://react.dev/learn/choosing-the-state-structure"
+    },
+    "hooks": {
+      "titulo": "Un hook propio",
+      "doc": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+    },
+    "formularios": {
+      "titulo": "Formularios",
+      "doc": "https://react.dev/reference/react-dom/components/input"
+    },
+    "enviar": {
+      "titulo": "Enviar a un POST de Spring",
+      "doc": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+    },
+    "errores": {
+      "titulo": "Los errores de la API",
+      "doc": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html"
+    },
+    "cors": {
+      "titulo": "CORS",
+      "doc": "https://docs.spring.io/spring-security/reference/servlet/integrations/cors.html"
+    },
+    "sesion": {
+      "titulo": "Entrar y mandar el token",
+      "doc": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html"
+    },
+    "pruebas-pantalla": {
+      "titulo": "Probar una pantalla",
+      "doc": "https://testing-library.com/docs/queries/about/"
+    },
+    "publicar": {
+      "titulo": "Publicar",
+      "doc": "https://vite.dev/guide/env-and-mode"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "react-javascript-01",
+      "tema": "javascript",
+      "conceptos": [
+        "react-nulos"
+      ],
+      "enunciado": "`existencias` vale 0. ¿Qué dan `existencias || 5` y `existencias ?? 5`?",
+      "correcta": "5 y 0",
+      "distractores": [
+        "0 y 5",
+        "5 y 5",
+        "0 y 0"
+      ],
+      "explicacion": "`||` sustituye cualquier valor falso, y el 0 lo es. `??` solo `null` y `undefined`.",
+      "trampa": "Con `||`, un producto agotado aparece con 5 unidades.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "verificada": true
+    },
+    {
+      "id": "react-javascript-02",
+      "tema": "javascript",
+      "conceptos": [
+        "react-inmutabilidad"
+      ],
+      "enunciado": "¿Qué hace `{ ...producto, precio: 40 }`?",
+      "correcta": "Crea un objeto nuevo con otro precio",
+      "distractores": [
+        "Cambia el precio de `producto`",
+        "Añade un segundo campo `precio`",
+        "Falla si `producto` ya tiene precio"
+      ],
+      "explicacion": "Copia los campos y el último gana. El original no cambia.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "verificada": true
+    },
+    {
+      "id": "react-javascript-03",
+      "tema": "javascript",
+      "conceptos": [
+        "react-listas"
+      ],
+      "enunciado": "¿Qué devuelve `productos.filter((p) => p.precio < 30)`?",
+      "correcta": "Una lista nueva con los que cumplen",
+      "distractores": [
+        "La misma lista, sin los que no cumplen",
+        "El primero que cumple",
+        "`true` o `false`"
+      ],
+      "explicacion": "`filter` no modifica la original. El primero que cumple lo da `find`.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "verificada": true
+    },
+    {
+      "id": "react-javascript-04",
+      "tema": "javascript",
+      "conceptos": [
+        "react-igualdad"
+      ],
+      "enunciado": "`a` es un objeto. ¿Qué da `a === { ...a }`?",
+      "correcta": "`false`",
+      "distractores": [
+        "`true`",
+        "Depende de sus campos",
+        "Un error al ejecutar"
+      ],
+      "explicacion": "Con objetos, `===` compara si son el mismo, no si se parecen. React se apoya en eso.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "verificada": true
+    },
+    {
+      "id": "react-javascript-05",
+      "tema": "javascript",
+      "conceptos": [
+        "react-nulos"
+      ],
+      "enunciado": "`cliente` puede ser `undefined`. ¿Qué hace `cliente?.nombre`?",
+      "correcta": "Da `undefined` si no hay cliente",
+      "distractores": [
+        "Lanza un error si no hay cliente",
+        "Crea un cliente vacío",
+        "Da un texto vacío si no hay cliente"
+      ],
+      "explicacion": "`?.` se detiene en vez de fallar. Para poner un valor se añade `??`.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "verificada": true
+    },
+    {
+      "id": "react-javascript-06",
+      "tema": "javascript",
+      "conceptos": [
+        "react-listas"
+      ],
+      "enunciado": "¿Qué método convierte una lista de productos en una lista de nombres?",
+      "correcta": "`map`",
+      "distractores": [
+        "`filter`",
+        "`find`",
+        "`push`"
+      ],
+      "explicacion": "`map` aplica la función a cada elemento y devuelve otra lista igual de larga.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "verificada": true
+    },
+    {
+      "id": "react-tipos-01",
+      "tema": "tipos",
+      "conceptos": [
+        "react-json"
+      ],
+      "enunciado": "Spring manda un `LocalDate`. ¿Qué tipo tiene en TypeScript al recibirlo?",
+      "correcta": "`string`",
+      "distractores": [
+        "`Date`",
+        "`LocalDate`",
+        "`number`"
+      ],
+      "explicacion": "JSON no tiene fechas. Llega `\"2026-12-01\"` y, si hace falta, la conviertes tú.",
+      "fuente": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "verificada": true
+    },
+    {
+      "id": "react-tipos-02",
+      "tema": "tipos",
+      "conceptos": [
+        "react-frontera"
+      ],
+      "enunciado": "El tipo dice `precio: number`, pero la API manda `importe`. ¿Qué pasa?",
+      "correcta": "Compila, y falla al usar el precio",
+      "distractores": [
+        "No compila hasta corregirlo",
+        "`fetch` rechaza la respuesta",
+        "TypeScript renombra el campo"
+      ],
+      "explicacion": "Los tipos desaparecen al compilar. `json()` devuelve `any` y nadie lo comprueba.",
+      "trampa": "El tipo es una promesa tuya, no una validación.",
+      "fuente": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "verificada": true
+    },
+    {
+      "id": "react-tipos-03",
+      "tema": "tipos",
+      "conceptos": [
+        "react-union"
+      ],
+      "enunciado": "¿Qué ganas con una unión de `cargando`, `listo` y `error`?",
+      "correcta": "No se pueden mezclar los casos",
+      "distractores": [
+        "La petición va más deprisa",
+        "Los datos se validan al llegar",
+        "Se evita usar `useState`"
+      ],
+      "explicacion": "Solo existe un caso a la vez, y cada uno lleva solo sus datos.",
+      "fuente": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "verificada": true
+    },
+    {
+      "id": "react-tipos-04",
+      "tema": "tipos",
+      "conceptos": [
+        "react-numeros"
+      ],
+      "enunciado": "Un `Long` de Java vale 9007199254740993. ¿Qué lee JavaScript?",
+      "correcta": "9007199254740992",
+      "distractores": [
+        "9007199254740993",
+        "Un error al leer el JSON",
+        "`Infinity`"
+      ],
+      "explicacion": "Por encima de 2⁵³ los enteros pierden precisión. Esos ids se mandan como texto.",
+      "fuente": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "verificada": true
+    },
+    {
+      "id": "react-tipos-05",
+      "tema": "tipos",
+      "conceptos": [
+        "react-numeros"
+      ],
+      "enunciado": "¿Quién debe calcular el total a cobrar?",
+      "correcta": "El servidor, con `BigDecimal`",
+      "distractores": [
+        "La pantalla, con `number`, que es más rápido",
+        "La pantalla, redondeando a dos decimales al final",
+        "Los dos, y se cobra el menor"
+      ],
+      "explicacion": "En JavaScript, `0.1 + 0.2` no da `0.3`. Y lo que calcula la pantalla lo puede cambiar cualquiera.",
+      "fuente": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "verificada": true
+    },
+    {
+      "id": "react-tipos-06",
+      "tema": "tipos",
+      "conceptos": [
+        "react-union"
+      ],
+      "enunciado": "`carga` puede ser `cargando` o `listo`. ¿Cuándo deja TypeScript leer `carga.productos`?",
+      "correcta": "Tras comprobar que `tipo` es `listo`",
+      "distractores": [
+        "Siempre: si no hay, da `undefined`",
+        "Nunca: hay que usar `any`",
+        "Solo dentro de un `useEffect`"
+      ],
+      "explicacion": "La comprobación reduce los casos posibles, como el `switch` sobre un `sealed` en Java.",
+      "fuente": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "verificada": true
+    },
+    {
+      "id": "react-componentes-01",
+      "tema": "componentes",
+      "conceptos": [
+        "react-props"
+      ],
+      "enunciado": "Un componente quiere cambiar una prop que recibe. ¿Qué hace?",
+      "correcta": "Avisa al padre con una función",
+      "distractores": [
+        "Le asigna otro valor",
+        "Usa `setProps`",
+        "La copia y cambia la copia para que el padre se entere"
+      ],
+      "explicacion": "Las props son de solo lectura. Cambia el dato quien lo tiene.",
+      "fuente": "https://react.dev/learn/passing-props-to-a-component",
+      "verificada": true
+    },
+    {
+      "id": "react-componentes-02",
+      "tema": "componentes",
+      "conceptos": [
+        "react-jsx"
+      ],
+      "enunciado": "¿Por qué `<tarjeta />` no usa tu componente `Tarjeta`?",
+      "correcta": "En minúscula se toma por etiqueta HTML",
+      "distractores": [
+        "Falta el `return`",
+        "Las props son obligatorias",
+        "Hay que llamarlo como función"
+      ],
+      "explicacion": "La mayúscula inicial distingue tus componentes de las etiquetas.",
+      "fuente": "https://react.dev/learn/passing-props-to-a-component",
+      "verificada": true
+    },
+    {
+      "id": "react-componentes-03",
+      "tema": "componentes",
+      "conceptos": [
+        "react-children"
+      ],
+      "enunciado": "¿Qué llega en `children`?",
+      "correcta": "Lo escrito entre apertura y cierre",
+      "distractores": [
+        "Los componentes que tiene por encima",
+        "Una lista con todas las props",
+        "El estado del padre"
+      ],
+      "explicacion": "Permite que un componente envuelva contenido que no conoce.",
+      "fuente": "https://react.dev/learn/passing-props-to-a-component",
+      "verificada": true
+    },
+    {
+      "id": "react-componentes-04",
+      "tema": "componentes",
+      "conceptos": [
+        "react-seguridad"
+      ],
+      "enunciado": "Un producto se llama `<script>alert(1)</script>` y pintas `{nombre}`. ¿Qué ocurre?",
+      "correcta": "Se ve el texto y no se ejecuta",
+      "distractores": [
+        "Se ejecuta el código",
+        "React lanza un error",
+        "El nombre desaparece"
+      ],
+      "explicacion": "React trata lo que va entre llaves como texto. `dangerouslySetInnerHTML` quita esa protección.",
+      "fuente": "https://react.dev/learn/passing-props-to-a-component",
+      "verificada": true
+    },
+    {
+      "id": "react-componentes-05",
+      "tema": "componentes",
+      "conceptos": [
+        "react-jsx"
+      ],
+      "enunciado": "¿Para qué sirve `<>…</>`?",
+      "correcta": "Agrupar sin añadir un elemento",
+      "distractores": [
+        "Marcar un componente vacío",
+        "Poner un comentario",
+        "Pintar en segundo plano"
+      ],
+      "explicacion": "Un componente devuelve una sola raíz. El fragmento la da sin meter un `div` de más.",
+      "fuente": "https://react.dev/learn/passing-props-to-a-component",
+      "verificada": true
+    },
+    {
+      "id": "react-componentes-06",
+      "tema": "componentes",
+      "conceptos": [
+        "react-props"
+      ],
+      "enunciado": "¿Cómo le pasas el número 49.9 a `precio`?",
+      "correcta": "`precio={49.9}`",
+      "distractores": [
+        "`precio=\"49.9\"`",
+        "`precio=49.9`",
+        "`{precio: 49.9}`"
+      ],
+      "explicacion": "Entre comillas llega un texto, y `toFixed` fallaría.",
+      "fuente": "https://react.dev/learn/passing-props-to-a-component",
+      "verificada": true
+    },
+    {
+      "id": "react-estado-01",
+      "tema": "estado",
+      "conceptos": [
+        "react-foto"
+      ],
+      "enunciado": "`cantidad` es 0 y un clic hace `setCantidad(cantidad + 1)` dos veces. ¿Cuánto vale después?",
+      "correcta": "1",
+      "distractores": [
+        "2",
+        "0",
+        "Depende del navegador"
+      ],
+      "explicacion": "En esa ejecución `cantidad` es 0 las dos veces. Con `(c) => c + 1` daría 2.",
+      "trampa": "No es un fallo: el valor es el de esa pintada.",
+      "fuente": "https://react.dev/learn/state-as-a-snapshot",
+      "verificada": true
+    },
+    {
+      "id": "react-estado-02",
+      "tema": "estado",
+      "conceptos": [
+        "react-inmutabilidad"
+      ],
+      "enunciado": "Haces `lista.push(x)` y `setLista(lista)`. ¿Por qué no se ve?",
+      "correcta": "Es la misma lista de antes",
+      "distractores": [
+        "`push` no existe en React",
+        "Falta recargar la página",
+        "`setLista` solo admite números"
+      ],
+      "explicacion": "React compara referencias. Pásale una nueva: `[...lista, x]`.",
+      "fuente": "https://react.dev/learn/state-as-a-snapshot",
+      "verificada": true
+    },
+    {
+      "id": "react-estado-03",
+      "tema": "estado",
+      "conceptos": [
+        "react-derivado"
+      ],
+      "enunciado": "El total del carrito sale de sus líneas. ¿Dónde lo guardas?",
+      "correcta": "En ningún sitio: se calcula al pintar",
+      "distractores": [
+        "En otro `useState`, actualizado con un efecto",
+        "En `localStorage`",
+        "En una variable global"
+      ],
+      "explicacion": "Un dato que se calcula y además se guarda acaba contradiciéndose.",
+      "fuente": "https://react.dev/learn/state-as-a-snapshot",
+      "verificada": true
+    },
+    {
+      "id": "react-estado-04",
+      "tema": "estado",
+      "conceptos": [
+        "react-compartir"
+      ],
+      "enunciado": "El buscador y la lista necesitan el mismo texto. ¿Dónde va el estado?",
+      "correcta": "En el padre común más cercano",
+      "distractores": [
+        "En los dos, sincronizados",
+        "En la lista",
+        "En el buscador, y la lista lo lee de la página"
+      ],
+      "explicacion": "Baja como prop a los dos, y el buscador avisa cuando cambia.",
+      "fuente": "https://react.dev/learn/state-as-a-snapshot",
+      "verificada": true
+    },
+    {
+      "id": "react-estado-05",
+      "tema": "estado",
+      "conceptos": [
+        "react-pintar"
+      ],
+      "enunciado": "¿Qué provoca `setCantidad(3)` si antes valía 2?",
+      "correcta": "Que el componente se ejecute otra vez",
+      "distractores": [
+        "Que se recargue la página",
+        "Que cambie `cantidad` en la línea siguiente",
+        "Que se borre el resto del estado"
+      ],
+      "explicacion": "React lo ejecuta con el valor nuevo y cambia en la página lo que varíe.",
+      "fuente": "https://react.dev/learn/state-as-a-snapshot",
+      "verificada": true
+    },
+    {
+      "id": "react-estado-06",
+      "tema": "estado",
+      "conceptos": [
+        "react-estado-props"
+      ],
+      "enunciado": "¿Qué diferencia al estado de las props?",
+      "correcta": "El estado es del propio componente",
+      "distractores": [
+        "Las props cambian solas y el estado no",
+        "El estado llega del padre",
+        "Las props solo admiten textos"
+      ],
+      "explicacion": "Las props las decide quien lo usa. El estado lo recuerda y lo cambia él.",
+      "fuente": "https://react.dev/learn/state-as-a-snapshot",
+      "verificada": true
+    },
+    {
+      "id": "react-listas-01",
+      "tema": "listas",
+      "conceptos": [
+        "react-key"
+      ],
+      "enunciado": "¿Para qué usa React la `key`?",
+      "correcta": "Para saber cuál es cada elemento",
+      "distractores": [
+        "Para ordenar la lista",
+        "Para dar estilo a cada fila",
+        "Para cifrar los datos de la fila"
+      ],
+      "explicacion": "Así conserva o descarta cada fila correctamente entre una pintada y otra.",
+      "fuente": "https://react.dev/learn/rendering-lists",
+      "verificada": true
+    },
+    {
+      "id": "react-listas-02",
+      "tema": "listas",
+      "conceptos": [
+        "react-key"
+      ],
+      "enunciado": "Usas la posición como `key` y añades una fila al principio. ¿Qué puede pasar?",
+      "correcta": "Lo escrito se queda en la fila equivocada",
+      "distractores": [
+        "La lista se pinta al revés",
+        "La fila nueva no aparece",
+        "React lanza un error y se detiene"
+      ],
+      "explicacion": "La fila nueva es ahora «la 0» y hereda el estado de la anterior. Comprobado.",
+      "trampa": "Quitar el aviso de la consola no arregla el fallo.",
+      "fuente": "https://react.dev/learn/rendering-lists",
+      "verificada": true
+    },
+    {
+      "id": "react-listas-03",
+      "tema": "listas",
+      "conceptos": [
+        "react-condiciones"
+      ],
+      "enunciado": "La lista está vacía. ¿Qué pinta `{lista.length && <Lista />}`?",
+      "correcta": "Un 0",
+      "distractores": [
+        "Nada",
+        "La lista vacía",
+        "`false`"
+      ],
+      "explicacion": "`0 && …` da 0, y React pinta los números. Escribe `lista.length > 0 && …`.",
+      "fuente": "https://react.dev/learn/rendering-lists",
+      "verificada": true
+    },
+    {
+      "id": "react-listas-04",
+      "tema": "listas",
+      "conceptos": [
+        "react-filtrar"
+      ],
+      "enunciado": "Tienes 50 productos cargados y un buscador. ¿Cómo obtienes los visibles?",
+      "correcta": "Con `filter` al pintar",
+      "distractores": [
+        "Guardando otra lista en el estado",
+        "Borrando de la lista los que no coinciden",
+        "Con un efecto que los copia"
+      ],
+      "explicacion": "Se calcula de la lista y el texto. Guardarlo aparte crea dos versiones.",
+      "fuente": "https://react.dev/learn/rendering-lists",
+      "verificada": true
+    },
+    {
+      "id": "react-listas-05",
+      "tema": "listas",
+      "conceptos": [
+        "react-key"
+      ],
+      "enunciado": "¿Cuál es la mejor `key` para una fila de producto?",
+      "correcta": "Su `id`",
+      "distractores": [
+        "`Math.random()`",
+        "Su posición",
+        "Su precio"
+      ],
+      "explicacion": "Tiene que ser única y la misma en cada pintada. Una al azar rehace todo cada vez.",
+      "fuente": "https://react.dev/learn/rendering-lists",
+      "verificada": true
+    },
+    {
+      "id": "react-listas-06",
+      "tema": "listas",
+      "conceptos": [
+        "react-filtrar"
+      ],
+      "enunciado": "Hay 200.000 productos en la base. ¿Quién filtra?",
+      "correcta": "La API, y manda una página",
+      "distractores": [
+        "El navegador, tras pedirlos todos",
+        "React, si la `key` es buena",
+        "Los dos, por seguridad"
+      ],
+      "explicacion": "Mandarlos todos es lento y gasta memoria. Se filtra y se pagina en la consulta.",
+      "fuente": "https://react.dev/learn/rendering-lists",
+      "verificada": true
+    },
+    {
+      "id": "react-peticiones-01",
+      "tema": "peticiones",
+      "conceptos": [
+        "react-fetch"
+      ],
+      "enunciado": "La API responde 500. ¿Qué hace `fetch`?",
+      "correcta": "Entrega la respuesta con `ok` en `false`",
+      "distractores": [
+        "Lanza un error",
+        "Devuelve `null`",
+        "Lo intenta otra vez"
+      ],
+      "explicacion": "Solo falla si no hay respuesta. Comprueba `ok` y lanza tú el error.",
+      "fuente": "https://react.dev/reference/react/useEffect",
+      "verificada": true
+    },
+    {
+      "id": "react-peticiones-02",
+      "tema": "peticiones",
+      "conceptos": [
+        "react-dependencias"
+      ],
+      "enunciado": "Un `useEffect` guarda estado y no lleva lista de dependencias. ¿Qué pasa?",
+      "correcta": "Se repite sin parar",
+      "distractores": [
+        "Se ejecuta una sola vez",
+        "No llega a ejecutarse",
+        "React lo corrige solo"
+      ],
+      "explicacion": "Se ejecuta tras cada pintada, y guardar estado provoca otra.",
+      "fuente": "https://react.dev/reference/react/useEffect",
+      "verificada": true
+    },
+    {
+      "id": "react-peticiones-03",
+      "tema": "peticiones",
+      "conceptos": [
+        "react-carrera"
+      ],
+      "enunciado": "Escribes «te» y «tec», y la respuesta de «te» llega la última. ¿Cómo lo evitas?",
+      "correcta": "Cancelando la anterior en la limpieza",
+      "distractores": [
+        "Añadiendo `await`",
+        "Usando `key` en la lista",
+        "Pidiendo las dos otra vez"
+      ],
+      "explicacion": "La limpieza se ejecuta antes de repetir el efecto: ahí se llama a `abort()`.",
+      "fuente": "https://react.dev/reference/react/useEffect",
+      "verificada": true
+    },
+    {
+      "id": "react-peticiones-04",
+      "tema": "peticiones",
+      "conceptos": [
+        "react-strict-mode"
+      ],
+      "enunciado": "En desarrollo ves la petición dos veces. ¿Cuál es la causa más probable?",
+      "correcta": "`StrictMode`, que monta dos veces a propósito",
+      "distractores": [
+        "Spring contesta dos veces a cada petición que recibe",
+        "Un fallo de Vite que se arregla al reinstalar todo",
+        "La API no usa HTTPS"
+      ],
+      "explicacion": "Sirve para descubrir limpiezas olvidadas. En producción ocurre una vez.",
+      "fuente": "https://react.dev/reference/react/useEffect",
+      "verificada": true
+    },
+    {
+      "id": "react-peticiones-05",
+      "tema": "peticiones",
+      "conceptos": [
+        "react-url"
+      ],
+      "enunciado": "¿Para qué sirve `encodeURIComponent(texto)` en la dirección?",
+      "correcta": "Para que un `&` no la corte",
+      "distractores": [
+        "Para cifrar la búsqueda",
+        "Para quitar las tildes",
+        "Para que Spring acepte la petición"
+      ],
+      "explicacion": "Codifica los caracteres con significado en una dirección. No es cifrado.",
+      "fuente": "https://react.dev/reference/react/useEffect",
+      "verificada": true
+    },
+    {
+      "id": "react-peticiones-06",
+      "tema": "peticiones",
+      "conceptos": [
+        "react-dependencias"
+      ],
+      "enunciado": "¿Qué significa `[texto]` al final de un `useEffect`?",
+      "correcta": "Que se repite cuando `texto` cambia",
+      "distractores": [
+        "Que el efecto modifica `texto`",
+        "Que solo se ejecuta si hay texto",
+        "Que espera a que `texto` llegue de la API"
+      ],
+      "explicacion": "Son los valores de los que depende. Con `[]` se ejecuta al aparecer.",
+      "fuente": "https://react.dev/reference/react/useEffect",
+      "verificada": true
+    },
+    {
+      "id": "react-carga-01",
+      "tema": "carga",
+      "conceptos": [
+        "react-casos"
+      ],
+      "enunciado": "Mientras carga, la pantalla dice «No hay productos». ¿Qué falta?",
+      "correcta": "Distinguir cargando de vacío",
+      "distractores": [
+        "Una `key` en la lista",
+        "Un `await` en el componente",
+        "Pedir más productos"
+      ],
+      "explicacion": "La lista empieza vacía. Sin un caso «cargando», parece que no hay nada.",
+      "fuente": "https://react.dev/learn/choosing-the-state-structure",
+      "verificada": true
+    },
+    {
+      "id": "react-carga-02",
+      "tema": "carga",
+      "conceptos": [
+        "react-union"
+      ],
+      "enunciado": "¿Qué problema tienen `cargando`, `error` y `datos` en tres estados sueltos?",
+      "correcta": "Admiten mezclas sin sentido",
+      "distractores": [
+        "No caben en un componente",
+        "React solo permite dos",
+        "Hacen tres peticiones"
+      ],
+      "explicacion": "Pueden quedar `cargando` y `error` a la vez. Un solo estado con tres casos lo impide.",
+      "fuente": "https://react.dev/learn/choosing-the-state-structure",
+      "verificada": true
+    },
+    {
+      "id": "react-carga-03",
+      "tema": "carga",
+      "conceptos": [
+        "react-casos"
+      ],
+      "enunciado": "¿Qué cuatro casos enseña una pantalla con datos de una API?",
+      "correcta": "Cargando, vacío, error y datos",
+      "distractores": [
+        "Entrar, salir, crear y borrar",
+        "GET, POST, PUT y DELETE",
+        "200, 400, 401 y 500"
+      ],
+      "explicacion": "En una prueba técnica, traer los cuatro te distingue.",
+      "fuente": "https://react.dev/learn/choosing-the-state-structure",
+      "verificada": true
+    },
+    {
+      "id": "react-carga-04",
+      "tema": "carga",
+      "conceptos": [
+        "react-accesibilidad"
+      ],
+      "enunciado": "¿Qué aporta `role=\"alert\"` en el mensaje de error?",
+      "correcta": "Que un lector de pantalla lo lea al aparecer",
+      "distractores": [
+        "Que se vea en rojo",
+        "Que el navegador abra una ventana de aviso",
+        "Que el error quede en el registro del servidor"
+      ],
+      "explicacion": "El color y la posición no llegan a quien no ve la pantalla.",
+      "fuente": "https://react.dev/learn/choosing-the-state-structure",
+      "verificada": true
+    },
+    {
+      "id": "react-carga-05",
+      "tema": "carga",
+      "conceptos": [
+        "react-error"
+      ],
+      "enunciado": "La petición falla. ¿Cuál es el mejor mensaje?",
+      "correcta": "Qué pasó y cómo reintentar",
+      "distractores": [
+        "«TypeError: Failed to fetch»",
+        "La traza completa",
+        "Ninguno: la lista vacía ya lo indica"
+      ],
+      "explicacion": "El detalle técnico va a la consola o al registro. A la persona le sirve saber qué hacer.",
+      "fuente": "https://react.dev/learn/choosing-the-state-structure",
+      "verificada": true
+    },
+    {
+      "id": "react-carga-06",
+      "tema": "carga",
+      "conceptos": [
+        "react-union"
+      ],
+      "enunciado": "¿Con qué valor empieza `useState<Carga>`?",
+      "correcta": "`{ tipo: 'cargando' }`",
+      "distractores": [
+        "`undefined`",
+        "`{ tipo: 'listo', productos: [] }`",
+        "`{ tipo: 'error', mensaje: '' }`"
+      ],
+      "explicacion": "Al aparecer aún no hay respuesta. Empezar en «listo» diría que no hay productos.",
+      "fuente": "https://react.dev/learn/choosing-the-state-structure",
+      "verificada": true
+    },
+    {
+      "id": "react-hooks-01",
+      "tema": "hooks",
+      "conceptos": [
+        "react-reglas"
+      ],
+      "enunciado": "¿Dónde se llama a un hook?",
+      "correcta": "Arriba del componente",
+      "distractores": [
+        "Dentro de un `if`, si hace falta",
+        "Dentro del `onClick`",
+        "En cualquier función del archivo"
+      ],
+      "explicacion": "React los identifica por el orden de llamada, que debe ser siempre el mismo.",
+      "fuente": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+      "verificada": true
+    },
+    {
+      "id": "react-hooks-02",
+      "tema": "hooks",
+      "conceptos": [
+        "react-compartir"
+      ],
+      "enunciado": "Dos componentes usan `useProductos`. ¿Qué comparten?",
+      "correcta": "El código, no el estado",
+      "distractores": [
+        "El estado y la petición",
+        "Solo la petición",
+        "Todo, si están en el mismo archivo"
+      ],
+      "explicacion": "Cada uno tiene su carga y pide por su cuenta. Para compartir el dato, súbelo al padre.",
+      "trampa": "Un hook no es un almacén común.",
+      "fuente": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+      "verificada": true
+    },
+    {
+      "id": "react-hooks-03",
+      "tema": "hooks",
+      "conceptos": [
+        "react-nombre"
+      ],
+      "enunciado": "¿Qué tiene que cumplir el nombre de un hook propio?",
+      "correcta": "Empezar por `use`",
+      "distractores": [
+        "Terminar en `Hook`",
+        "Empezar por mayúscula",
+        "Llamarse como su archivo"
+      ],
+      "explicacion": "Así las herramientas saben que deben comprobar sus reglas.",
+      "fuente": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+      "verificada": true
+    },
+    {
+      "id": "react-hooks-04",
+      "tema": "hooks",
+      "conceptos": [
+        "react-efectos"
+      ],
+      "enunciado": "Quieres guardar un pedido al pulsar un botón. ¿Dónde va la petición?",
+      "correcta": "En el `onClick`",
+      "distractores": [
+        "En un `useEffect` que vigila el botón",
+        "En el cuerpo del componente",
+        "En la `key` del botón"
+      ],
+      "explicacion": "Ocurre por una acción concreta. El efecto es para seguir al día con algo de fuera.",
+      "fuente": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+      "verificada": true
+    },
+    {
+      "id": "react-hooks-05",
+      "tema": "hooks",
+      "conceptos": [
+        "react-separar"
+      ],
+      "enunciado": "¿Qué gana `Lista` al mover la petición a `useProductos`?",
+      "correcta": "Queda dedicada a pintar",
+      "distractores": [
+        "La petición tarda menos",
+        "Ya no necesita estado",
+        "La API recibe menos llamadas"
+      ],
+      "explicacion": "Es separar responsabilidades: HTTP, cuándo pedir y cómo se ve.",
+      "fuente": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+      "verificada": true
+    },
+    {
+      "id": "react-hooks-06",
+      "tema": "hooks",
+      "conceptos": [
+        "react-reglas"
+      ],
+      "enunciado": "¿Qué detecta `eslint-plugin-react-hooks`?",
+      "correcta": "Hooks en un `if` y dependencias olvidadas",
+      "distractores": [
+        "Componentes demasiado largos y archivos sin pruebas",
+        "Peticiones lentas",
+        "Claves repetidas en una lista"
+      ],
+      "explicacion": "Son errores fáciles de cometer y difíciles de ver leyendo.",
+      "fuente": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+      "verificada": true
+    },
+    {
+      "id": "react-formularios-01",
+      "tema": "formularios",
+      "conceptos": [
+        "react-prevent-default"
+      ],
+      "enunciado": "Al pulsar «Guardar» la página se recarga. ¿Qué falta?",
+      "correcta": "`evento.preventDefault()`",
+      "distractores": [
+        "`evento.stopPropagation()`",
+        "Un `useEffect`",
+        "`type=\"text\"` en el campo"
+      ],
+      "explicacion": "Enviar y recargar es lo que hace un formulario por defecto.",
+      "fuente": "https://react.dev/reference/react-dom/components/input",
+      "verificada": true
+    },
+    {
+      "id": "react-formularios-02",
+      "tema": "formularios",
+      "conceptos": [
+        "react-controlado"
+      ],
+      "enunciado": "Un campo tiene `value={nombre}` y no deja escribir. ¿Por qué?",
+      "correcta": "Falta `onChange`",
+      "distractores": [
+        "Falta `key`",
+        "`nombre` es un texto",
+        "Está fuera de un `form`"
+      ],
+      "explicacion": "El campo enseña siempre el estado. Si nadie lo cambia, no se mueve.",
+      "fuente": "https://react.dev/reference/react-dom/components/input",
+      "verificada": true
+    },
+    {
+      "id": "react-formularios-03",
+      "tema": "formularios",
+      "conceptos": [
+        "react-numeros"
+      ],
+      "enunciado": "Escriben `12,5` y haces `JSON.stringify({ precio: Number(texto) })`. ¿Qué viaja?",
+      "correcta": "`{\"precio\":null}`",
+      "distractores": [
+        "`{\"precio\":12.5}`",
+        "`{\"precio\":\"12,5\"}`",
+        "`{\"precio\":12}`"
+      ],
+      "explicacion": "`Number(\"12,5\")` es `NaN`, y JSON lo escribe como `null`.",
+      "trampa": "Spring contesta que falta el precio, aunque la persona lo escribió.",
+      "fuente": "https://react.dev/reference/react-dom/components/input",
+      "verificada": true
+    },
+    {
+      "id": "react-formularios-04",
+      "tema": "formularios",
+      "conceptos": [
+        "react-validar"
+      ],
+      "enunciado": "React ya valida el precio. ¿Hace falta `@Valid` en Spring?",
+      "correcta": "Sí: a la API se llega sin la pantalla",
+      "distractores": [
+        "No: sería repetir trabajo",
+        "Solo si hay más de un usuario",
+        "Solo en desarrollo"
+      ],
+      "explicacion": "La validación en pantalla es comodidad. La que decide está en el servidor.",
+      "fuente": "https://react.dev/reference/react-dom/components/input",
+      "verificada": true
+    },
+    {
+      "id": "react-formularios-05",
+      "tema": "formularios",
+      "conceptos": [
+        "react-submit"
+      ],
+      "enunciado": "¿Por qué `onSubmit` en el `form` y no `onClick` en el botón?",
+      "correcta": "También responde a la tecla Intro",
+      "distractores": [
+        "`onClick` no existe en los botones",
+        "`onSubmit` convierte los números",
+        "`onClick` no admite `async`"
+      ],
+      "explicacion": "Quien usa el teclado envía con Intro desde un campo.",
+      "fuente": "https://react.dev/reference/react-dom/components/input",
+      "verificada": true
+    },
+    {
+      "id": "react-formularios-06",
+      "tema": "formularios",
+      "conceptos": [
+        "react-etiqueta"
+      ],
+      "enunciado": "¿Qué aporta rodear el campo con `<label>`?",
+      "correcta": "Le da un nombre que se lee y se pulsa",
+      "distractores": [
+        "Valida que no esté vacío",
+        "Evita que se recargue la página",
+        "Guarda su valor"
+      ],
+      "explicacion": "Sin etiqueta, un lector de pantalla dice «campo de texto» y nada más.",
+      "fuente": "https://react.dev/reference/react-dom/components/input",
+      "verificada": true
+    },
+    {
+      "id": "react-enviar-01",
+      "tema": "enviar",
+      "conceptos": [
+        "react-content-type"
+      ],
+      "enunciado": "Spring contesta 415 a tu `POST`. ¿Qué falta?",
+      "correcta": "`Content-Type: application/json`",
+      "distractores": [
+        "`preventDefault`",
+        "`@RestController`",
+        "Un token"
+      ],
+      "explicacion": "Sin esa cabecera, `fetch` manda un texto como `text/plain`.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "verificada": true
+    },
+    {
+      "id": "react-enviar-02",
+      "tema": "enviar",
+      "conceptos": [
+        "react-doble-envio"
+      ],
+      "enunciado": "¿Para qué se desactiva el botón mientras se envía?",
+      "correcta": "Para evitar un doble clic",
+      "distractores": [
+        "Para que la petición vaya más rápida",
+        "Para que Spring no la rechace",
+        "Para vaciar el formulario"
+      ],
+      "explicacion": "No cubre todo: si la red falla tras guardar, el repetido lo evita el servidor.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "verificada": true
+    },
+    {
+      "id": "react-enviar-03",
+      "tema": "enviar",
+      "conceptos": [
+        "react-finally"
+      ],
+      "enunciado": "¿Por qué `setEnviando(false)` va en `finally`?",
+      "correcta": "Se ejecuta también si falla",
+      "distractores": [
+        "Se ejecuta antes de enviar",
+        "Es el único sitio donde vale `await`",
+        "Evita que se pinte dos veces"
+      ],
+      "explicacion": "Si solo se pusiera al acabar bien, un error dejaría el botón bloqueado.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "verificada": true
+    },
+    {
+      "id": "react-enviar-04",
+      "tema": "enviar",
+      "conceptos": [
+        "react-refrescar"
+      ],
+      "enunciado": "Tras crear, la lista no enseña el producto nuevo. ¿Qué toca?",
+      "correcta": "Volver a pedirla",
+      "distractores": [
+        "Recargar Spring",
+        "Cambiar el `POST` por un `GET`",
+        "Añadir `role=\"alert\"`"
+      ],
+      "explicacion": "La lista guarda lo que llegó antes. Hay que pedirla otra vez o añadir el nuevo a mano.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "verificada": true
+    },
+    {
+      "id": "react-enviar-05",
+      "tema": "enviar",
+      "conceptos": [
+        "react-json"
+      ],
+      "enunciado": "El `record` tiene `nombre` y mandas `{ name: 'Teclado' }`. ¿Qué recibe Spring en `nombre`?",
+      "correcta": "`null`",
+      "distractores": [
+        "`Teclado`",
+        "Un texto vacío",
+        "Nada: no compila"
+      ],
+      "explicacion": "Los campos se emparejan por nombre. `@NotBlank` lo convierte en un 400 claro.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "verificada": true
+    },
+    {
+      "id": "react-enviar-06",
+      "tema": "enviar",
+      "conceptos": [
+        "react-json"
+      ],
+      "enunciado": "¿Qué hace `JSON.stringify(nuevo)`?",
+      "correcta": "Convierte el objeto en texto JSON",
+      "distractores": [
+        "Comprueba que el objeto cumple el tipo",
+        "Lo manda al servidor",
+        "Lo convierte en un formulario"
+      ],
+      "explicacion": "El cuerpo de la petición es texto. No valida nada.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "verificada": true
+    },
+    {
+      "id": "react-errores-01",
+      "tema": "errores",
+      "conceptos": [
+        "react-problem-detail"
+      ],
+      "enunciado": "Con `@Valid`, sin nada más, ¿qué dice el 400 de Spring Boot sobre el campo que falla?",
+      "correcta": "Nada",
+      "distractores": [
+        "Su nombre, en `field`",
+        "Su nombre y el mensaje",
+        "El `record` completo"
+      ],
+      "explicacion": "Trae el estado y la ruta. Hay que añadir los campos en el `@RestControllerAdvice`.",
+      "trampa": "El mensaje de la anotación existe, pero no sale solo.",
+      "fuente": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html",
+      "verificada": true
+    },
+    {
+      "id": "react-errores-02",
+      "tema": "errores",
+      "conceptos": [
+        "react-sin-cuerpo"
+      ],
+      "enunciado": "Llega un 401 sin cuerpo y haces `await respuesta.json()`. ¿Qué pasa?",
+      "correcta": "Falla: no hay JSON que leer",
+      "distractores": [
+        "Devuelve `{}`",
+        "Devuelve `undefined`",
+        "Espera a que llegue el cuerpo"
+      ],
+      "explicacion": "Por eso se añade un `catch` con un valor por defecto.",
+      "fuente": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html",
+      "verificada": true
+    },
+    {
+      "id": "react-errores-03",
+      "tema": "errores",
+      "conceptos": [
+        "react-estados"
+      ],
+      "enunciado": "La API dice 409, «Ya existe Teclado». ¿Qué enseñas?",
+      "correcta": "Ese mensaje, sin borrar lo escrito",
+      "distractores": [
+        "«Error 409»",
+        "La pantalla de entrada",
+        "El formulario vacío"
+      ],
+      "explicacion": "Es algo que la persona puede arreglar: dile qué ocurre y deja su trabajo como estaba.",
+      "fuente": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html",
+      "verificada": true
+    },
+    {
+      "id": "react-errores-04",
+      "tema": "errores",
+      "conceptos": [
+        "react-red"
+      ],
+      "enunciado": "`fetch` lanza `TypeError: Failed to fetch`. ¿Qué sabes?",
+      "correcta": "Que no hubo respuesta que leer",
+      "distractores": [
+        "Que la API respondió 500",
+        "Que el JSON está mal escrito",
+        "Que el tipo no coincide"
+      ],
+      "explicacion": "Servidor apagado, red caída o CORS. La consola dice cuál.",
+      "fuente": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html",
+      "verificada": true
+    },
+    {
+      "id": "react-errores-05",
+      "tema": "errores",
+      "conceptos": [
+        "react-estados"
+      ],
+      "enunciado": "¿Qué enseñas ante un 500?",
+      "correcta": "Un aviso general, sin detalles técnicos",
+      "distractores": [
+        "La traza de Java",
+        "El nombre de la tabla",
+        "El campo que falló"
+      ],
+      "explicacion": "El detalle va al registro del servidor. En pantalla no ayuda y puede dar pistas a un atacante.",
+      "fuente": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html",
+      "verificada": true
+    },
+    {
+      "id": "react-errores-06",
+      "tema": "errores",
+      "conceptos": [
+        "react-problem-detail"
+      ],
+      "enunciado": "¿Cómo sabe el formulario junto a qué campo va cada mensaje?",
+      "correcta": "Con un mapa de campo a mensaje en el 400",
+      "distractores": [
+        "Por el orden de los campos",
+        "Leyendo el texto del `detail`",
+        "Con un estado HTTP distinto por campo"
+      ],
+      "explicacion": "`campos` es un acuerdo entre tu API y tu pantalla.",
+      "fuente": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html",
+      "verificada": true
+    },
+    {
+      "id": "react-cors-01",
+      "tema": "cors",
+      "conceptos": [
+        "react-origen"
+      ],
+      "enunciado": "¿Son el mismo origen `localhost:5173` y `localhost:8080`?",
+      "correcta": "No: cambia el puerto",
+      "distractores": [
+        "Sí: el mismo equipo",
+        "Sí, si los dos usan HTTP",
+        "No: `localhost` nunca tiene origen"
+      ],
+      "explicacion": "El origen es protocolo, nombre y puerto.",
+      "fuente": "https://docs.spring.io/spring-security/reference/servlet/integrations/cors.html",
+      "verificada": true
+    },
+    {
+      "id": "react-cors-02",
+      "tema": "cors",
+      "conceptos": [
+        "react-preflight"
+      ],
+      "enunciado": "Sin `http.cors(…)`, ¿por qué Spring Security rechaza el `OPTIONS` previo?",
+      "correcta": "No lleva el token",
+      "distractores": [
+        "No lleva cuerpo",
+        "Tarda demasiado",
+        "`OPTIONS` no existe en Spring"
+      ],
+      "explicacion": "El navegador pregunta sin credenciales. Hay que dejar que CORS responda antes que la seguridad.",
+      "fuente": "https://docs.spring.io/spring-security/reference/servlet/integrations/cors.html",
+      "verificada": true
+    },
+    {
+      "id": "react-cors-03",
+      "tema": "cors",
+      "conceptos": [
+        "react-proxy"
+      ],
+      "enunciado": "¿Por qué el proxy de Vite evita CORS en desarrollo?",
+      "correcta": "Para el navegador hay un solo origen",
+      "distractores": [
+        "Vite desactiva CORS en el navegador",
+        "Spring reconoce a Vite",
+        "Las peticiones viajan cifradas"
+      ],
+      "explicacion": "El navegador habla con Vite, y Vite con Spring. Entre servidores no hay CORS.",
+      "fuente": "https://docs.spring.io/spring-security/reference/servlet/integrations/cors.html",
+      "verificada": true
+    },
+    {
+      "id": "react-cors-04",
+      "tema": "cors",
+      "conceptos": [
+        "react-proteccion"
+      ],
+      "enunciado": "¿Protege CORS tu API de alguien con `curl`?",
+      "correcta": "No: solo lo aplica el navegador",
+      "distractores": [
+        "Sí, si no usas `*`",
+        "Sí, con HTTPS",
+        "Solo en los `POST`"
+      ],
+      "explicacion": "Limita qué webs leen respuestas. El acceso lo protegen la autenticación y los permisos.",
+      "fuente": "https://docs.spring.io/spring-security/reference/servlet/integrations/cors.html",
+      "verificada": true
+    },
+    {
+      "id": "react-cors-05",
+      "tema": "cors",
+      "conceptos": [
+        "react-no-cors"
+      ],
+      "enunciado": "Añades `mode: 'no-cors'` y ya no hay error. ¿Qué has conseguido?",
+      "correcta": "Una respuesta que no puedes leer",
+      "distractores": [
+        "Que Spring acepte el origen",
+        "Desactivar CORS para tu web",
+        "Mandar el token sin preflight"
+      ],
+      "explicacion": "Es una respuesta opaca, con estado 0. El permiso lo da el servidor.",
+      "trampa": "Quita el mensaje rojo y esconde el problema.",
+      "fuente": "https://docs.spring.io/spring-security/reference/servlet/integrations/cors.html",
+      "verificada": true
+    },
+    {
+      "id": "react-cors-06",
+      "tema": "cors",
+      "conceptos": [
+        "react-diagnostico"
+      ],
+      "enunciado": "En tu código solo ves «Failed to fetch». ¿Dónde está el motivo?",
+      "correcta": "En la consola del navegador",
+      "distractores": [
+        "En `error.stack`",
+        "En `respuesta.status`",
+        "En el `pom.xml`"
+      ],
+      "explicacion": "JavaScript no puede distinguir CORS de un servidor apagado. La consola sí lo dice.",
+      "fuente": "https://docs.spring.io/spring-security/reference/servlet/integrations/cors.html",
+      "verificada": true
+    },
+    {
+      "id": "react-sesion-01",
+      "tema": "sesion",
+      "conceptos": [
+        "react-estados"
+      ],
+      "enunciado": "¿Qué diferencia hay entre 401 y 403?",
+      "correcta": "401: no sé quién eres; 403: no puedes",
+      "distractores": [
+        "401: no puedes; 403: no sé quién eres",
+        "401 es de la pantalla y 403 del servidor",
+        "Ninguna: se usan igual"
+      ],
+      "explicacion": "Con 401 se vuelve a entrar. Con 403, entrar otra vez no cambia nada.",
+      "fuente": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+      "verificada": true
+    },
+    {
+      "id": "react-sesion-02",
+      "tema": "sesion",
+      "conceptos": [
+        "react-almacen"
+      ],
+      "enunciado": "¿Qué riesgo tiene guardar el token en `localStorage`?",
+      "correcta": "Lo lee cualquier script de la página",
+      "distractores": [
+        "Se borra al recargar",
+        "Lo leen las demás webs",
+        "Ocupa demasiado"
+      ],
+      "explicacion": "Si se cuela código ajeno, se lleva el token. Una cookie `HttpOnly` no se puede leer desde JavaScript.",
+      "fuente": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+      "verificada": true
+    },
+    {
+      "id": "react-sesion-03",
+      "tema": "sesion",
+      "conceptos": [
+        "react-permisos"
+      ],
+      "enunciado": "Ocultas el botón «Borrar» a quien no es administrador. ¿Basta?",
+      "correcta": "No: Spring debe comprobarlo",
+      "distractores": [
+        "Sí: no puede pulsarlo",
+        "Sí, si además lo desactivas",
+        "Sí, en producción"
+      ],
+      "explicacion": "La petición se puede hacer sin el botón. El permiso se comprueba en cada una.",
+      "fuente": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+      "verificada": true
+    },
+    {
+      "id": "react-sesion-04",
+      "tema": "sesion",
+      "conceptos": [
+        "react-cabecera"
+      ],
+      "enunciado": "¿Cómo viaja el token en la petición?",
+      "correcta": "`Authorization: Bearer …`",
+      "distractores": [
+        "En la dirección, tras `?token=`",
+        "En `Content-Type`",
+        "Dentro de `key`"
+      ],
+      "explicacion": "En la dirección quedaría en registros y en el historial.",
+      "fuente": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+      "verificada": true
+    },
+    {
+      "id": "react-sesion-05",
+      "tema": "sesion",
+      "conceptos": [
+        "react-centralizar"
+      ],
+      "enunciado": "¿Por qué todas las peticiones pasan por una función `pedir`?",
+      "correcta": "La cabecera y el 401 se tratan una vez",
+      "distractores": [
+        "`fetch` solo se puede llamar desde un archivo",
+        "Así no hace falta CORS",
+        "Así las peticiones van en orden"
+      ],
+      "explicacion": "Si mañana cambia la forma de entrar, se toca un solo sitio.",
+      "fuente": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+      "verificada": true
+    },
+    {
+      "id": "react-sesion-06",
+      "tema": "sesion",
+      "conceptos": [
+        "react-csrf"
+      ],
+      "enunciado": "Con el token en una cookie que viaja sola, ¿de qué hay que protegerse?",
+      "correcta": "De CSRF",
+      "distractores": [
+        "De la inyección SQL",
+        "De los números con coma",
+        "Del preflight"
+      ],
+      "explicacion": "Otra web puede provocar una petición con tu cookie. Ayudan `SameSite` y el token CSRF.",
+      "fuente": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+      "verificada": true
+    },
+    {
+      "id": "react-pruebas-pantalla-01",
+      "tema": "pruebas-pantalla",
+      "conceptos": [
+        "react-consultas"
+      ],
+      "enunciado": "Los datos llegan de una petición. ¿Con qué los buscas?",
+      "correcta": "`findByText`, con `await`",
+      "distractores": [
+        "`getByText`",
+        "`queryByText`",
+        "`document.querySelector`"
+      ],
+      "explicacion": "`findBy` espera a que aparezcan. `getBy` falla en el momento.",
+      "fuente": "https://testing-library.com/docs/queries/about/",
+      "verificada": true
+    },
+    {
+      "id": "react-pruebas-pantalla-02",
+      "tema": "pruebas-pantalla",
+      "conceptos": [
+        "react-consultas"
+      ],
+      "enunciado": "¿Qué usas para comprobar que un mensaje no está?",
+      "correcta": "`queryBy…`, que da `null`",
+      "distractores": [
+        "`getBy…`, que da `null`",
+        "`findBy…`, que da `false`",
+        "`await` con un tiempo largo"
+      ],
+      "explicacion": "`getBy` y `findBy` fallan si no lo encuentran.",
+      "fuente": "https://testing-library.com/docs/queries/about/",
+      "verificada": true
+    },
+    {
+      "id": "react-pruebas-pantalla-03",
+      "tema": "pruebas-pantalla",
+      "conceptos": [
+        "react-comportamiento"
+      ],
+      "enunciado": "¿Qué conviene comprobar en un componente?",
+      "correcta": "Lo que ve quien lo usa",
+      "distractores": [
+        "El valor de cada `useState`",
+        "Cuántas veces se pinta",
+        "El nombre de sus funciones"
+      ],
+      "explicacion": "Si cambias cómo está hecho y se ve igual, la prueba debe seguir en verde.",
+      "fuente": "https://testing-library.com/docs/queries/about/",
+      "verificada": true
+    },
+    {
+      "id": "react-pruebas-pantalla-04",
+      "tema": "pruebas-pantalla",
+      "conceptos": [
+        "react-simular"
+      ],
+      "enunciado": "Tu `fetch` de mentira devuelve `nombre`, pero Spring ya manda `titulo`. ¿Qué dice la prueba?",
+      "correcta": "Pasa, aunque la app esté rota",
+      "distractores": [
+        "Falla: detecta el cambio",
+        "No compila",
+        "Avisa en la consola"
+      ],
+      "explicacion": "Solo comprueba tu parte. Hace falta alguna prueba con las dos en marcha.",
+      "fuente": "https://testing-library.com/docs/queries/about/",
+      "verificada": true
+    },
+    {
+      "id": "react-pruebas-pantalla-05",
+      "tema": "pruebas-pantalla",
+      "conceptos": [
+        "react-accesibilidad"
+      ],
+      "enunciado": "`getByLabelText('Buscar')` no encuentra el campo. ¿Qué puede indicar?",
+      "correcta": "Que el campo no tiene etiqueta",
+      "distractores": [
+        "Que falta `await`, porque los campos tardan en salir",
+        "Que `jsdom` no admite campos",
+        "Que el campo está vacío"
+      ],
+      "explicacion": "Es también un problema real para quien usa un lector de pantalla.",
+      "fuente": "https://testing-library.com/docs/queries/about/",
+      "verificada": true
+    },
+    {
+      "id": "react-pruebas-pantalla-06",
+      "tema": "pruebas-pantalla",
+      "conceptos": [
+        "react-simular"
+      ],
+      "enunciado": "¿Por qué simular `fetch` en la prueba de un componente?",
+      "correcta": "Es rápida y no depende de Spring",
+      "distractores": [
+        "Porque `fetch` no existe en Node",
+        "Porque así se prueba también la API",
+        "Porque React lo exige"
+      ],
+      "explicacion": "También permite provocar un 500 cuando quieras.",
+      "fuente": "https://testing-library.com/docs/queries/about/",
+      "verificada": true
+    },
+    {
+      "id": "react-publicar-01",
+      "tema": "publicar",
+      "conceptos": [
+        "react-secretos"
+      ],
+      "enunciado": "¿Qué pasa con una clave secreta en `VITE_CLAVE`?",
+      "correcta": "Queda visible en el `.js` publicado",
+      "distractores": [
+        "Se cifra al construir",
+        "Solo la ve el servidor",
+        "Vite se niega a construir"
+      ],
+      "explicacion": "Vite copia su valor dentro del código. Los secretos van en Spring.",
+      "fuente": "https://vite.dev/guide/env-and-mode",
+      "verificada": true
+    },
+    {
+      "id": "react-publicar-02",
+      "tema": "publicar",
+      "conceptos": [
+        "react-rutas"
+      ],
+      "enunciado": "`/productos/1` funciona al navegar y da 404 al recargar. ¿Por qué?",
+      "correcta": "El servidor no conoce esa ruta",
+      "distractores": [
+        "Falta la `key` 1",
+        "El producto se borró",
+        "CORS bloquea la recarga"
+      ],
+      "explicacion": "Al recargar se la pide al servidor, que debe devolver `index.html`.",
+      "fuente": "https://vite.dev/guide/env-and-mode",
+      "verificada": true
+    },
+    {
+      "id": "react-publicar-03",
+      "tema": "publicar",
+      "conceptos": [
+        "react-mismo-origen"
+      ],
+      "enunciado": "Pones `dist` en `static` de Spring Boot. ¿Qué te ahorras?",
+      "correcta": "CORS: todo es el mismo origen",
+      "distractores": [
+        "Construir la pantalla",
+        "Las pruebas",
+        "La validación en el servidor"
+      ],
+      "explicacion": "Un solo `.jar` sirve la pantalla y la API.",
+      "fuente": "https://vite.dev/guide/env-and-mode",
+      "verificada": true
+    },
+    {
+      "id": "react-publicar-04",
+      "tema": "publicar",
+      "conceptos": [
+        "react-proxy"
+      ],
+      "enunciado": "El proxy de `vite.config.ts` funciona en tu equipo. ¿Y tras publicar?",
+      "correcta": "No existe: `dist` son solo archivos",
+      "distractores": [
+        "Funciona igual",
+        "Funciona si el puerto es 5173",
+        "Spring lo lee al arrancar"
+      ],
+      "explicacion": "Es del servidor de desarrollo. En producción hace falta el mismo origen, CORS u otro proxy.",
+      "fuente": "https://vite.dev/guide/env-and-mode",
+      "verificada": true
+    },
+    {
+      "id": "react-publicar-05",
+      "tema": "publicar",
+      "conceptos": [
+        "react-variables"
+      ],
+      "enunciado": "Cambias `VITE_API` en el servidor sin volver a construir. ¿Qué ocurre?",
+      "correcta": "Nada: el valor ya está copiado",
+      "distractores": [
+        "La pantalla usa la dirección nueva",
+        "La pantalla deja de cargar",
+        "Spring lo cambia al vuelo"
+      ],
+      "explicacion": "Se fija al construir. Hay que ejecutar otra vez `npm run build`.",
+      "fuente": "https://vite.dev/guide/env-and-mode",
+      "verificada": true
+    },
+    {
+      "id": "react-publicar-06",
+      "tema": "publicar",
+      "conceptos": [
+        "react-construir"
+      ],
+      "enunciado": "¿Qué deja `npm run build` en `dist`?",
+      "correcta": "HTML y JavaScript listos para servir",
+      "distractores": [
+        "Un `.jar`",
+        "Un servidor de Node",
+        "Los archivos `.tsx` sin tocar"
+      ],
+      "explicacion": "Son archivos estáticos: vale cualquier servidor web.",
+      "fuente": "https://vite.dev/guide/env-and-mode",
+      "verificada": true
+    }
+  ]
+}

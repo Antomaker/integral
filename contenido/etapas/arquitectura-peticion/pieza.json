@@ -1,0 +1,31 @@
+{
+  "titulo": "La estación de peticiones",
+  "pasos": [
+    {
+      "titulo": "¿Dónde vive la tienda?",
+      "texto": "El navegador solo tiene un nombre. Pregunta al DNS y recibe una dirección IP. La guarda un tiempo, así que la próxima visita se ahorra este viaje.",
+      "rotulos": { "r-navegador": "Navegador", "r-dns": "DNS", "r-pregunta": "tienda.example", "r-direccion": "192.0.2.10" }
+    },
+    {
+      "titulo": "Abrir la conexión",
+      "texto": "TCP se saluda en tres mensajes: SYN, SYN-ACK y ACK. Es una ida y vuelta completa antes de pedir nada; con HTTPS hace falta al menos otra para TLS, salvo que uses HTTP/3.",
+      "rotulos": { "r-puerta": "Conexión", "r-syn": "SYN", "r-synack": "SYN-ACK", "r-ack": "ACK" }
+    },
+    {
+      "titulo": "La petición viaja",
+      "texto": "Ahora sí sale `GET /productos`. El servidor la recibe y, como no guarda los productos, pregunta a la base de datos.",
+      "rotulos": { "r-peticion": "GET /productos", "r-servidor": "Servidor", "r-datos": "Base de datos" }
+    },
+    {
+      "titulo": "La respuesta vuelve",
+      "texto": "Los datos hacen el camino inverso con un código de estado: `200 OK`. La conexión queda abierta y la siguiente petición se salta el saludo.",
+      "rotulos": { "r-respuesta": "200 OK", "r-servidor": "Servidor", "r-navegador": "Navegador" }
+    }
+  ],
+  "cede": "Cada pieza resuelve un problema y añade un viaje. Para acortarlos guardas copias más cerca, y entonces aceptas que alguna esté anticuada.",
+  "documentacion": [
+    { "titulo": "Una sesión HTTP típica, en MDN", "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Session" },
+    { "titulo": "El saludo de TCP, en el RFC 9293", "url": "https://www.rfc-editor.org/rfc/rfc9293.html#name-establishing-a-connection" },
+    { "titulo": "Qué es el DNS, en MDN (en inglés)", "url": "https://developer.mozilla.org/en-US/docs/Glossary/DNS" }
+  ]
+}

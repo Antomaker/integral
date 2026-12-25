@@ -1,0 +1,8 @@
+{
+  "titulo": "Un producto que se protege solo",
+  "resumen": "Escribe la clase Producto de la tienda para que nadie pueda crear uno con un precio imposible.",
+  "ruta": "java",
+  "capitulo": 1,
+  "requiere": [],
+  "escudos": ["java-objetos"]
+}

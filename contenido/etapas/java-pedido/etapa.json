@@ -1,0 +1,8 @@
+{
+  "titulo": "Un pedido que no se descuadra",
+  "resumen": "Junta productos con colecciones y usa excepciones para que un pedido se confirme entero o no toque nada.",
+  "ruta": "java",
+  "capitulo": 2,
+  "requiere": ["java-producto"],
+  "escudos": ["java-colecciones", "java-solidez"]
+}

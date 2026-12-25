@@ -1,0 +1,8 @@
+[
+  { "caso": "Los 10 últimos pedidos de un cliente", "resultado": "va directa" },
+  { "caso": "Un cliente por su correo", "resultado": "va directa" },
+  { "caso": "Índices en pedidos", "resultado": "2" },
+  { "caso": "Índice por estado", "resultado": "quitado" },
+  { "caso": "Pedidos, sin tocar", "resultado": "20000" },
+  { "caso": "El mismo correo en mayúsculas", "resultado": "rechazado" }
+]

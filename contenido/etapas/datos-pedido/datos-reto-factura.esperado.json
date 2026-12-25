@@ -1,0 +1,14 @@
+{
+  "pedidos": [
+    {
+      "_id": 1,
+      "clienteId": 1,
+      "lineas": [
+        { "producto": "Taza", "cantidad": 2, "precio": 20 },
+        { "producto": "Plato", "cantidad": 1, "precio": 12 }
+      ]
+    }
+  ],
+  "total": [52],
+  "clienteHoy": ["Ana Ruiz"]
+}

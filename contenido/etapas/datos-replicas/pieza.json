@@ -1,0 +1,36 @@
+{
+  "titulo": "Los silos gemelos",
+  "pasos": [
+    {
+      "titulo": "El diario viaja",
+      "texto": "La primaria apunta cada cambio en su diario y lo manda **en el mismo orden**. La réplica los repite uno a uno, y acaba igual.",
+      "rotulos": { "r-primaria": "Primaria", "r-replica": "Réplica", "r-diario": "El diario" }
+    },
+    {
+      "titulo": "El retraso",
+      "texto": "Entran más cambios de los que la réplica puede repetir. Se forma una cola: **eso es el retraso**. Cuando pasa la marca, suena el aviso.",
+      "rotulos": { "r-cola": "Guardado allí, aún no aquí", "r-marca": "Lo que prometiste" }
+    },
+    {
+      "titulo": "Leer lo tuyo",
+      "texto": "Ana guarda en la primaria y pregunta a la réplica: **le contesta lo de antes**. Pregunta a la primaria, y sale lo nuevo.",
+      "rotulos": { "r-ana": "Ana", "r-viejo": "Aún no lo tiene" }
+    },
+    {
+      "titulo": "Más de la mitad",
+      "texto": "Cae la primaria. Las otras dos votan: **dos de tres es mayoría**, y una toma el mando. Cae otra, y la que queda suelta la corona: ya no puede estar segura.",
+      "rotulos": { "r-uno": "1", "r-dos": "2", "r-tres": "3" }
+    },
+    {
+      "titulo": "El que llega tarde",
+      "texto": "Llega la versión 8 y se aplica. Después llega la 7, que salió antes. La puerta **compara los números** y no la deja pasar.",
+      "rotulos": { "r-ocho": "Versión 8", "r-siete": "Versión 7, tarde", "r-puerta": "¿Es más nueva?" }
+    }
+  ],
+  "cede": "Con varias copias la tienda aguanta la caída de una máquina y reparte las lecturas. A cambio, hay más máquinas que cuidar, la copia va un poco por detrás y cada consulta tiene que saber a quién pregunta.",
+  "documentacion": [
+    { "titulo": "Réplicas en PostgreSQL (en inglés)", "url": "https://www.postgresql.org/docs/16/high-availability.html" },
+    { "titulo": "Leer en una réplica de PostgreSQL (en inglés)", "url": "https://www.postgresql.org/docs/16/hot-standby.html" },
+    { "titulo": "Replica sets de MongoDB (en inglés)", "url": "https://www.mongodb.com/docs/manual/replication/" }
+  ]
+}

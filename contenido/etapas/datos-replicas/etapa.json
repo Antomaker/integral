@@ -1,0 +1,8 @@
+{
+  "titulo": "Dos copias que coincidan",
+  "resumen": "Con una réplica no pierdes la tienda. Pero va un poco por detrás, y hay que decidir qué se lee en ella, quién manda y cómo se sabe que dice lo mismo.",
+  "ruta": "datos",
+  "capitulo": 5,
+  "requiere": ["datos-permisos", "arquitectura-caida"],
+  "escudos": ["mongodb-operar"]
+}

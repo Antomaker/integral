@@ -1,0 +1,36 @@
+{
+  "titulo": "El control de acceso",
+  "pasos": [
+    {
+      "titulo": "El contenedor monta las piezas",
+      "texto": "Al arrancar, la grúa coloca **un objeto de cada clase** y los une según lo que pide cada constructor. Tú no has escrito ningún `new`.",
+      "rotulos": { "r-controlador": "@RestController", "r-servicio": "@Service", "r-almacen": "Productos" }
+    },
+    {
+      "titulo": "De la ruta al método",
+      "texto": "Llega `GET /productos/1`. El controlador lee la ruta, pide el producto 1 al servicio y **devuelve el resultado** por donde vino.",
+      "rotulos": { "r-cliente": "GET /productos/1", "r-controlador": "Controlador", "r-servicio": "Servicio" }
+    },
+    {
+      "titulo": "Solo sale lo que decides",
+      "texto": "Del almacén viene el producto entero, con su coste. En la puerta se copia a otra ficha que **no tiene ese campo**. Lo que no está no se puede escapar.",
+      "rotulos": { "r-entidad": "Producto, con coste", "r-visto": "ProductoVisto" }
+    },
+    {
+      "titulo": "Lo que no vale no entra",
+      "texto": "Llega un pedido con cantidad 0. `@Valid` lo para en la barrera y contesta **400**: el servicio ni se entera. El siguiente cumple, y pasa.",
+      "rotulos": { "r-barrera": "@Valid", "r-servicio": "Servicio" }
+    },
+    {
+      "titulo": "Un solo traductor de fallos",
+      "texto": "El servicio falla de tres formas. Todas pasan por **el mismo sitio**, y de ahí sale cada una con su código. Del 500 no salen detalles.",
+      "rotulos": { "r-traductor": "@RestControllerAdvice", "r-respuestas": "404 · 409 · 500" }
+    }
+  ],
+  "cede": "Más clases para cruzar una puerta: las de entrada, las de salida y el traductor. A cambio, por dentro puedes cambiar lo que quieras. Pero las rutas y los campos publicados ya no son solo tuyos.",
+  "documentacion": [
+    { "titulo": "Controladores con anotaciones, en Spring (en inglés)", "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html" },
+    { "titulo": "Respuestas de error, en Spring (en inglés)", "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html" },
+    { "titulo": "Validación de peticiones, en Spring (en inglés)", "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html" }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "titulo": "La terminal de carga",
+  "pasos": [
+    {
+      "titulo": "Vista desde fuera",
+      "texto": "La petición entra por la ruta, pasa por la validación y sale hecha JSON. MockMvc recorre **todo ese camino**, sin abrir la puerta de la calle.",
+      "rotulos": { "r-peticion": "perform", "r-camino": "Ruta · validación · JSON", "r-mira": "andExpect" }
+    },
+    {
+      "titulo": "La misma caja, otros datos",
+      "texto": "El programa probado y el publicado son **el mismo**. Lo único que cambia es la tarjeta que se le pone por fuera.",
+      "rotulos": { "r-tuya": "Tu equipo", "r-verdad": "La de verdad" }
+    },
+    {
+      "titulo": "Por capas",
+      "texto": "Abajo, lo que casi no cambia. Arriba, tu código. Al publicar un cambio, **solo se rehace la última**.",
+      "rotulos": { "r-sistema": "Sistema y Java", "r-bibliotecas": "Bibliotecas", "r-codigo": "Tu código" }
+    },
+    {
+      "titulo": "Viva y lista",
+      "texto": "Cae la base. La copia sigue **viva**, así que nadie la reinicia. Deja de estar **lista**, y no le mandan clientes. La base vuelve, y ella también.",
+      "rotulos": { "r-viva": "Viva", "r-lista": "Lista", "r-base": "Base de datos" }
+    },
+    {
+      "titulo": "De una en una",
+      "texto": "Entra una nueva, dice que está lista y solo entonces se va una vieja. En ningún momento hay **menos de dos atendiendo**.",
+      "rotulos": { "r-copias": "Siempre hay dos" }
+    }
+  ],
+  "cede": "Imágenes, comprobaciones y versiones que conviven: más piezas y más pasos que aprender. A cambio, lo que se publica es lo que se probó, y se puede cambiar a mediodía. Para una web pequeña, cerrar dos minutos por la noche también vale.",
+  "documentacion": [
+    { "titulo": "MockMvc en Spring (en inglés)", "url": "https://docs.spring.io/spring-framework/reference/testing/mockmvc.html" },
+    { "titulo": "Spring Boot en una imagen (en inglés)", "url": "https://docs.spring.io/spring-boot/reference/packaging/container-images/dockerfiles.html" },
+    { "titulo": "Actuator (en inglés)", "url": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html" }
+  ]
+}

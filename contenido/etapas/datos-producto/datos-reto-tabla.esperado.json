@@ -1,0 +1,8 @@
+[
+  { "caso": "Taza a 19.90", "entra": true },
+  { "caso": "Muestra gratis", "entra": true },
+  { "caso": "Precio negativo", "entra": false },
+  { "caso": "Sin precio", "entra": false },
+  { "caso": "Sin nombre", "entra": false },
+  { "caso": "Nombre vacío", "entra": false }
+]

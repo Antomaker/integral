@@ -1,0 +1,121 @@
+[
+  {
+    "id": "java", "titulo": "Java", "grupo": "Backend", "bancos": ["java"],
+    "resumen": "El lenguaje, de las clases a los streams.",
+    "tramos": [
+      { "id": "java-objetos", "titulo": "Objetos", "resumen": "Crear objetos que nacen completos y se cuidan solos.", "temas": ["clases", "constructores", "encapsulacion", "lenguaje"] },
+      { "id": "java-familias", "titulo": "Familias de clases", "resumen": "Compartir sin copiar, y dar la misma orden a piezas distintas.", "temas": ["herencia", "polimorfismo", "clases-abstractas", "interfaces"] },
+      { "id": "java-colecciones", "titulo": "Colecciones y flujos", "resumen": "Guardar muchos datos, encontrarlos y resumirlos.", "temas": ["genericos", "colecciones", "ordenar", "lambdas", "streams", "optional"] },
+      { "id": "java-solidez", "titulo": "Solidez", "resumen": "Fallar bien, guardar en disco y usar lo último del lenguaje.", "temas": ["excepciones", "ficheros", "java-moderno"] },
+      { "id": "java-diseno", "titulo": "Análisis y diseño", "resumen": "Del párrafo del cliente al plano, y del plano a clases que aguantan cambios.", "temas": ["requisitos", "uml", "diseno"] },
+      { "id": "java-escritorio", "titulo": "Escritorio con Swing", "resumen": "Ventanas, eventos y el hilo que no debes bloquear.", "temas": ["swing"] }
+    ]
+  },
+  {
+    "id": "spring", "titulo": "Spring Boot", "grupo": "Backend", "bancos": ["sql", "spring"],
+    "resumen": "Una API segura, probada y en marcha.",
+    "tramos": [
+      { "id": "spring-cimientos", "titulo": "Cimientos", "resumen": "Lo que hay debajo de Spring: SQL, HTTP, Maven y la terminal.", "temas": ["relaciones-sql", "agrupar", "join", "modificar", "http", "maven", "terminal"] },
+      { "id": "spring-contenedor", "titulo": "El contenedor", "resumen": "Quién crea tus objetos y por qué dejas de escribir new.", "temas": ["ioc", "beans"] },
+      { "id": "spring-web", "titulo": "La API", "resumen": "Capas, errores que se entienden y datos comprobados en la puerta.", "temas": ["capas", "errores", "validacion"] },
+      { "id": "spring-datos", "titulo": "Datos", "resumen": "De objetos a tablas, todo o nada.", "temas": ["jpa", "transacciones"] },
+      { "id": "spring-seguridad", "titulo": "Seguridad", "resumen": "Saber quién llama y qué puede hacer.", "temas": ["jwt", "seguridad"] },
+      { "id": "spring-produccion", "titulo": "Producción", "resumen": "Probar, configurar, vigilar y desplegar.", "temas": ["pruebas-web", "pruebas-datos", "configuracion", "actuator", "despliegue"] }
+    ]
+  },
+  {
+    "id": "react", "titulo": "React", "grupo": "Frontend", "bancos": ["react"],
+    "resumen": "La pantalla de tu API.",
+    "tramos": [
+      { "id": "react-pantallas", "titulo": "Pantallas", "resumen": "Del JavaScript necesario a una lista que cambia cuando la usas.", "temas": ["javascript", "tipos", "componentes", "estado", "listas"] },
+      { "id": "react-datos", "titulo": "Pedir datos", "resumen": "Llamar a la API, no mezclar respuestas y contar en qué punto está.", "temas": ["peticiones", "carga", "hooks"] },
+      { "id": "react-formularios", "titulo": "Enviar datos", "resumen": "Un formulario que crea un producto y dice qué hay que corregir.", "temas": ["formularios", "enviar", "errores"] },
+      { "id": "react-spring", "titulo": "Unirlo a Spring Boot", "resumen": "CORS, sesión, pruebas y publicación de las dos partes.", "temas": ["cors", "sesion", "pruebas-pantalla", "publicar"] }
+    ]
+  },
+  {
+    "id": "three", "titulo": "Three.js", "grupo": "Frontend", "bancos": ["three"],
+    "resumen": "3D en el navegador.",
+    "tramos": [
+      { "id": "three-escena", "titulo": "La primera escena", "resumen": "Un cubo que se ve, se coloca, no se deforma y gira igual en todas las pantallas.", "temas": ["escena", "objetos", "camara", "animacion"] },
+      { "id": "three-realismo", "titulo": "Luz y modelos", "resumen": "Materiales, sombras y lo que traes de Blender con sus animaciones.", "temas": ["materiales", "sombras", "modelos"] },
+      { "id": "three-uso", "titulo": "En una web de verdad", "resumen": "Pulsar objetos, ir fluido, liberar memoria y no dejar a nadie fuera.", "temas": ["raton", "rendimiento", "limpiar", "accesible"] },
+      { "id": "three-react", "titulo": "Unirlo a React", "resumen": "La misma escena con React Three Fiber, movida por los datos de Spring Boot.", "temas": ["r3f", "fotogramas", "cargar-r3f", "datos-3d"] }
+    ]
+  },
+  {
+    "id": "mongodb", "titulo": "MongoDB", "grupo": "Backend", "bancos": ["mongodb"],
+    "resumen": "Documentos en lugar de tablas.",
+    "tramos": [
+      { "id": "mongodb-documentos", "titulo": "Documentos", "resumen": "Qué es un documento y cómo se diseña pensando en la lectura.", "temas": ["panorama", "modelado"] },
+      { "id": "mongodb-consultas", "titulo": "Consultas e índices", "resumen": "Leer, cambiar, resumir y hacerlo deprisa.", "temas": ["crud", "indices"] },
+      { "id": "mongodb-operar", "titulo": "Búsqueda y operación", "resumen": "Buscar por relevancia y proteger el clúster.", "temas": ["busqueda", "herramientas"] },
+      { "id": "mongodb-java", "titulo": "Desde Java", "resumen": "El driver: las mismas órdenes, escritas en Java.", "temas": ["driver-java"] }
+    ]
+  },
+  {
+    "id": "git", "titulo": "Git", "grupo": "Herramientas", "bancos": ["git"],
+    "resumen": "Versiones, ramas y trabajo en equipo.",
+    "tramos": [
+      { "id": "git-guardar", "titulo": "Guardar versiones", "resumen": "Qué es un commit, qué entra en él y cómo leer lo que ya pasó.", "temas": ["repositorio", "preparar", "historial"] },
+      { "id": "git-ramas", "titulo": "Ramas y fusiones", "resumen": "Trabajar en paralelo sin romper main, y juntarlo después.", "temas": ["ramas", "fusionar", "conflictos"] },
+      { "id": "git-deshacer", "titulo": "Volver atrás", "resumen": "Descartar, corregir y rescatar, sabiendo qué se pierde en cada caso.", "temas": ["deshacer", "reset-revert", "rescate"] },
+      { "id": "git-equipo", "titulo": "Trabajar con otros", "resumen": "Remotos, rebase y el flujo de un equipo que comparte main.", "temas": ["remotos", "rebase", "equipo"] }
+    ]
+  },
+  {
+    "id": "docker", "titulo": "Docker", "grupo": "Herramientas", "bancos": ["docker"],
+    "resumen": "Empaquetar y levantar tu aplicación.",
+    "tramos": [
+      { "id": "docker-contenedores", "titulo": "Contenedores", "resumen": "Qué es un contenedor, cuánto vive y qué mirar cuando falla.", "temas": ["contenedores", "ciclo-vida", "diagnostico"] },
+      { "id": "docker-imagenes", "titulo": "Imágenes", "resumen": "Escribir un Dockerfile que se construya rápido y sirva para producción.", "temas": ["dockerfile", "capas", "imagen-produccion"] },
+      { "id": "docker-compose", "titulo": "Una aplicación con Compose", "resumen": "Datos que duran, varios servicios y su configuración.", "temas": ["volumenes", "compose", "configuracion"] },
+      { "id": "docker-redes", "titulo": "Conectar servicios", "resumen": "Puertos, redes y el orden en que arranca cada pieza.", "temas": ["puertos", "redes", "arranque"] }
+    ]
+  },
+  {
+    "id": "algoritmos", "titulo": "Algoritmos", "grupo": "Entrevista técnica", "bancos": ["algoritmos"],
+    "resumen": "Estructuras de datos y ejercicios de entrevista.",
+    "tramos": [
+      { "id": "algoritmos-recorrer", "titulo": "Medir y recorrer", "resumen": "Cuánto cuesta un programa, y cómo pasar una sola vez por los datos.", "temas": ["coste", "arreglos", "dos-punteros", "ventana"] },
+      { "id": "algoritmos-lineales", "titulo": "Listas, pilas y colas", "resumen": "Quién entra, quién sale y en qué orden.", "temas": ["enlazadas", "pilas", "fila"] },
+      { "id": "algoritmos-buscar", "titulo": "Buscar y ordenar", "resumen": "Encontrar sin recorrerlo todo.", "temas": ["tablas-hash", "busqueda-binaria", "ordenacion"] },
+      { "id": "algoritmos-arboles", "titulo": "Árboles", "resumen": "Datos dentro de datos, y siempre a mano el que importa.", "temas": ["recursion", "arboles", "arbol-busqueda", "monticulo", "prefijos"] },
+      { "id": "algoritmos-grafos", "titulo": "Grafos", "resumen": "Puntos, conexiones y el mejor camino entre ellos.", "temas": ["grafos", "anchura", "profundidad", "caminos"] },
+      { "id": "algoritmos-decidir", "titulo": "Probar, elegir y recordar", "resumen": "Los problemas difíciles, y cómo reconocerlos en la entrevista.", "temas": ["vuelta-atras", "voraz", "dinamica", "elegir-tecnica"] }
+    ]
+  },
+  {
+    "id": "sistemas", "titulo": "Diseño de sistemas", "grupo": "Entrevista técnica", "bancos": ["sistemas"],
+    "resumen": "Crecer cuando un servidor no basta.",
+    "tramos": [
+      { "id": "sistemas-reparto", "titulo": "Repartir el tráfico", "resumen": "Por qué se forman colas y cómo elegir a qué servidor va cada petición.", "temas": ["colas", "balanceo", "abanico"] },
+      { "id": "sistemas-cache", "titulo": "Una caché que acierta", "resumen": "Quién sale cuando se llena y cuánta memoria merece la pena.", "temas": ["expulsion", "tamano-cache"] },
+      { "id": "sistemas-claves", "titulo": "Crecer sin mover todo", "resumen": "Repartir datos entre servidores que entran y salen.", "temas": ["repartir-claves", "anillo", "clave-caliente"] },
+      { "id": "sistemas-copias", "titulo": "Varias copias, una respuesta", "resumen": "Qué viaja a las réplicas y qué pasa cuando dos copias no coinciden.", "temas": ["copiar-cambios", "quorum", "a-la-vez", "reparar-copias"] },
+      { "id": "sistemas-particiones", "titulo": "Partir los datos", "resumen": "Cuando una máquina no puede con todo: por qué clave partir y qué se complica.", "temas": ["partir", "buscar-fuera", "mover-partes"] },
+      { "id": "sistemas-colas", "titulo": "Dejar trabajo para luego", "resumen": "Colas que absorben una ráfaga sin convertirse en una espera sin fin.", "temas": ["cola-tope", "cola-edad", "cola-carriles"] },
+      { "id": "sistemas-mensajes", "titulo": "Mensajes que llegan", "resumen": "Qué se pierde, qué se repite y qué se aparta, con RabbitMQ y Spring Boot.", "temas": ["entrega", "apartados", "bandeja-salida"] },
+      { "id": "sistemas-registro", "titulo": "Un registro para varios", "resumen": "Kafka: orden por clave, grupos de lectores y volver a leer.", "temas": ["registro", "grupos"] },
+      { "id": "sistemas-disenar", "titulo": "Un diseño completo", "resumen": "Llevar una entrevista de diseño, con un acortador de enlaces de principio a fin.", "temas": ["metodo-diseno", "codigos-cortos", "redirigir"] },
+      { "id": "sistemas-tiempo-real", "titulo": "Un muro y un chat", "resumen": "Dos encargos clásicos de una entrevista de diseño.", "temas": ["muro", "paginar", "chat-orden", "chat-conexiones"] }
+    ]
+  },
+  {
+    "id": "agentes", "titulo": "Agentes de IA", "grupo": "Herramientas", "bancos": ["agentes"],
+    "resumen": "Usar agentes y construir el tuyo.",
+    "tramos": [
+      { "id": "agentes-base", "titulo": "Entender el modelo", "resumen": "Qué hace, qué cuesta y cómo pedirle las cosas.", "temas": ["modelo", "contexto", "instrucciones"] },
+      { "id": "agentes-codigo", "titulo": "Programar con un agente", "resumen": "Encargar, dar contexto y revisar lo que entrega antes de firmarlo.", "temas": ["agente-codigo", "memoria-proyecto", "especificar", "revisar-ia"] },
+      { "id": "agentes-construir", "titulo": "Construir un agente", "resumen": "Llamar a un modelo, darle herramientas y ponerle límites.", "temas": ["llamada", "herramientas", "limites", "salida-json", "agente-spring"] },
+      { "id": "agentes-empresa", "titulo": "Llevarlo a una empresa", "resumen": "Conectarlo con tus datos, protegerlo y medir si acierta.", "temas": ["mcp", "rag", "inyeccion", "evaluar-ia"] }
+    ]
+  },
+  {
+    "id": "scraping", "titulo": "Scraping", "grupo": "Herramientas", "bancos": ["scraping"],
+    "resumen": "Leer datos de la web con permiso.",
+    "tramos": [
+      { "id": "scraping-ofertas", "titulo": "Leer ofertas de empleo", "resumen": "Comprobar el permiso, pedir los datos, sacarlos y contarlos bien.", "temas": ["permiso", "peticiones", "extraer", "contar"] }
+    ]
+  }
+]

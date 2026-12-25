@@ -1,0 +1,32 @@
+{
+  "titulo": "La torre traductora",
+  "pasos": [
+    {
+      "titulo": "La clase es el plano de la tabla",
+      "texto": "Cada campo anotado se convierte en una columna: `id`, `nombre` y `precio`. Hibernate lee ese plano una vez, al arrancar.",
+      "rotulos": { "r-plano": "@Entity", "r-hibernate": "Hibernate", "r-tabla": "productos" }
+    },
+    {
+      "titulo": "Guardar devuelve un id",
+      "texto": "El producto nace en tu constructor, todavía sin `id`. Al guardarlo, Hibernate escribe el `insert`, la base genera la clave y esa clave vuelve a **tu mismo objeto**.",
+      "rotulos": { "r-constructor": "new Producto(…)", "r-hibernate": "insert", "r-id": "id: 1", "r-tabla": "productos" }
+    },
+    {
+      "titulo": "Leer se salta tu constructor",
+      "texto": "Hibernate lee la fila, crea un objeto vacío y rellena sus campos. Mira el constructor que valida: no se enciende. Nadie ha vuelto a comprobar el precio.",
+      "rotulos": { "r-constructor": "No interviene", "r-hibernate": "select", "r-objeto": "Producto leído", "r-tabla": "productos" }
+    },
+    {
+      "titulo": "Un cambio que se guarda solo",
+      "texto": "Dentro de la transacción, Hibernate recuerda cómo leyó el producto. Cambias el precio, al terminar compara y escribe el `update` por ti. No has llamado a `save`.",
+      "rotulos": { "r-transaccion": "@Transactional", "r-precio": "precio = 15", "r-hibernate": "update", "r-tabla": "productos" }
+    }
+  ],
+  "cede": "Dejas de escribir el SQL repetido, pero se ejecuta SQL que no ves. La clase necesita un constructor vacío y campos que se puedan cambiar, y lo que se lee de la base no pasa por tu validación: el `check` de la tabla sigue haciendo falta.",
+  "documentacion": [
+    { "titulo": "Qué exige una entidad, en Jakarta Persistence", "url": "https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2#a18" },
+    { "titulo": "Guardar entidades, en Spring Data JPA", "url": "https://docs.spring.io/spring-data/jpa/reference/jpa/entity-persistence.html" },
+    { "titulo": "JPA en Spring Boot", "url": "https://docs.spring.io/spring-boot/reference/data/sql.html" },
+    { "titulo": "Guía de Hibernate ORM", "url": "https://docs.hibernate.org/orm/7.4/userguide/html_single/" }
+  ]
+}

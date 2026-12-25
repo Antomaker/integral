@@ -1,0 +1,9 @@
+[
+  { "caso": "Pedidos de Ana", "resultado": "2" },
+  { "caso": "Pedidos de Luis", "resultado": "1" },
+  { "caso": "Claves distintas", "resultado": "3" },
+  { "caso": "Intentos, sin tocar", "resultado": "6" },
+  { "caso": "La misma clave, otra vez", "resultado": "rechazado" },
+  { "caso": "Un pedido sin clave", "resultado": "rechazado" },
+  { "caso": "Una compra nueva", "resultado": "entran 1" }
+]

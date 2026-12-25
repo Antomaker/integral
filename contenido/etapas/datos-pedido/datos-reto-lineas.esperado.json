@@ -1,0 +1,17 @@
+[
+  { "caso": "Pedido de Ana", "se_acepta": true },
+  { "caso": "Pedido sin cliente", "se_acepta": false },
+  { "caso": "Pedido de un cliente que no existe", "se_acepta": false },
+  { "caso": "2 tazas en el pedido", "se_acepta": true },
+  { "caso": "Un regalo a precio 0", "se_acepta": true },
+  { "caso": "Línea de un pedido que no existe", "se_acepta": false },
+  { "caso": "Línea de un producto que no existe", "se_acepta": false },
+  { "caso": "Cantidad 0", "se_acepta": false },
+  { "caso": "Sin cantidad", "se_acepta": false },
+  { "caso": "Precio negativo", "se_acepta": false },
+  { "caso": "Sin precio", "se_acepta": false },
+  { "caso": "La taza, otra vez en el mismo pedido", "se_acepta": false },
+  { "caso": "Borrar un producto vendido", "se_acepta": false },
+  { "caso": "Borrar el pedido de Ana", "se_acepta": true },
+  { "caso": "Borrar la taza, ya sin pedidos", "se_acepta": true }
+]

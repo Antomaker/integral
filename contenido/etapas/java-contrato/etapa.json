@@ -1,0 +1,8 @@
+{
+  "titulo": "Un contrato, muchas piezas",
+  "resumen": "Marketing inventa un descuento cada semana. Consigue que la caja los acepte todos sin volver a abrir su código.",
+  "ruta": "java",
+  "capitulo": 3,
+  "requiere": ["java-pedido"],
+  "escudos": ["java-familias"]
+}

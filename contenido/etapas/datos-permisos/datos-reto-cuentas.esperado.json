@@ -1,0 +1,8 @@
+[
+  { "cuenta": "tienda_web", "tabla": "clientes", "puede": "nada" },
+  { "cuenta": "tienda_web", "tabla": "pedidos", "puede": "insert, select, update (estado)" },
+  { "cuenta": "tienda_web", "tabla": "productos", "puede": "select" },
+  { "cuenta": "informes", "tabla": "clientes", "puede": "select (id, pais)" },
+  { "cuenta": "informes", "tabla": "pedidos", "puede": "select" },
+  { "cuenta": "informes", "tabla": "productos", "puede": "nada" }
+]

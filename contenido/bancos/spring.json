@@ -1,0 +1,1175 @@
+{
+  "titulo": "Spring Boot",
+  "ruta": "spring",
+  "simulacro": {
+    "preguntas": 20,
+    "minutos": 25
+  },
+  "temas": {
+    "http": {
+      "titulo": "HTTP",
+      "doc": "https://www.rfc-editor.org/rfc/rfc9110.html"
+    },
+    "maven": {
+      "titulo": "Maven",
+      "doc": "https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html"
+    },
+    "terminal": {
+      "titulo": "Terminal",
+      "doc": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line"
+    },
+    "ioc": {
+      "titulo": "Inversión de control",
+      "doc": "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html"
+    },
+    "beans": {
+      "titulo": "Vida de un bean",
+      "doc": "https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html"
+    },
+    "capas": {
+      "titulo": "Arquitectura en capas",
+      "doc": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html"
+    },
+    "errores": {
+      "titulo": "Manejo de errores",
+      "doc": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html"
+    },
+    "jpa": {
+      "titulo": "Relaciones con JPA",
+      "doc": "https://docs.spring.io/spring-data/jpa/reference/jpa.html"
+    },
+    "transacciones": {
+      "titulo": "Transacciones",
+      "doc": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html"
+    },
+    "validacion": {
+      "titulo": "Validación",
+      "doc": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html"
+    },
+    "jwt": {
+      "titulo": "JWT",
+      "doc": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html"
+    },
+    "seguridad": {
+      "titulo": "Seguridad web",
+      "doc": "https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html"
+    },
+    "pruebas-web": {
+      "titulo": "Pruebas de la capa web",
+      "doc": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html"
+    },
+    "pruebas-datos": {
+      "titulo": "Pruebas con base de datos",
+      "doc": "https://docs.spring.io/spring-boot/reference/testing/testcontainers.html"
+    },
+    "configuracion": {
+      "titulo": "Configuración",
+      "doc": "https://docs.spring.io/spring-boot/reference/features/external-config.html"
+    },
+    "actuator": {
+      "titulo": "Actuator y salud",
+      "doc": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html"
+    },
+    "despliegue": {
+      "titulo": "Despliegue",
+      "doc": "https://docs.spring.io/spring-boot/how-to/data-initialization.html"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "sp-02-0",
+      "tema": "http",
+      "conceptos": ["http"],
+      "enunciado": "¿Qué método HTTP usarías para CREAR un nuevo usuario?",
+      "correcta": "POST",
+      "distractores": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ],
+      "explicacion": "`POST` crea un recurso y el servidor decide su identificador. Repetirlo crea otro: no es idempotente.",
+      "fuente": "Spring_learn (02-0), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-02-1",
+      "tema": "http",
+      "conceptos": ["http"],
+      "enunciado": "Un DELETE exitoso sin cuerpo de respuesta devuelve…",
+      "correcta": "204 No Content",
+      "distractores": [
+        "200 OK",
+        "201 Created",
+        "404 Not Found"
+      ],
+      "explicacion": "204 significa que salió bien y no hay nada que enviar. Si devolvieras el recurso borrado, sería un 200.",
+      "fuente": "Spring_learn (02-1), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-02-2",
+      "tema": "http",
+      "conceptos": ["http"],
+      "enunciado": "Estás autenticado pero NO tienes permiso. El servidor responde…",
+      "correcta": "403",
+      "distractores": [
+        "400",
+        "401",
+        "500"
+      ],
+      "explicacion": "El servidor sabe quién eres, pero no te lo permite. Iniciar sesión otra vez no cambia nada.",
+      "fuente": "Spring_learn (02-2), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-05-0",
+      "tema": "ioc",
+      "conceptos": ["ioc"],
+      "enunciado": "¿Cuál es el problema principal de crear dependencias con new dentro de una clase?",
+      "correcta": "Acopla la clase a una implementación concreta y dificulta testear",
+      "distractores": [
+        "Es más lento en ejecución",
+        "Consume más memoria",
+        "Java no permite new en servicios"
+      ],
+      "explicacion": "La clase queda atada a esa implementación: para probarla o cambiarla tienes que editarla. Recibirla desde fuera cuesta un constructor más largo.",
+      "fuente": "Spring_learn (05-0), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-05-1",
+      "tema": "ioc",
+      "conceptos": ["ioc"],
+      "enunciado": "En Spring, ¿quién construye los objetos y entrega las dependencias?",
+      "correcta": "El contenedor (`ApplicationContext`)",
+      "distractores": [
+        "El programador con new",
+        "El compilador de Java",
+        "Maven al empaquetar"
+      ],
+      "explicacion": "El `ApplicationContext` crea los objetos (beans), los conecta y te los entrega listos. Tú solo declaras qué necesita cada uno.",
+      "fuente": "Spring_learn (05-1), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-05-2",
+      "tema": "ioc",
+      "conceptos": ["ioc"],
+      "enunciado": "IoC y Dependency Injection se relacionan así:",
+      "correcta": "IoC es el principio y DI la técnica con la que Spring lo implementa",
+      "distractores": [
+        "Son exactamente lo mismo",
+        "DI es el principio e IoC la técnica",
+        "No tienen relación"
+      ],
+      "explicacion": "Invertir el control es ceder la creación de objetos a otro. Inyectar dependencias es la forma concreta en que Spring lo hace.",
+      "fuente": "Spring_learn (05-2), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-05-3",
+      "tema": "ioc",
+      "conceptos": ["ioc"],
+      "enunciado": "Una clase que recibe sus dependencias por constructor depende de…",
+      "correcta": "El contrato (interfaz)",
+      "distractores": [
+        "La implementación concreta",
+        "El contenedor de Spring",
+        "El classpath"
+      ],
+      "explicacion": "Si el parámetro es una interfaz, la clase funciona con cualquier implementación: la real en producción y una falsa en la prueba.",
+      "fuente": "Spring_learn (05-3), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-05-4",
+      "tema": "beans",
+      "conceptos": ["beans"],
+      "enunciado": "¿Cuál es el scope por defecto de un bean en Spring?",
+      "correcta": "`singleton`",
+      "distractores": [
+        "`prototype`",
+        "`request`",
+        "`session`"
+      ],
+      "explicacion": "Hay una sola instancia del bean por contenedor, compartida por toda la aplicación.",
+      "fuente": "Spring_learn (05-4), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-05-5",
+      "tema": "beans",
+      "conceptos": ["beans"],
+      "enunciado": "¿Por qué un singleton NO debe guardar estado mutable por usuario?",
+      "correcta": "Porque requests concurrentes comparten la misma instancia y se pisarían los datos",
+      "distractores": [
+        "Porque consume memoria",
+        "Porque Spring lo prohíbe con una excepción",
+        "Porque los campos no pueden ser private"
+      ],
+      "explicacion": "Todas las peticiones usan el mismo objeto a la vez. Un dato de usuario en un campo acabaría en la petición de otro.",
+      "fuente": "Spring_learn (05-5), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-05-6",
+      "tema": "beans",
+      "conceptos": ["beans"],
+      "enunciado": "¿Cuándo se ejecuta un método `@PostConstruct`?",
+      "correcta": "Tras crear el bean e inyectar sus dependencias",
+      "distractores": [
+        "Antes del constructor",
+        "Al recibir cada request",
+        "Al apagar la aplicación"
+      ],
+      "explicacion": "En el constructor las dependencias inyectadas por campo aún no están. `@PostConstruct` se ejecuta cuando ya lo están.",
+      "fuente": "Spring_learn (05-6), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-05-7",
+      "tema": "beans",
+      "conceptos": ["beans"],
+      "enunciado": "Spring crea los singletons al arrancar (y no al primer uso) porque…",
+      "correcta": "Los errores de configuración aparecen inmediatamente (fail-fast)",
+      "distractores": [
+        "Es más rápido en runtime siempre",
+        "Java lo exige",
+        "`@Lazy no existe`"
+      ],
+      "explicacion": "Si falta una propiedad o un bean, la aplicación no arranca y lo ves al momento. El precio es un arranque más largo.",
+      "fuente": "Spring_learn (05-7), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-07-0",
+      "tema": "capas",
+      "conceptos": ["capas"],
+      "enunciado": "Aplicar un descuento del 10% si el cliente es premium. ¿Dónde va esa regla?",
+      "correcta": "Service",
+      "distractores": [
+        "Controller",
+        "Repository",
+        "DTO"
+      ],
+      "explicacion": "Es una regla de negocio: debe valer igual si la petición llega por HTTP, por una tarea programada o desde una prueba.",
+      "fuente": "Spring_learn (07-0), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-07-1",
+      "tema": "capas",
+      "conceptos": ["capas"],
+      "enunciado": "Convertir el JSON de la request en un objeto Java es trabajo de…",
+      "correcta": "El controller (con ayuda de Spring)",
+      "distractores": [
+        "El service",
+        "El repository",
+        "La base de datos"
+      ],
+      "explicacion": "Spring convierte el JSON con Jackson y entrega el objeto al método del controller. El service recibe ya un objeto Java.",
+      "fuente": "Spring_learn (07-1), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-07-2",
+      "tema": "capas",
+      "conceptos": ["capas"],
+      "enunciado": "¿Por qué el service NO debe retornar `ResponseEntity`?",
+      "correcta": "Porque `ResponseEntity` es HTTP, y el service no debe conocer HTTP",
+      "distractores": [
+        "Porque es más lento",
+        "Porque Spring lo prohíbe",
+        "Sí debe retornarlo siempre"
+      ],
+      "explicacion": "Si devuelve `ResponseEntity`, solo sirve para la web. El service devuelve datos o lanza una excepción, y el controller decide el código HTTP.",
+      "fuente": "Spring_learn (07-2), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-07-3",
+      "tema": "capas",
+      "conceptos": ["capas"],
+      "enunciado": "Un controller con 200 líneas de lógica de negocio es un problema porque…",
+      "correcta": "La lógica no se puede testear ni reusar sin levantar HTTP",
+      "distractores": [
+        "Java limita las líneas por clase",
+        "No compila",
+        "Los controllers no aceptan lógica"
+      ],
+      "explicacion": "Para probar esa lógica tendrías que simular peticiones. En el service se prueba con una llamada normal.",
+      "fuente": "Spring_learn (07-3), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-07-4",
+      "tema": "errores",
+      "conceptos": ["errores"],
+      "enunciado": "El cliente pide GET /api/productos/99 y no existe. Tu API responde…",
+      "correcta": "404 con `ProblemDetail` explicando qué no existe",
+      "distractores": [
+        "500 con stacktrace",
+        "200 con body vacío",
+        "204 No Content"
+      ],
+      "explicacion": "404 dice que ese recurso no existe, y el cuerpo explica cuál. Un 200 vacío obligaría al cliente a adivinarlo.",
+      "fuente": "Spring_learn (07-4), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-07-5",
+      "tema": "errores",
+      "conceptos": ["errores"],
+      "enunciado": "¿Qué hace `@RestControllerAdvice`?",
+      "correcta": "Centraliza el manejo de excepciones de todos los controllers",
+      "distractores": [
+        "Valida DTOs",
+        "Configura CORS",
+        "Genera documentación"
+      ],
+      "explicacion": "Reúne en una clase los métodos `@ExceptionHandler`, para que todos los controllers respondan igual ante el mismo fallo.",
+      "fuente": "Spring_learn (07-5), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-07-6",
+      "tema": "errores",
+      "conceptos": ["errores"],
+      "enunciado": "En el handler de Exception genérica, al cliente le mandas…",
+      "correcta": "Un mensaje genérico, y el detalle real va al log del servidor",
+      "distractores": [
+        "El stacktrace completo para que ayude a debuggear",
+        "El mensaje de la excepción tal cual",
+        "Nada, respondes 200"
+      ],
+      "explicacion": "Un stacktrace enseña clases, versiones y consultas a un atacante. El detalle se guarda en el log, donde sí lo puedes ver tú.",
+      "fuente": "Spring_learn (07-6), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-07-7",
+      "tema": "errores",
+      "conceptos": ["errores"],
+      "enunciado": "¿Para qué sirve `ProblemDetail` (RFC 9457)?",
+      "correcta": "Dar formato estándar y consistente a TODOS los errores de la API",
+      "distractores": [
+        "Acelerar las respuestas",
+        "Reemplazar los DTOs",
+        "Loguear excepciones"
+      ],
+      "explicacion": "Es el formato estándar de error: `type`, `title`, `status`, `detail` e `instance`. El cliente interpreta todos los errores igual. La RFC 9457 sustituyó a la 7807.",
+      "fuente": "Spring_learn (07-7), corregida",
+      "verificada": false
+    },
+    {
+      "id": "sp-08-0",
+      "tema": "jpa",
+      "conceptos": ["jpa"],
+      "enunciado": "`@ManyToOne` en la entity Compra hacia Usuario genera en la BD…",
+      "correcta": "Una `FOREIGN KEY` (`usuario_id`) en la tabla `compras`",
+      "distractores": [
+        "Una tabla intermedia",
+        "Una columna JSON",
+        "Nada, es solo Java"
+      ],
+      "explicacion": "Muchas compras apuntan a un usuario, así que la columna `usuario_id` va en el lado «muchos».",
+      "fuente": "Spring_learn (08-0), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-08-1",
+      "tema": "jpa",
+      "conceptos": ["jpa"],
+      "enunciado": "¿Cuál es el default de fetch en `@ManyToOne` y por qué es una trampa?",
+      "correcta": "EAGER: carga el usuario SIEMPRE, lo necesites o no",
+      "distractores": [
+        "LAZY, carga tarde",
+        "NONE, no carga nada",
+        "AUTO, decide Hibernate"
+      ],
+      "explicacion": "Cada compra trae también a su usuario aunque no lo uses. Se cambia con `fetch = FetchType.LAZY`, y entonces debes pedirlo cuando lo necesites.",
+      "fuente": "Spring_learn (08-1), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-08-2",
+      "tema": "jpa",
+      "conceptos": ["jpa"],
+      "enunciado": "Listas 500 compras, cada una de un usuario distinto, e imprimes el nombre de cada usuario con una relación `LAZY`. ¿Cuántas consultas se lanzan?",
+      "correcta": "501 (el problema N+1)",
+      "distractores": [
+        "1",
+        "2",
+        "500"
+      ],
+      "explicacion": "Una consulta trae las compras y otra más por cada usuario: 1 + 500. Con pocos datos de prueba no se nota; en producción sí.",
+      "fuente": "Spring_learn (08-2), corregida",
+      "verificada": false
+    },
+    {
+      "id": "sp-08-3",
+      "tema": "jpa",
+      "conceptos": ["jpa"],
+      "enunciado": "¿Cómo resuelves el N+1?",
+      "correcta": "Con join fetch en la query (un solo SELECT con JOIN)",
+      "distractores": [
+        "Cambiando todo a EAGER",
+        "Quitando la relación",
+        "Subiendo la RAM del servidor"
+      ],
+      "explicacion": "`join fetch` trae compras y usuarios en una sola consulta. Cambiar a `EAGER` no lo arregla: puede seguir lanzando una consulta por fila.",
+      "fuente": "Spring_learn (08-3), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-08-4",
+      "tema": "transacciones",
+      "conceptos": ["transacciones"],
+      "enunciado": "Un método `@Transactional` lanza `RuntimeException` a mitad. ¿Qué pasa con los cambios previos del método?",
+      "correcta": "ROLLBACK: se deshacen todos",
+      "distractores": [
+        "Se guardan hasta la excepción",
+        "Se guardan al reiniciar",
+        "Depende del controller"
+      ],
+      "explicacion": "La transacción se confirma entera o no se confirma. Cuidado: por defecto, una excepción checked no provoca el rollback.",
+      "fuente": "Spring_learn (08-4), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-08-5",
+      "tema": "transacciones",
+      "conceptos": ["transacciones"],
+      "enunciado": "¿Dónde va `@Transactional`?",
+      "correcta": "En el service: la atomicidad es regla de negocio, no de HTTP",
+      "distractores": [
+        "En el controller",
+        "En el repository siempre",
+        "En el DTO"
+      ],
+      "explicacion": "El service sabe qué operaciones forman una unidad: descontar existencias y crear el pedido, o ninguna de las dos.",
+      "fuente": "Spring_learn (08-5), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-08-6",
+      "tema": "transacciones",
+      "conceptos": ["transacciones"],
+      "enunciado": "¿Para qué sirve `@Transactional(readOnly = true)`?",
+      "correcta": "Permite optimizaciones en métodos que solo consultan",
+      "distractores": [
+        "Bloquea la tabla",
+        "Impide excepciones",
+        "Cachea resultados para siempre"
+      ],
+      "explicacion": "Hibernate se ahorra vigilar cambios en lo que leyó. Es una pista para optimizar, no un permiso que impida escribir en todas las bases.",
+      "fuente": "Spring_learn (08-6), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-08-7",
+      "tema": "transacciones",
+      "conceptos": ["transacciones"],
+      "enunciado": "Llamas a un método `@Transactional` desde otro método de la MISMA clase. ¿Qué pasa?",
+      "correcta": "No se abre transacción: la llamada interna no pasa por el proxy de Spring",
+      "distractores": [
+        "Funciona normal",
+        "Error de compilación",
+        "Se abren dos transacciones"
+      ],
+      "explicacion": "Spring envuelve el bean en un proxy que abre la transacción. Una llamada con `this` no pasa por él. Se resuelve moviendo el método a otro bean.",
+      "fuente": "Spring_learn (08-7), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-09-0",
+      "tema": "validacion",
+      "conceptos": ["validacion"],
+      "enunciado": "\"El username solo acepta minúsculas y números\": ¿dónde va?",
+      "correcta": "Bean Validation en el DTO (anotación custom o `@Pattern`)",
+      "distractores": [
+        "En el service con if",
+        "En la base de datos solamente",
+        "En el frontend solamente"
+      ],
+      "explicacion": "Es una regla de formato: se decide mirando solo el dato. Va en el DTO y se rechaza antes de llegar al service.",
+      "fuente": "Spring_learn (09-0), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-09-1",
+      "tema": "validacion",
+      "conceptos": ["validacion"],
+      "enunciado": "\"El email no debe existir ya en la BD\": ¿dónde va?",
+      "correcta": "En el service, lanzando una excepción de negocio (→ 409)",
+      "distractores": [
+        "En el DTO con `@Email`",
+        "En el controller",
+        "No se valida"
+      ],
+      "explicacion": "Para saberlo hay que consultar la base. Añade además `UNIQUE` en la tabla: dos peticiones a la vez pueden pasar la comprobación.",
+      "fuente": "Spring_learn (09-1), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-09-2",
+      "tema": "validacion",
+      "conceptos": ["validacion"],
+      "enunciado": "¿Por qué un `ConstraintValidator` NO debe rechazar null?",
+      "correcta": "Para que componga con `@NotNull`, que ya se encarga de eso",
+      "distractores": [
+        "Porque null nunca llega",
+        "Porque lanzaría `NullPointerException`",
+        "Java lo prohíbe"
+      ],
+      "explicacion": "Cada restricción comprueba una cosa. Así el mismo validador sirve para un campo opcional y, con `@NotNull`, para uno obligatorio.",
+      "fuente": "Spring_learn (09-2), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-09-3",
+      "tema": "validacion",
+      "conceptos": ["validacion"],
+      "enunciado": "Cliente envía 4 campos inválidos. La respuesta profesional es…",
+      "correcta": "Un 400 con los 4 errores mapeados campo → mensaje",
+      "distractores": [
+        "4 respuestas 400, una por campo",
+        "Un 500",
+        "Un 400 con el primer error solamente"
+      ],
+      "explicacion": "La persona corrige todo de una vez. Con el primer error solamente, tendría que enviar el formulario cuatro veces.",
+      "fuente": "Spring_learn (09-3), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-09-4",
+      "tema": "validacion",
+      "conceptos": ["validacion"],
+      "enunciado": "En Spring Boot 4, ¿qué hace falta para validar un `@RequestParam` suelto?",
+      "correcta": "Poner la restricción (`@Min`, `@NotBlank`…) en el propio parámetro",
+      "distractores": [
+        "Añadir `@Validated` a la clase del controller",
+        "Crear un `@RestControllerAdvice`",
+        "Convertirlo antes en un DTO"
+      ],
+      "explicacion": "Desde Spring 6.1 el propio Spring MVC valida los parámetros con restricciones. `@Validated` en la clase era necesario antes; hoy la documentación pide quitarlo para usar esa validación.",
+      "fuente": "Spring_learn (09-4), corregida",
+      "verificada": false
+    },
+    {
+      "id": "sp-10-0",
+      "tema": "jwt",
+      "conceptos": ["jwt"],
+      "enunciado": "El payload de un JWT es…",
+      "correcta": "Base64: cualquiera puede LEERLO, pero la firma impide ALTERARLO",
+      "distractores": [
+        "Cifrado: nadie puede leerlo",
+        "Visible solo para el servidor",
+        "Una contraseña hasheada"
+      ],
+      "explicacion": "Base64 es una forma de escribir, no un cifrado. Nunca pongas datos secretos en el payload.",
+      "fuente": "Spring_learn (10-0), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-10-1",
+      "tema": "jwt",
+      "conceptos": ["jwt"],
+      "enunciado": "Un atacante cambia \"role\":\"USER\" por \"role\":\"ADMIN\" en su token. ¿Qué pasa?",
+      "correcta": "La firma ya no cuadra → 401",
+      "distractores": [
+        "Obtiene acceso admin",
+        "Depende del navegador",
+        "Funciona si es Base64 válido"
+      ],
+      "explicacion": "La firma se calcula sobre el contenido. Al cambiarlo ya no coincide, y sin la clave del servidor no se puede rehacer.",
+      "fuente": "Spring_learn (10-1), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-10-2",
+      "tema": "jwt",
+      "conceptos": ["jwt"],
+      "enunciado": "¿Por qué JWT escala mejor que sesiones en memoria con varios servidores?",
+      "correcta": "El servidor no guarda estado: cualquier instancia verifica la firma",
+      "distractores": [
+        "Es más corto",
+        "Usa menos CPU",
+        "Las sesiones no funcionan con HTTPS"
+      ],
+      "explicacion": "Con sesiones en memoria, la petición debe volver al servidor que la creó. A cambio, un JWT no se puede cerrar desde el servidor tan fácilmente.",
+      "fuente": "Spring_learn (10-2), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-10-3",
+      "tema": "jwt",
+      "conceptos": ["jwt"],
+      "enunciado": "¿Por qué el access token debe expirar pronto (15-60 min)?",
+      "correcta": "Un token robado es difícil de revocar: la expiración limita el daño",
+      "distractores": [
+        "Para ahorrar memoria",
+        "Porque Base64 caduca",
+        "Para forzar re-login diario"
+      ],
+      "explicacion": "El servidor acepta cualquier token con firma válida y sin caducar. Cuanto menos dure, menos tiempo sirve robado. A cambio, hace falta un modo de renovarlo.",
+      "fuente": "Spring_learn (10-3), corregida",
+      "verificada": false
+    },
+    {
+      "id": "sp-10-4",
+      "tema": "jwt",
+      "conceptos": ["jwt"],
+      "enunciado": "¿Dónde manda el cliente el JWT en cada request?",
+      "correcta": "En la cabecera `Authorization: Bearer <token>`",
+      "distractores": [
+        "En la URL",
+        "En el body",
+        "En una cookie siempre"
+      ],
+      "explicacion": "La cabecera `Authorization` no queda en el historial ni en los logs de direcciones, como pasaría en la URL.",
+      "fuente": "Spring_learn (10-4), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-10-5",
+      "tema": "seguridad",
+      "conceptos": ["seguridad"],
+      "enunciado": "¿Cuándo es correcto desactivar CSRF con `csrf.disable()`?",
+      "correcta": "API stateless con Bearer token: el ataque CSRF no aplica",
+      "distractores": [
+        "Nunca, es inseguro",
+        "Siempre, CSRF es obsoleto",
+        "Solo en desarrollo"
+      ],
+      "explicacion": "CSRF aprovecha que el navegador envía las cookies solo. Si el token va en una cabecera que añade tu código, ese ataque no funciona.",
+      "fuente": "Spring_learn (10-5), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-10-6",
+      "tema": "seguridad",
+      "conceptos": ["seguridad"],
+      "enunciado": "¿Qué hace CORS?",
+      "correcta": "Decide qué otros orígenes pueden leer tus respuestas desde un navegador",
+      "distractores": [
+        "Bloquea cualquier petición maliciosa, también las de `curl`",
+        "Evita la inyección SQL",
+        "Impide usar tokens robados"
+      ],
+      "explicacion": "Es una norma que aplica el navegador. Un programa como `curl` la ignora, así que no sustituye a la autenticación ni a los permisos.",
+      "fuente": "Spring_learn (10-6), corregida",
+      "verificada": false
+    },
+    {
+      "id": "sp-10-7",
+      "tema": "seguridad",
+      "conceptos": ["seguridad"],
+      "enunciado": "Login fallido. ¿Qué respondes?",
+      "correcta": "«Credenciales inválidas», sin revelar cuál falló",
+      "distractores": [
+        "«El usuario no existe»",
+        "«Contraseña incorrecta para ese correo»",
+        "El stacktrace"
+      ],
+      "explicacion": "Decir cuál falló permite averiguar qué correos tienen cuenta.",
+      "fuente": "Spring_learn (10-7), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-10-8",
+      "tema": "seguridad",
+      "conceptos": ["seguridad"],
+      "enunciado": "`hasRole('ROLE_ADMIN')` falla siempre porque…",
+      "correcta": "`hasRole` ya añade el prefijo `ROLE_`, y busca `ROLE_ROLE_ADMIN`",
+      "distractores": [
+        "`ROLE_ADMIN` no es válido",
+        "`Falta @EnableWebSecurity`",
+        "Los roles van en minúsculas"
+      ],
+      "explicacion": "`hasRole(\"ADMIN\")` ya añade `ROLE_`. Si quieres escribir el nombre completo, usa `hasAuthority(\"ROLE_ADMIN\")`.",
+      "fuente": "Spring_learn (10-8), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-10-9",
+      "tema": "seguridad",
+      "conceptos": ["seguridad"],
+      "enunciado": "401 vs 403:",
+      "correcta": "401 = no autenticado; 403 = autenticado pero sin permiso",
+      "distractores": [
+        "Son intercambiables",
+        "401 = sin permiso; 403 = sin autenticar",
+        "403 solo existe en Spring"
+      ],
+      "explicacion": "Con un 401 el cliente debe identificarse; con un 403, identificarse otra vez no sirve.",
+      "fuente": "Spring_learn (10-9), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-12-0",
+      "tema": "pruebas-web",
+      "conceptos": ["pruebas-web"],
+      "enunciado": "¿Qué prueba `@WebMvcTest` que Mockito puro NO puede?",
+      "correcta": "Routing, validación, serialización JSON y códigos de estado",
+      "distractores": [
+        "La lógica de negocio",
+        "Las queries SQL",
+        "El rendimiento"
+      ],
+      "explicacion": "Mockito prueba la clase suelta. `@WebMvcTest` pasa por Spring MVC: ruta, conversión a JSON, validación y código de estado.",
+      "fuente": "Spring_learn (12-0), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-12-1",
+      "tema": "pruebas-web",
+      "conceptos": ["pruebas-web"],
+      "enunciado": "En un `@WebMvcTest`, el service se reemplaza con `@MockitoBean` porque…",
+      "correcta": "Pruebas la capa WEB; la lógica ya se probó con tests unitarios",
+      "distractores": [
+        "Los services no funcionan en tests",
+        "Es más rápido de escribir",
+        "Spring lo exige"
+      ],
+      "explicacion": "`@MockitoBean` pone un doble en el contexto. Así el fallo señala a la capa web y no a la lógica.",
+      "fuente": "Spring_learn (12-1), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-12-2",
+      "tema": "pruebas-web",
+      "conceptos": ["pruebas-web"],
+      "enunciado": "Envías un POST con un cuerpo inválido en un `@WebMvcTest`. ¿Qué compruebas?",
+      "correcta": "`status().isBadRequest()`",
+      "distractores": [
+        "`status().isOk()`",
+        "Que salta una excepción sin manejar",
+        "`status().is5xxServerError()`"
+      ],
+      "explicacion": "La validación del DTO responde 400 antes de llegar al service. Es justo lo que esta prueba cubre y una unitaria no.",
+      "fuente": "Spring_learn (12-2), corregida",
+      "verificada": false
+    },
+    {
+      "id": "sp-12-3",
+      "tema": "pruebas-web",
+      "conceptos": ["pruebas-web"],
+      "enunciado": "Según la pirámide, ¿de cuáles tests tienes MÁS?",
+      "correcta": "Unitarios: baratos y en milisegundos",
+      "distractores": [
+        "E2E",
+        "De integración con BD",
+        "Manuales"
+      ],
+      "explicacion": "Cuanto más sube la prueba, más tarda y más difícil es saber qué falló. Arriba van pocas, para comprobar que las piezas encajan.",
+      "fuente": "Spring_learn (12-3), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-12-4",
+      "tema": "pruebas-datos",
+      "conceptos": ["pruebas-datos"],
+      "enunciado": "¿Por qué H2 en memoria es una trampa para tests de JPA?",
+      "correcta": "Valida contra un motor distinto al de producción: verde en test, rojo en prod",
+      "distractores": [
+        "Es de pago",
+        "No soporta SQL",
+        "Es demasiado lento"
+      ],
+      "explicacion": "H2 acepta y rechaza cosas distintas que PostgreSQL. La prueba dice que funciona en un motor que no usas.",
+      "fuente": "Spring_learn (12-4), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-12-5",
+      "tema": "pruebas-datos",
+      "conceptos": ["pruebas-datos"],
+      "enunciado": "¿Qué hace Testcontainers?",
+      "correcta": "Levanta un PostgreSQL real en Docker para el test y lo destruye al final",
+      "distractores": [
+        "Mockea la BD",
+        "Convierte SQL a H2",
+        "Cachea queries"
+      ],
+      "explicacion": "Pruebas contra el mismo motor que en producción. El precio es necesitar Docker y esperar a que arranque.",
+      "fuente": "Spring_learn (12-5), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-12-6",
+      "tema": "pruebas-datos",
+      "conceptos": ["pruebas-datos"],
+      "enunciado": "`@Transactional` en una clase de test sirve para…",
+      "correcta": "Hacer ROLLBACK tras cada test: la BD queda limpia para el siguiente",
+      "distractores": [
+        "Acelerar los tests",
+        "Evitar mocks",
+        "Conectar a producción"
+      ],
+      "explicacion": "Cada prueba empieza con la base igual y el orden no importa. Ojo: lo que solo falla al confirmar no se ve.",
+      "fuente": "Spring_learn (12-6), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-12-7",
+      "tema": "pruebas-datos",
+      "conceptos": ["pruebas-datos"],
+      "enunciado": "¿Cuándo eliges `@SpringBootTest` sobre `@WebMvcTest`?",
+      "correcta": "Cuando necesitas la app entera con sus piezas reales integradas (pocos tests, lentos)",
+      "distractores": [
+        "Siempre, es más completo",
+        "Cuando el test es unitario",
+        "Nunca"
+      ],
+      "explicacion": "Arranca la aplicación completa, así que tarda. Resérvala para comprobar que las piezas funcionan juntas.",
+      "fuente": "Spring_learn (12-7), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-13-0",
+      "tema": "configuracion",
+      "conceptos": ["configuracion"],
+      "enunciado": "¿Qué cambia entre staging y producción?",
+      "correcta": "La configuración externa (env vars); el artefacto es EL MISMO",
+      "distractores": [
+        "El JAR: se recompila para cada entorno",
+        "El código fuente",
+        "Nada"
+      ],
+      "explicacion": "Lo que probaste en staging es exactamente lo que llega a producción. Si recompilas, pruebas una cosa y publicas otra.",
+      "fuente": "Spring_learn (13-0), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-13-1",
+      "tema": "configuracion",
+      "conceptos": ["configuracion"],
+      "enunciado": "spring.datasource.password como variable de entorno es…",
+      "correcta": "`SPRING_DATASOURCE_PASSWORD`",
+      "distractores": [
+        "spring.datasource.password",
+        "SPRING-DATASOURCE-PASSWORD",
+        "`springDatasourcePassword`"
+      ],
+      "explicacion": "Spring busca la propiedad en mayúsculas y con guiones bajos en lugar de puntos, porque muchos sistemas no admiten puntos en ese nombre.",
+      "fuente": "Spring_learn (13-1), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-13-2",
+      "tema": "configuracion",
+      "conceptos": ["configuracion"],
+      "enunciado": "Una contraseña se commiteó al repo hace 3 meses y ya la borraste del archivo. ¿Estado?",
+      "correcta": "Comprometida: git conserva el historial completo — hay que rotarla",
+      "distractores": [
+        "Segura: ya no está",
+        "Segura si el repo es privado",
+        "Depende del framework"
+      ],
+      "explicacion": "El commit antiguo sigue ahí y cualquiera con el repositorio puede leerlo. Primero se cambia la contraseña; limpiar el historial va después.",
+      "fuente": "Spring_learn (13-2), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-13-3",
+      "tema": "configuracion",
+      "conceptos": ["configuracion"],
+      "enunciado": "¿Para qué sirven los perfiles (application-prod.properties)?",
+      "correcta": "Config por entorno que no es secreta (niveles de log, show-sql…)",
+      "distractores": [
+        "Para tener varios `main()`",
+        "Para guardar contraseñas de prod",
+        "Para acelerar el arranque"
+      ],
+      "explicacion": "Van en el repositorio, así que nunca llevan secretos. Esos entran como variables de entorno.",
+      "fuente": "Spring_learn (13-3), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-13-4",
+      "tema": "actuator",
+      "conceptos": ["actuator"],
+      "enunciado": "Liveness DOWN vs Readiness DOWN:",
+      "correcta": "Liveness DOWN → reiniciar el proceso; Readiness DOWN → no mandarle tráfico (sin matarlo)",
+      "distractores": [
+        "Son lo mismo",
+        "Ambos reinician",
+        "Ambos solo loguean"
+      ],
+      "explicacion": "Reiniciar no arregla una base caída: si la incluyes en liveness, reinicias en bucle una aplicación sana.",
+      "fuente": "Spring_learn (13-4), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-13-5",
+      "tema": "actuator",
+      "conceptos": ["actuator"],
+      "enunciado": "¿Por qué NO exponer /actuator/heapdump públicamente?",
+      "correcta": "Es un volcado de la memoria: puede contener secretos y datos de usuarios",
+      "distractores": [
+        "Consume CPU",
+        "Ocupa disco",
+        "Sí se debe exponer"
+      ],
+      "explicacion": "En la memoria están los tokens, las contraseñas de conexión y los datos de quien esté usando la aplicación.",
+      "fuente": "Spring_learn (13-5), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-13-6",
+      "tema": "actuator",
+      "conceptos": ["actuator"],
+      "enunciado": "La BD cae. Un health check bien configurado provoca que…",
+      "correcta": "El balanceador deje de enviar tráfico a la instancia hasta que se recupere",
+      "distractores": [
+        "La app se borre",
+        "Se reinicie la BD",
+        "Nada"
+      ],
+      "explicacion": "La instancia se marca como no lista y deja de recibir peticiones. Cuando la base vuelve, se reincorpora sola.",
+      "fuente": "Spring_learn (13-6), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-13-7",
+      "tema": "actuator",
+      "conceptos": ["actuator"],
+      "enunciado": "¿Por qué SLF4J y no System.out.println?",
+      "correcta": "Niveles, formato estructurado y destino configurable: los agregadores lo pueden indexar",
+      "distractores": [
+        "println no compila en prod",
+        "Es más corto",
+        "Ambos dan igual"
+      ],
+      "explicacion": "Puedes subir el nivel de detalle de un paquete sin tocar el código, y buscar después por campos.",
+      "fuente": "Spring_learn (13-7), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-13-8",
+      "tema": "despliegue",
+      "conceptos": ["despliegue"],
+      "enunciado": "¿Por qué es peligroso `ddl-auto=update` en producción?",
+      "correcta": "Hibernate cambia el esquema sin control ni historial; lo correcto: Flyway + validate",
+      "distractores": [
+        "Es lento",
+        "No funciona con PostgreSQL",
+        "Borra datos siempre"
+      ],
+      "explicacion": "Un cambio en una clase altera la tabla sin que nadie lo revise. Con Flyway cada cambio es un archivo con versión, y `validate` avisa si no coinciden.",
+      "fuente": "Spring_learn (13-8), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-13-9",
+      "tema": "despliegue",
+      "conceptos": ["despliegue"],
+      "enunciado": "Tienes `V1__crear_usuarios.sql`, `V2__pedidos.sql`… ¿Qué garantiza Flyway?",
+      "correcta": "Mismo esquema en todos los entornos, aplicado en orden y con registro de lo ya corrido",
+      "distractores": [
+        "Backups automáticos",
+        "Queries más rápidas",
+        "Cifrado de datos"
+      ],
+      "explicacion": "Guarda en una tabla qué versiones aplicó y ejecuta solo las que faltan. A cambio, una migración ya aplicada no se edita: se escribe otra.",
+      "fuente": "Spring_learn (13-9), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-13-10",
+      "tema": "despliegue",
+      "conceptos": ["despliegue"],
+      "enunciado": "Un push rompe tres pruebas y la integración continua está configurada. ¿Qué pasa con el despliegue?",
+      "correcta": "No se despliega: las pruebas en rojo lo bloquean",
+      "distractores": [
+        "Se despliega igual",
+        "Se despliega solo a staging",
+        "La integración continua arregla las pruebas"
+      ],
+      "explicacion": "El despliegue depende de que las pruebas pasen. Cuesta unos minutos en cada push y evita publicar un fallo conocido.",
+      "fuente": "Spring_learn (13-10), corregida",
+      "verificada": false
+    },
+    {
+      "id": "sp-13-11",
+      "tema": "despliegue",
+      "conceptos": ["despliegue"],
+      "enunciado": "¿Qué hace que tu imagen Docker corra igual en Railway, Fly o AWS?",
+      "correcta": "El contenedor empaqueta app+runtime+sistema: la plataforma solo lo ejecuta",
+      "distractores": [
+        "Suerte",
+        "Todas usan el mismo datacenter",
+        "Java es multiplataforma y basta"
+      ],
+      "explicacion": "La imagen lleva la aplicación, Java y las librerías del sistema. Lo que cambia entre plataformas es la configuración.",
+      "fuente": "Spring_learn (13-11), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-18",
+      "tema": "http",
+      "conceptos": ["http"],
+      "enunciado": "¿Qué status code indica \"recurso creado\"?",
+      "correcta": "201",
+      "distractores": [
+        "200",
+        "204",
+        "301"
+      ],
+      "explicacion": "201 confirma la creación. Lo habitual es añadir la cabecera `Location` con la dirección del recurso nuevo.",
+      "fuente": "Spring_learn (14-18), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-19",
+      "tema": "http",
+      "conceptos": ["http"],
+      "enunciado": "¿Qué método HTTP es idempotente y reemplaza un recurso completo?",
+      "correcta": "PUT",
+      "distractores": [
+        "POST",
+        "PATCH",
+        "OPTIONS"
+      ],
+      "explicacion": "Enviar el mismo `PUT` dos veces deja el mismo resultado. Con `POST` tendrías dos recursos.",
+      "fuente": "Spring_learn (14-19), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-20",
+      "tema": "http",
+      "conceptos": ["http"],
+      "enunciado": "¿Qué método usarías para OBTENER datos sin modificar nada?",
+      "correcta": "GET",
+      "distractores": [
+        "POST",
+        "DELETE",
+        "PUT"
+      ],
+      "explicacion": "`GET` es seguro: no cambia nada. Por eso los navegadores y las cachés lo repiten sin miedo.",
+      "fuente": "Spring_learn (14-20), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-22",
+      "tema": "http",
+      "conceptos": ["http"],
+      "enunciado": "En JSON, `{\"nombre\": \"Ada\", \"edad\": 36}` es…",
+      "correcta": "Un objeto con dos pares clave-valor",
+      "distractores": [
+        "Una lista",
+        "Un string",
+        "XML moderno"
+      ],
+      "explicacion": "Las llaves forman un objeto con pares clave y valor. Una lista iría entre corchetes.",
+      "fuente": "Spring_learn (14-22), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-23",
+      "tema": "http",
+      "conceptos": ["http"],
+      "enunciado": "Los códigos 5xx significan…",
+      "correcta": "Error del SERVIDOR",
+      "distractores": [
+        "Error del cliente",
+        "Redirección",
+        "Éxito"
+      ],
+      "explicacion": "La petición era válida y falló el servidor. Los 4xx señalan un problema en lo que envió el cliente.",
+      "fuente": "Spring_learn (14-23), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-24",
+      "tema": "maven",
+      "conceptos": ["maven"],
+      "enunciado": "¿Qué archivo define las dependencias en Maven?",
+      "correcta": "`pom.xml`",
+      "distractores": [
+        "`build.gradle`",
+        "`package.json`",
+        "`settings.xml`"
+      ],
+      "explicacion": "`pom.xml` describe el proyecto: dependencias, plugins y versión de Java. `build.gradle` es el equivalente en Gradle.",
+      "fuente": "Spring_learn (14-24), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-25",
+      "tema": "maven",
+      "conceptos": ["maven"],
+      "enunciado": "¿Qué hace mvn clean package?",
+      "correcta": "Limpia compilados previos, compila, corre tests y genera el JAR",
+      "distractores": [
+        "Borra el proyecto",
+        "Descarga Maven",
+        "Publica a producción"
+      ],
+      "explicacion": "`clean` borra `target/` y `package` ejecuta las fases anteriores: compilar, probar y empaquetar. Si una prueba falla, no hay JAR.",
+      "fuente": "Spring_learn (14-25), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-26",
+      "tema": "maven",
+      "conceptos": ["maven"],
+      "enunciado": "Una \"dependencia\" en Maven es…",
+      "correcta": "Una librería externa que tu proyecto usa, descargada automáticamente",
+      "distractores": [
+        "Un bug conocido",
+        "Un archivo de configuración",
+        "Una clase abstracta"
+      ],
+      "explicacion": "Declaras grupo, nombre y versión, y Maven la descarga junto con las que ella necesita.",
+      "fuente": "Spring_learn (14-26), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-27",
+      "tema": "terminal",
+      "conceptos": ["terminal"],
+      "enunciado": "En Linux o macOS, ¿qué comando muestra el directorio actual?",
+      "correcta": "`pwd`",
+      "distractores": [
+        "`ls`",
+        "`cd`",
+        "`dir /w`"
+      ],
+      "explicacion": "`pwd` significa *print working directory*. En el símbolo del sistema de Windows lo muestra `cd` sin argumentos.",
+      "fuente": "Spring_learn (14-27), corregida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-28",
+      "tema": "terminal",
+      "conceptos": ["terminal"],
+      "enunciado": "¿Qué hace cd ..?",
+      "correcta": "Sube al directorio padre",
+      "distractores": [
+        "Lista archivos",
+        "Borra el directorio",
+        "Crea un directorio"
+      ],
+      "explicacion": "`..` es siempre el directorio que contiene al actual.",
+      "fuente": "Spring_learn (14-28), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-29",
+      "tema": "terminal",
+      "conceptos": ["terminal"],
+      "enunciado": "En PATH viven…",
+      "correcta": "Los directorios donde el sistema busca ejecutables (por eso java funciona en cualquier carpeta)",
+      "distractores": [
+        "Tus documentos",
+        "Las contraseñas",
+        "Los logs del sistema"
+      ],
+      "explicacion": "Al escribir `java`, el sistema recorre esos directorios en orden y ejecuta el primero que encuentra.",
+      "fuente": "Spring_learn (14-29), explicación añadida",
+      "verificada": false
+    }
+  ]
+}

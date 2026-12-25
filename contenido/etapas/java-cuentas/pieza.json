@@ -1,0 +1,30 @@
+{
+  "titulo": "La cerrajería",
+  "pasos": [
+    {
+      "titulo": "La misma base",
+      "texto": "La prensa saca siempre la misma llave lisa: lo que todas comparten se hace **una vez**. Después, cada una recibe sus dientes, que son lo único que cambia.",
+      "rotulos": { "r-base": "Cuenta", "r-cliente": "Cliente", "r-empleado": "Empleado" }
+    },
+    {
+      "titulo": "Una llave sin dientes",
+      "texto": "La llave lisa llega a la cerradura y no abre: le falta contestar algo. Por eso Java no deja hacer `new Cuenta()`. Con sus dientes ya es una cuenta de verdad, y la cerradura **sí puede decidir**.",
+      "rotulos": { "r-lisa": "abstract", "r-dientes": "Con su respuesta" }
+    },
+    {
+      "titulo": "Tres huecos y ninguno más",
+      "texto": "El panel tiene un hueco para cada tipo. Llegan los tres y se cierra. La cuarta llave, hecha por fuera, **no tiene sitio**: se queda en la calle antes de empezar.",
+      "rotulos": { "r-panel": "permits", "r-falsa": "Amigo" }
+    },
+    {
+      "titulo": "Ser o tener",
+      "texto": "No hay una llave distinta para cada mezcla de papeles. La misma llave lleva un llavero, y los permisos **se cuelgan y se quitan** sin fabricar otra.",
+      "rotulos": { "r-llavero": "Empleado", "r-permiso": "Permisos" }
+    }
+  ],
+  "cede": "Heredar ata: lo que cambies en la madre cambia en todas las hijas, y solo se puede tener una. Cerrar la familia obliga a tocarla con cada tipo nuevo. A cambio, el compilador señala todos los sitios que hay que revisar.",
+  "documentacion": [
+    { "titulo": "Herencia, en el tutorial oficial de Java (en inglés)", "url": "https://dev.java/learn/inheritance/" },
+    { "titulo": "Clases selladas, en la guía del lenguaje de Oracle (en inglés)", "url": "https://docs.oracle.com/en/java/javase/25/language/sealed-classes-and-interfaces.html" }
+  ]
+}

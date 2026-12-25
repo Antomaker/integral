@@ -1,0 +1,9 @@
+{
+  "testRunner": "vitest",
+  "vitest": { "configFile": "vitest.dominio.config.ts" },
+  "mutate": ["src/dominio/*.ts", "!src/dominio/*.test.ts"],
+  "reporters": ["clear-text"],
+  "clearTextReporter": { "allowColor": false, "logTests": false, "reportTests": false },
+  "thresholds": { "high": 100, "low": 100, "break": 100 },
+  "tempDirName": ".stryker-tmp"
+}

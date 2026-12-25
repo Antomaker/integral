@@ -1,0 +1,8 @@
+{
+  "titulo": "El pedido, repartido en tablas",
+  "resumen": "Une clientes, pedidos y productos con claves y JOIN, guárdalo todo o nada, y decide cuándo un solo documento lo hace mejor.",
+  "ruta": "datos",
+  "capitulo": 2,
+  "requiere": ["datos-producto", "java-pedido"],
+  "escudos": ["mongodb-consultas"]
+}

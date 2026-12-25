@@ -1,0 +1,434 @@
+{
+  "titulo": "Scraping",
+  "ruta": "arquitectura",
+  "temas": {
+    "permiso": {
+      "titulo": "Antes de empezar",
+      "doc": "https://www.rfc-editor.org/rfc/rfc9309.html"
+    },
+    "peticiones": {
+      "titulo": "Pedir sin molestar",
+      "doc": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+    },
+    "extraer": {
+      "titulo": "Sacar datos del HTML",
+      "doc": "https://cheerio.js.org/docs/intro"
+    },
+    "contar": {
+      "titulo": "Contar bien",
+      "doc": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "scraping-permiso-01",
+      "tema": "permiso",
+      "conceptos": [
+        "api"
+      ],
+      "enunciado": "Necesitas datos de una web. ¿Qué buscas primero?",
+      "correcta": "Si ofrece una API",
+      "distractores": [
+        "Qué clases de CSS usa",
+        "Un programa que resuelva captchas",
+        "Cuántas páginas tiene en total"
+      ],
+      "explicacion": "Una API está hecha para programas: da datos limpios y cambia menos que el diseño.",
+      "fuente": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "verificada": true
+    },
+    {
+      "id": "scraping-permiso-02",
+      "tema": "permiso",
+      "conceptos": [
+        "robots"
+      ],
+      "enunciado": "¿Qué es `robots.txt`?",
+      "correcta": "Un archivo que pide a los programas dónde no entrar",
+      "distractores": [
+        "Un cortafuegos que bloquea a los programas",
+        "La lista de usuarios con acceso a la API",
+        "Un registro de los robots que han visitado la web"
+      ],
+      "explicacion": "Es una petición, no una barrera. Que nada te frene no significa que esté permitido.",
+      "fuente": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "verificada": true
+    },
+    {
+      "id": "scraping-permiso-03",
+      "tema": "permiso",
+      "conceptos": [
+        "condiciones"
+      ],
+      "enunciado": "`robots.txt` no dice nada de una sección, pero las condiciones de uso prohíben leerla con programas. ¿Qué haces?",
+      "correcta": "No la lees con un programa",
+      "distractores": [
+        "La lees: manda `robots.txt`",
+        "La lees de noche, cuando hay menos tráfico",
+        "La lees cambiando el navegador que declaras"
+      ],
+      "explicacion": "Las condiciones cuentan aunque `robots.txt` calle.",
+      "fuente": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "verificada": true
+    },
+    {
+      "id": "scraping-permiso-04",
+      "tema": "permiso",
+      "conceptos": [
+        "condiciones"
+      ],
+      "enunciado": "Quieres ofertas de LinkedIn. ¿Qué es lo correcto?",
+      "correcta": "Buscarlas a mano: sus condiciones prohíben el scraping",
+      "distractores": [
+        "Leerlas con un programa, porque son públicas",
+        "Leerlas con tu cuenta, porque así estás autorizado",
+        "Leerlas con una pausa larga entre peticiones"
+      ],
+      "explicacion": "Que algo sea visible no lo hace libre para copiarlo con un programa.",
+      "fuente": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "verificada": true
+    },
+    {
+      "id": "scraping-permiso-05",
+      "tema": "permiso",
+      "conceptos": [
+        "datos-personales"
+      ],
+      "enunciado": "Tu pregunta es qué tecnologías se piden. ¿Qué guardas?",
+      "correcta": "Los recuentos",
+      "distractores": [
+        "Todo, por si luego hace falta",
+        "El correo de quien publica cada oferta",
+        "La página entera de cada oferta"
+      ],
+      "explicacion": "Guarda lo mínimo que responde a la pregunta. Los datos de personas traen obligaciones.",
+      "fuente": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "verificada": true
+    },
+    {
+      "id": "scraping-permiso-06",
+      "tema": "permiso",
+      "conceptos": [
+        "robots"
+      ],
+      "enunciado": "¿Qué pide `Disallow: /api/` bajo `User-agent: *`?",
+      "correcta": "Que ningún programa entre en `/api/`",
+      "distractores": [
+        "Que solo se entre en `/api/`",
+        "Que se use clave en `/api/`",
+        "Que solo Google entre en `/api/`"
+      ],
+      "explicacion": "El asterisco vale para todos los programas que no tengan un grupo propio.",
+      "fuente": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "verificada": true
+    },
+    {
+      "id": "scraping-peticiones-01",
+      "tema": "peticiones",
+      "conceptos": [
+        "fetch"
+      ],
+      "enunciado": "`fetch` recibe un 404. ¿Qué ocurre?",
+      "correcta": "Devuelve la respuesta con `ok` en `false`",
+      "distractores": [
+        "Lanza un error que hay que capturar",
+        "Devuelve `undefined`",
+        "Repite la petición hasta que funciona"
+      ],
+      "explicacion": "Solo falla si no hay respuesta, por ejemplo sin red. El estado lo compruebas tú.",
+      "trampa": "Mucho código da por bueno un 404 porque nadie miró `ok`.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "verificada": true
+    },
+    {
+      "id": "scraping-peticiones-02",
+      "tema": "peticiones",
+      "conceptos": [
+        "paginacion"
+      ],
+      "enunciado": "Pides ofertas y llegan 120, pero hay 280. ¿Qué pasa?",
+      "correcta": "Hay más páginas y falta pedirlas",
+      "distractores": [
+        "El servidor perdió el resto",
+        "`fetch` corta las respuestas largas",
+        "Hace falta una clave para ver más de 120"
+      ],
+      "explicacion": "Mira en la respuesta cuántas páginas hay y recórrelas.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "verificada": true
+    },
+    {
+      "id": "scraping-peticiones-03",
+      "tema": "peticiones",
+      "conceptos": [
+        "limites"
+      ],
+      "enunciado": "El servidor responde 429. ¿Qué haces?",
+      "correcta": "Esperas y bajas el ritmo",
+      "distractores": [
+        "Repites enseguida, con más peticiones a la vez",
+        "Cambias de IP y sigues igual",
+        "Das los datos por perdidos y sigues sin ellos"
+      ],
+      "explicacion": "429 es «demasiadas peticiones». Si viene `Retry-After`, dice cuánto esperar.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "verificada": true
+    },
+    {
+      "id": "scraping-peticiones-04",
+      "tema": "peticiones",
+      "conceptos": [
+        "ritmo"
+      ],
+      "enunciado": "¿Por qué poner una pausa entre peticiones?",
+      "correcta": "Para no cargar un servidor que no es tuyo",
+      "distractores": [
+        "Para que `fetch` tenga tiempo de liberar memoria",
+        "Porque JavaScript no admite dos peticiones seguidas",
+        "Para que las respuestas lleguen ordenadas"
+      ],
+      "explicacion": "Con `await` ya llegan en orden. La pausa es por el servidor.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "verificada": true
+    },
+    {
+      "id": "scraping-peticiones-05",
+      "tema": "peticiones",
+      "conceptos": [
+        "reintentos"
+      ],
+      "enunciado": "¿Con qué respuesta tiene sentido reintentar?",
+      "correcta": "503",
+      "distractores": [
+        "404",
+        "400",
+        "401"
+      ],
+      "explicacion": "503 suele ser pasajero. Los otros tres seguirán igual hasta que cambies la petición.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "verificada": true
+    },
+    {
+      "id": "scraping-peticiones-06",
+      "tema": "peticiones",
+      "conceptos": [
+        "reintentos"
+      ],
+      "enunciado": "¿Cómo se reintenta bien?",
+      "correcta": "Pocas veces y esperando cada vez más",
+      "distractores": [
+        "Sin parar, hasta que responda",
+        "Todas a la vez, para ganar tiempo",
+        "Una vez por segundo, sin límite"
+      ],
+      "explicacion": "Si el servidor está caído, insistir sin límite le impide recuperarse.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "verificada": true
+    },
+    {
+      "id": "scraping-extraer-01",
+      "tema": "extraer",
+      "conceptos": [
+        "selectores"
+      ],
+      "enunciado": "¿Qué hace `$('.oferta')` en Cheerio?",
+      "correcta": "Busca los elementos con la clase `oferta`",
+      "distractores": [
+        "Busca el elemento con el id `oferta`",
+        "Busca la palabra «oferta» en el texto",
+        "Descarga la página `oferta`"
+      ],
+      "explicacion": "Son selectores de CSS: el punto es para clases y la almohadilla, para ids.",
+      "fuente": "https://cheerio.js.org/docs/intro",
+      "verificada": true
+    },
+    {
+      "id": "scraping-extraer-02",
+      "tema": "extraer",
+      "conceptos": [
+        "cambios"
+      ],
+      "enunciado": "La web cambia sus clases y tu selector ya no encuentra nada. ¿Qué hace el programa, si no lo has previsto?",
+      "correcta": "Termina sin error y con cero resultados",
+      "distractores": [
+        "Lanza un error en ese selector",
+        "Busca la clase más parecida",
+        "Devuelve los datos de la última vez"
+      ],
+      "explicacion": "Por eso conviene fallar si no hay resultados.",
+      "trampa": "Que termine sin error no quiere decir que haya funcionado.",
+      "fuente": "https://cheerio.js.org/docs/intro",
+      "verificada": true
+    },
+    {
+      "id": "scraping-extraer-03",
+      "tema": "extraer",
+      "conceptos": [
+        "javascript"
+      ],
+      "enunciado": "El HTML que descargas no trae las ofertas que ves en el navegador. ¿Cuál es la causa más probable?",
+      "correcta": "La página las dibuja con JavaScript",
+      "distractores": [
+        "El servidor tiene el reloj cambiado",
+        "`fetch` borra las listas",
+        "El selector tiene una errata"
+      ],
+      "explicacion": "Cheerio lee HTML, no ejecuta el código de la página. Mira si detrás hay una API.",
+      "fuente": "https://cheerio.js.org/docs/intro",
+      "verificada": true
+    },
+    {
+      "id": "scraping-extraer-04",
+      "tema": "extraer",
+      "conceptos": [
+        "huecos"
+      ],
+      "enunciado": "A una oferta le falta el párrafo que buscas. ¿Qué devuelve `.text()`?",
+      "correcta": "Un texto vacío",
+      "distractores": [
+        "Un error",
+        "`null`",
+        "El párrafo de la oferta siguiente"
+      ],
+      "explicacion": "El hueco no avisa. Decide si lo descartas, lo cuentas aparte o fallas.",
+      "fuente": "https://cheerio.js.org/docs/intro",
+      "verificada": true
+    },
+    {
+      "id": "scraping-extraer-05",
+      "tema": "extraer",
+      "conceptos": [
+        "enlaces"
+      ],
+      "enunciado": "Un enlace dice `href=\"/o/1\"`. ¿Cómo obtienes la dirección completa?",
+      "correcta": "`new URL('/o/1', origen).href`",
+      "distractores": [
+        "`JSON.parse('/o/1')`",
+        "`fetch('/o/1').url`, sin más, en Node",
+        "`encodeURIComponent('/o/1')`"
+      ],
+      "explicacion": "Es un enlace relativo: `URL` lo completa con el origen de la página.",
+      "fuente": "https://cheerio.js.org/docs/intro",
+      "verificada": true
+    },
+    {
+      "id": "scraping-extraer-06",
+      "tema": "extraer",
+      "conceptos": [
+        "fragilidad"
+      ],
+      "enunciado": "¿Por qué el HTML es peor fuente que una API?",
+      "correcta": "Cambia cuando cambia el diseño",
+      "distractores": [
+        "Siempre pesa más de 1 MB",
+        "No se puede leer desde Node",
+        "No admite letras con tilde"
+      ],
+      "explicacion": "Nadie te promete que las clases sigan igual. Una API suele avisar o versionar sus cambios.",
+      "fuente": "https://cheerio.js.org/docs/intro",
+      "verificada": true
+    },
+    {
+      "id": "scraping-contar-01",
+      "tema": "contar",
+      "conceptos": [
+        "palabra-entera"
+      ],
+      "enunciado": "Buscas `java` como trozo de texto y JavaScript también cuenta. ¿Qué usas?",
+      "correcta": "`/\\bjava\\b/i`",
+      "distractores": [
+        "`/java/g`",
+        "`/java.*/i`",
+        "`/JAVA/`"
+      ],
+      "explicacion": "`\\b` exige el borde de una palabra a cada lado.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
+      "verificada": true
+    },
+    {
+      "id": "scraping-contar-02",
+      "tema": "contar",
+      "conceptos": [
+        "una-vez"
+      ],
+      "enunciado": "Una oferta escribe «Docker» cuatro veces. ¿Cuánto suma a «ofertas que piden Docker»?",
+      "correcta": "1",
+      "distractores": [
+        "4",
+        "0",
+        "Depende de su longitud"
+      ],
+      "explicacion": "Cuentas ofertas, no apariciones.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
+      "verificada": true
+    },
+    {
+      "id": "scraping-contar-03",
+      "tema": "contar",
+      "conceptos": [
+        "muestra"
+      ],
+      "enunciado": "Tienes 20 ofertas de un puesto. ¿Cuánto cambia el porcentaje si una más pide Docker?",
+      "correcta": "5 puntos",
+      "distractores": [
+        "1 punto",
+        "0,2 puntos",
+        "20 puntos"
+      ],
+      "explicacion": "Una de veinte es un 5 %. Con pocos datos, no des por grande una diferencia pequeña.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
+      "verificada": true
+    },
+    {
+      "id": "scraping-contar-04",
+      "tema": "contar",
+      "conceptos": [
+        "limites"
+      ],
+      "enunciado": "¿Qué frase es honesta?",
+      "correcta": "«En 436 ofertas de este portal, leídas el 23 de diciembre…»",
+      "distractores": [
+        "«El mercado pide sobre todo…»",
+        "«Todas las empresas de la región usan…»",
+        "«Si aprendes esto, te contratarán en…»"
+      ],
+      "explicacion": "Di la fuente, la fecha y la cantidad. Un portal no es todo el mercado.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
+      "verificada": true
+    },
+    {
+      "id": "scraping-contar-05",
+      "tema": "contar",
+      "conceptos": [
+        "falsos"
+      ],
+      "enunciado": "Tu recuento dice que el 90 % pide «REST» en anuncios en inglés. ¿Qué haces primero?",
+      "correcta": "Leer unos cuantos anuncios que hayan contado",
+      "distractores": [
+        "Publicarlo: es lo que dicen los datos",
+        "Bajar el resultado a la mitad",
+        "Quitar los anuncios en inglés"
+      ],
+      "explicacion": "«The rest of the team» también contiene la palabra. Mirar ejemplos descubre esos errores.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
+      "verificada": true
+    },
+    {
+      "id": "scraping-contar-06",
+      "tema": "contar",
+      "conceptos": [
+        "limites"
+      ],
+      "enunciado": "¿Qué no distingue un recuento de palabras?",
+      "correcta": "Si se exige o solo se valora",
+      "distractores": [
+        "Si la palabra aparece",
+        "Cuántas ofertas se leyeron",
+        "Qué día se leyeron"
+      ],
+      "explicacion": "«Se valora Kubernetes» y «Kubernetes imprescindible» cuentan igual.",
+      "fuente": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
+      "verificada": true
+    }
+  ]
+}

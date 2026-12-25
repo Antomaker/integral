@@ -1,0 +1,7 @@
+{
+  "titulo": "El viaje hasta el producto",
+  "resumen": "Alguien pide la ficha del producto que acabas de guardar. Sigue la petición desde el navegador hasta la base de datos.",
+  "ruta": "arquitectura",
+  "capitulo": 1,
+  "requiere": ["datos-producto"]
+}

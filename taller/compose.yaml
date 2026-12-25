@@ -1,0 +1,25 @@
+# Servicios del taller. Los arranca y detiene Spring Boot; los datos viven en memoria y se pierden al parar, a propósito.
+name: integral
+services:
+  postgres:
+    image: postgres:16
+    container_name: integral-postgres
+    environment:
+      POSTGRES_PASSWORD: solo-local
+      POSTGRES_DB: retos
+    ports: ["127.0.0.1:15432:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    volumes: ["./postgres.sql:/docker-entrypoint-initdb.d/alumno.sql:ro"]
+    healthcheck:
+      test: [CMD-SHELL, "psql -h 127.0.0.1 -U postgres -d retos -tc \"select 1 from pg_roles where rolname = 'alumno'\" | grep -q 1"]
+      interval: 2s
+      retries: 30
+  mongo:
+    image: mongo:8
+    container_name: integral-mongo
+    network_mode: none
+    tmpfs: [/data/db, /data/configdb]
+    healthcheck:
+      test: [CMD, mongosh, --quiet, --eval, "db.adminCommand('ping').ok"]
+      interval: 3s
+      retries: 20

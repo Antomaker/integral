@@ -1,0 +1,8 @@
+{
+  "titulo": "El producto como @Entity",
+  "resumen": "Une las dos mitades: la clase que escribiste y la tabla que la guarda. JPA traduce de una a otra sin que escribas el INSERT.",
+  "ruta": "spring",
+  "capitulo": 1,
+  "requiere": ["datos-producto"],
+  "escudos": ["spring-contenedor"]
+}

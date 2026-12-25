@@ -1,0 +1,8 @@
+{
+  "titulo": "La puerta de la tienda",
+  "resumen": "Tu código ya guarda pedidos, pero solo tú puedes usarlo. Ábrele una puerta a la red: qué entra, qué sale y qué se dice cuando algo va mal.",
+  "ruta": "spring",
+  "capitulo": 3,
+  "requiere": ["spring-pedido", "java-contrato", "arquitectura-peticion"],
+  "escudos": ["spring-web"]
+}

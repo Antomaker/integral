@@ -1,0 +1,1496 @@
+{
+  "titulo": "Docker",
+  "ruta": "arquitectura",
+  "simulacro": {
+    "preguntas": 20,
+    "minutos": 25
+  },
+  "temas": {
+    "contenedores": {
+      "titulo": "Imágenes y contenedores",
+      "doc": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+    },
+    "ciclo-vida": {
+      "titulo": "La vida de un contenedor",
+      "doc": "https://docs.docker.com/reference/cli/docker/container/run/"
+    },
+    "diagnostico": {
+      "titulo": "Averiguar qué falla",
+      "doc": "https://docs.docker.com/reference/cli/docker/container/logs/"
+    },
+    "dockerfile": {
+      "titulo": "El Dockerfile",
+      "doc": "https://docs.docker.com/reference/dockerfile/"
+    },
+    "capas": {
+      "titulo": "Capas y caché",
+      "doc": "https://docs.docker.com/build/cache/"
+    },
+    "imagen-produccion": {
+      "titulo": "Una imagen para producción",
+      "doc": "https://docs.docker.com/build/building/best-practices/"
+    },
+    "volumenes": {
+      "titulo": "Datos que duran",
+      "doc": "https://docs.docker.com/engine/storage/volumes/"
+    },
+    "compose": {
+      "titulo": "Compose",
+      "doc": "https://docs.docker.com/compose/"
+    },
+    "configuracion": {
+      "titulo": "Configuración y secretos",
+      "doc": "https://docs.docker.com/compose/how-tos/environment-variables/"
+    },
+    "puertos": {
+      "titulo": "Puertos",
+      "doc": "https://docs.docker.com/engine/network/port-publishing/"
+    },
+    "redes": {
+      "titulo": "Redes",
+      "doc": "https://docs.docker.com/engine/network/"
+    },
+    "arranque": {
+      "titulo": "Orden y salud al arrancar",
+      "doc": "https://docs.docker.com/compose/how-tos/startup-order/"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "docker-contenedores-01",
+      "tema": "contenedores",
+      "conceptos": [
+        "imagen"
+      ],
+      "enunciado": "¿Qué relación hay entre una imagen y un contenedor?",
+      "correcta": "La imagen es la plantilla que no cambia; el contenedor, una ejecución de ella",
+      "distractores": [
+        "El contenedor es la plantilla y la imagen, la copia que se ejecuta",
+        "Son dos nombres para lo mismo",
+        "Cada imagen admite un solo contenedor a la vez"
+      ],
+      "explicacion": "Como clase e instancia: de una imagen salen todos los contenedores que quieras, y ninguno la modifica.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-contenedores-02",
+      "tema": "contenedores",
+      "conceptos": [
+        "maquina-virtual"
+      ],
+      "enunciado": "¿Qué diferencia principal hay entre un contenedor y una máquina virtual?",
+      "correcta": "El contenedor comparte el kernel del anfitrión",
+      "distractores": [
+        "El contenedor arranca su propio kernel, aunque más pequeño que el normal",
+        "La máquina virtual no aísla y el contenedor sí",
+        "El contenedor solo sirve para aplicaciones web"
+      ],
+      "explicacion": "Un contenedor es un proceso aislado. Por eso arranca antes y pesa menos que un sistema operativo entero.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-contenedores-03",
+      "tema": "contenedores",
+      "conceptos": [
+        "aislamiento"
+      ],
+      "enunciado": "¿Qué hacen los namespaces de Linux en un contenedor?",
+      "correcta": "Deciden qué ve el proceso",
+      "distractores": [
+        "Limitan cuánta memoria y CPU puede gastar",
+        "Cifran los archivos del contenedor",
+        "Guardan las capas de la imagen"
+      ],
+      "explicacion": "Los namespaces separan la vista del sistema. El consumo lo limitan los cgroups.",
+      "trampa": "Es fácil cruzarlos: namespaces es qué ve, cgroups es cuánto gasta.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-contenedores-04",
+      "tema": "contenedores",
+      "conceptos": [
+        "aislamiento"
+      ],
+      "enunciado": "¿Qué mecanismo del kernel hace cumplir el límite de memoria de un contenedor?",
+      "correcta": "Los cgroups",
+      "distractores": [
+        "Los namespaces",
+        "El Dockerfile",
+        "La red bridge"
+      ],
+      "explicacion": "Los cgroups limitan y miden recursos. Si el proceso se pasa de memoria, el kernel lo mata.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-contenedores-05",
+      "tema": "contenedores",
+      "conceptos": [
+        "docker-desktop"
+      ],
+      "enunciado": "¿Cómo corre Docker Desktop contenedores de Linux en Windows?",
+      "correcta": "Dentro de una máquina virtual ligera que tiene un kernel de Linux",
+      "distractores": [
+        "Traduce cada llamada de Linux al kernel de Windows",
+        "Convierte la imagen a formato de Windows al descargarla",
+        "No puede: en Windows solo hay contenedores de Windows"
+      ],
+      "explicacion": "Un contenedor de Linux necesita un kernel de Linux. Docker Desktop lo pone con una máquina virtual pequeña.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-contenedores-06",
+      "tema": "contenedores",
+      "conceptos": [
+        "oci"
+      ],
+      "enunciado": "¿Por qué una imagen construida con Docker funciona en Kubernetes con containerd?",
+      "correcta": "Porque las dos partes siguen el estándar OCI de imágenes",
+      "distractores": [
+        "Porque Kubernetes instala Docker por dentro",
+        "Porque Kubernetes la vuelve a construir desde el Dockerfile",
+        "Porque containerd solo admite imágenes de Docker"
+      ],
+      "explicacion": "OCI define el formato de la imagen y cómo se ejecuta. Construir y ejecutar pueden ser herramientas distintas.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-contenedores-07",
+      "tema": "contenedores",
+      "conceptos": [
+        "aislamiento"
+      ],
+      "enunciado": "Vas a ejecutar código de desconocidos. ¿Qué limitación de los contenedores te importa más?",
+      "correcta": "Comparten el kernel con el anfitrión",
+      "distractores": [
+        "No se les puede limitar la memoria",
+        "No pueden correr sin acceso a internet",
+        "Tardan demasiado en arrancar"
+      ],
+      "explicacion": "Un fallo del kernel afecta a todos. Para código que no es de fiar se añaden barreras o se usan máquinas virtuales.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-ciclo-vida-01",
+      "tema": "ciclo-vida",
+      "conceptos": [
+        "proceso-principal"
+      ],
+      "enunciado": "¿Cuándo se detiene un contenedor por sí solo?",
+      "correcta": "Cuando termina su proceso principal",
+      "distractores": [
+        "Cuando cierras la terminal, aunque lo lanzaras con -d",
+        "Cuando pasan diez minutos sin peticiones",
+        "Cuando nadie tiene abierta una sesión con exec"
+      ],
+      "explicacion": "El contenedor vive lo que vive su proceso principal, corra o no en segundo plano.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-ciclo-vida-02",
+      "tema": "ciclo-vida",
+      "conceptos": [
+        "run-start"
+      ],
+      "enunciado": "¿Qué diferencia hay entre `docker run` y `docker start`?",
+      "correcta": "`run` crea uno nuevo; `start` arranca uno que ya existe",
+      "distractores": [
+        "`run` arranca uno detenido; `start` crea uno nuevo",
+        "Hacen lo mismo, pero `start` va en segundo plano",
+        "`start` descarga la imagen y `run` no"
+      ],
+      "explicacion": "Con `start` conservas el contenedor, su configuración y los archivos que escribió.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-ciclo-vida-03",
+      "tema": "ciclo-vida",
+      "conceptos": [
+        "ps"
+      ],
+      "enunciado": "Lanzaste un contenedor y `docker ps` no lo enseña. ¿Qué haces primero?",
+      "correcta": "`docker ps -a`",
+      "distractores": [
+        "Reinstalar Docker",
+        "Construir otra vez la imagen",
+        "`docker images`, que lista los contenedores"
+      ],
+      "explicacion": "`docker ps` solo enseña los que corren. Con `-a` ves si salió y con qué código.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-ciclo-vida-04",
+      "tema": "ciclo-vida",
+      "conceptos": [
+        "stop"
+      ],
+      "enunciado": "¿Qué hace `docker stop`?",
+      "correcta": "Envía SIGTERM y, si no termina en 10 segundos, SIGKILL",
+      "distractores": [
+        "Envía SIGKILL al momento",
+        "Congela el proceso para seguir luego",
+        "Detiene el contenedor y lo elimina"
+      ],
+      "explicacion": "Da ocasión de cerrar bien. `docker kill` va directo a SIGKILL y `docker pause` es el que congela.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-ciclo-vida-05",
+      "tema": "ciclo-vida",
+      "conceptos": [
+        "exec"
+      ],
+      "enunciado": "¿Por qué se prefiere `docker exec -it web sh` a `docker attach web` para mirar dentro?",
+      "correcta": "En `attach`, un Ctrl+C puede detener el contenedor",
+      "distractores": [
+        "`attach` crea una copia del contenedor",
+        "`exec` funciona con contenedores detenidos y `attach` no",
+        "`attach` borra los registros"
+      ],
+      "explicacion": "`attach` te conecta al proceso principal. `exec` añade uno, y al salir el contenedor sigue.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-ciclo-vida-06",
+      "tema": "ciclo-vida",
+      "conceptos": [
+        "rm"
+      ],
+      "enunciado": "Creaste un archivo dentro de un contenedor, sin volumen. ¿Cuándo lo pierdes?",
+      "correcta": "Al eliminar el contenedor con `docker rm`",
+      "distractores": [
+        "Al detenerlo con `docker stop`",
+        "Al salir de `docker exec`",
+        "Nunca: queda guardado en la imagen"
+      ],
+      "explicacion": "Detenido, el contenedor conserva sus archivos. Al eliminarlo se van con él, y la imagen no cambia.",
+      "trampa": "Mucha gente cree que `stop` ya los pierde. Es `rm`.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-ciclo-vida-07",
+      "tema": "ciclo-vida",
+      "conceptos": [
+        "rm"
+      ],
+      "enunciado": "¿Para qué sirve `docker run --rm`?",
+      "correcta": "Elimina el contenedor cuando termina",
+      "distractores": [
+        "Elimina la imagen cuando termina el contenedor",
+        "Borra los contenedores detenidos antes de empezar",
+        "Arranca sin guardar registros en ningún momento"
+      ],
+      "explicacion": "Va bien para pruebas y órdenes sueltas: no se acumulan contenedores detenidos.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 1, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-diagnostico-01",
+      "tema": "diagnostico",
+      "conceptos": [
+        "logs"
+      ],
+      "enunciado": "Un contenedor salió con error hace un minuto. ¿Cómo ves lo que escribió?",
+      "correcta": "`docker logs web`, que también vale con el contenedor detenido",
+      "distractores": [
+        "`docker exec web cat log`, que arranca el contenedor",
+        "No se puede: los registros se borran al detenerse",
+        "`docker images web`"
+      ],
+      "explicacion": "Los registros se conservan hasta que eliminas el contenedor. `exec` necesita que esté en marcha.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-diagnostico-02",
+      "tema": "diagnostico",
+      "conceptos": [
+        "codigos"
+      ],
+      "enunciado": "Un contenedor sale con código 137. ¿Qué significa?",
+      "correcta": "Lo mataron con SIGKILL",
+      "distractores": [
+        "La orden no existe en la imagen",
+        "Terminó bien",
+        "El puerto estaba ocupado"
+      ],
+      "explicacion": "137 es 128 + 9, la señal SIGKILL. Suele ser falta de memoria o un `stop` que nadie atendió.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-diagnostico-03",
+      "tema": "diagnostico",
+      "conceptos": [
+        "codigos"
+      ],
+      "enunciado": "¿Cómo distingues si un 137 fue por falta de memoria?",
+      "correcta": "Mirando `OOMKilled` con `docker inspect`",
+      "distractores": [
+        "Contando las líneas de `docker logs`",
+        "Con `docker ps`, que lo marca en la columna STATUS",
+        "No se puede saber"
+      ],
+      "explicacion": "`OOMKilled` vale `true` cuando lo mató el kernel por memoria.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-diagnostico-04",
+      "tema": "diagnostico",
+      "conceptos": [
+        "codigos"
+      ],
+      "enunciado": "Al arrancar, sale con código 127. ¿Qué ha pasado?",
+      "correcta": "La orden no existe dentro de la imagen",
+      "distractores": [
+        "Se quedó sin memoria",
+        "El archivo existe, pero no se puede ejecutar",
+        "Se detuvo con SIGTERM"
+      ],
+      "explicacion": "127 es «orden no encontrada». Si el archivo existe y no es ejecutable, es 126; con SIGTERM, 143.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-diagnostico-05",
+      "tema": "diagnostico",
+      "conceptos": [
+        "logs"
+      ],
+      "enunciado": "Tu aplicación guarda sus registros en `/app/app.log` y `docker logs` sale vacío. ¿Por qué?",
+      "correcta": "`docker logs` no enseña archivos",
+      "distractores": [
+        "Hay que esperar a que el contenedor termine",
+        "Falta publicar un puerto para los registros",
+        "`docker logs` solo funciona con Compose"
+      ],
+      "explicacion": "En contenedores se escribe en la salida estándar, y la plataforma se ocupa de recogerlo.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-diagnostico-06",
+      "tema": "diagnostico",
+      "conceptos": [
+        "herramientas"
+      ],
+      "enunciado": "Quieres probar una conexión desde dentro de una imagen `slim` y `curl` no está. ¿Qué es lo más razonable?",
+      "correcta": "Probarla con el lenguaje de la imagen",
+      "distractores": [
+        "Dar por hecho que la red falla y rehacerla",
+        "Publicar todos los puertos",
+        "Reiniciar Docker"
+      ],
+      "explicacion": "Las imágenes pequeñas traen lo justo. Con Python, por ejemplo, basta abrir un socket.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-diagnostico-07",
+      "tema": "diagnostico",
+      "conceptos": [
+        "orden"
+      ],
+      "enunciado": "¿Qué orden de diagnóstico ahorra más tiempo?",
+      "correcta": "Estado, registros, configuración y, al final, entrar en el contenedor",
+      "distractores": [
+        "Entrar en el contenedor, reinstalar y después mirar los registros",
+        "Borrar la imagen, los volúmenes y volver a empezar",
+        "Reconstruir sin caché y, si sigue igual, reiniciar el equipo"
+      ],
+      "explicacion": "Las dos primeras preguntas, `ps -a` y `logs`, resuelven la mayoría. Borrar puede llevarse la prueba.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-dockerfile-01",
+      "tema": "dockerfile",
+      "conceptos": [
+        "run-cmd"
+      ],
+      "enunciado": "¿Cuándo se ejecutan `RUN` y `CMD`?",
+      "correcta": "`RUN` al construir la imagen; `CMD` al arrancar el contenedor",
+      "distractores": [
+        "`RUN` al arrancar el contenedor; `CMD` al construir la imagen",
+        "Los dos al construir la imagen",
+        "Los dos cada vez que arranca"
+      ],
+      "explicacion": "`RUN` deja su resultado en la imagen. `CMD` solo apunta qué hacer al arrancar.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-dockerfile-02",
+      "tema": "dockerfile",
+      "conceptos": [
+        "entrypoint"
+      ],
+      "enunciado": "Con `ENTRYPOINT [\"echo\",\"fijo\"]` y `CMD [\"a\"]`, ¿qué imprime `docker run ejemplo b`?",
+      "correcta": "fijo b",
+      "distractores": [
+        "fijo a",
+        "b",
+        "fijo a b"
+      ],
+      "explicacion": "Lo que escribes tras la imagen sustituye a `CMD` y se añade a `ENTRYPOINT`.",
+      "trampa": "No se acumulan: `b` reemplaza a `a`.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-dockerfile-03",
+      "tema": "dockerfile",
+      "conceptos": [
+        "forma-exec"
+      ],
+      "enunciado": "¿Por qué se recomienda `CMD [\"python\",\"app.py\"]` en vez de `CMD python app.py`?",
+      "correcta": "Sin corchetes lo lanza una shell",
+      "distractores": [
+        "Sin corchetes no se admiten argumentos",
+        "Con corchetes la imagen ocupa la mitad",
+        "Sin corchetes solo funciona en Windows"
+      ],
+      "explicacion": "Con corchetes, tu aplicación es el proceso principal y recibe SIGTERM. Docker avisa de esto al construir.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-dockerfile-04",
+      "tema": "dockerfile",
+      "conceptos": [
+        "contexto"
+      ],
+      "enunciado": "¿Qué es el punto final de `docker build -t app .`?",
+      "correcta": "La carpeta que Docker puede usar",
+      "distractores": [
+        "La versión de la imagen",
+        "La carpeta donde se guardará la imagen",
+        "Una abreviatura de `latest`"
+      ],
+      "explicacion": "`COPY` solo alcanza lo que hay dentro del contexto.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-dockerfile-05",
+      "tema": "dockerfile",
+      "conceptos": [
+        "dockerignore"
+      ],
+      "enunciado": "Usas `COPY . .` y tienes un `.env` con claves en la carpeta. ¿Qué lo mantiene fuera de la imagen?",
+      "correcta": "Un `.dockerignore` que lo incluya",
+      "distractores": [
+        "Que esté en `.gitignore`",
+        "Que empiece por punto: `COPY` salta los ocultos",
+        "Nada: Docker lo cifra"
+      ],
+      "explicacion": "Docker no lee `.gitignore`. Lo que no excluye `.dockerignore` se copia, ocultos incluidos.",
+      "trampa": "`.gitignore` protege el repositorio, no la imagen.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-dockerfile-06",
+      "tema": "dockerfile",
+      "conceptos": [
+        "copy-add"
+      ],
+      "enunciado": "¿Por qué usar `COPY` antes que `ADD`?",
+      "correcta": "`ADD` también descomprime y descarga",
+      "distractores": [
+        "`ADD` está retirado y ya no funciona",
+        "`COPY` descarga los archivos más deprisa que `ADD`",
+        "`COPY` no crea capa"
+      ],
+      "explicacion": "Si solo quieres copiar, `COPY` dice justo eso.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-dockerfile-07",
+      "tema": "dockerfile",
+      "conceptos": [
+        "workdir"
+      ],
+      "enunciado": "¿Qué hace `WORKDIR /app`?",
+      "correcta": "Fija la carpeta de trabajo",
+      "distractores": [
+        "Copia la carpeta /app de tu equipo",
+        "Monta un volumen en /app",
+        "Solo afecta a la siguiente línea"
+      ],
+      "explicacion": "Crea la carpeta si no existe y vale para `RUN`, `COPY`, `CMD` y `docker exec`.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-capas-01",
+      "tema": "capas",
+      "conceptos": [
+        "cache"
+      ],
+      "enunciado": "Cambias una línea de código y se reinstalan todas las dependencias. ¿Qué está mal?",
+      "correcta": "El código se copia demasiado pronto",
+      "distractores": [
+        "Falta `EXPOSE`",
+        "La imagen base es demasiado pequeña para guardar caché",
+        "Hay demasiadas instrucciones `ENV`"
+      ],
+      "explicacion": "Al cambiar una capa se rehacen las siguientes. Copia primero la lista de dependencias, instala y luego copia el código.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-capas-02",
+      "tema": "capas",
+      "conceptos": [
+        "cache"
+      ],
+      "enunciado": "Cambia la capa 3 de 6. ¿Cuáles se rehacen?",
+      "correcta": "La 3, la 4, la 5 y la 6",
+      "distractores": [
+        "Solo la 3",
+        "La 1, la 2 y la 3",
+        "Todas"
+      ],
+      "explicacion": "Las anteriores salen de la caché. Desde la que cambia, todo se repite.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-capas-03",
+      "tema": "capas",
+      "conceptos": [
+        "tamano"
+      ],
+      "enunciado": "Un `RUN` crea un archivo de 50 MB y otro `RUN` lo borra. ¿Cuánto ocupa eso en la imagen?",
+      "correcta": "Unos 50 MB: el archivo sigue en su capa",
+      "distractores": [
+        "Nada: el segundo RUN lo quita",
+        "Unos 100 MB: cuenta dos veces",
+        "25 MB: Docker comprime los borrados"
+      ],
+      "explicacion": "Las capas se suman. Medido aquí: 52,4 MB. En un solo `RUN`, 4 kB.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-capas-04",
+      "tema": "capas",
+      "conceptos": [
+        "secretos"
+      ],
+      "enunciado": "Pasas una clave con `ARG` y la usas en un `RUN`. ¿Dónde puede verse?",
+      "correcta": "En `docker history` de la imagen",
+      "distractores": [
+        "En ningún sitio: ARG desaparece al terminar",
+        "Solo en el equipo donde se construyó",
+        "Solo si haces `docker exec`"
+      ],
+      "explicacion": "`ARG` no llega al contenedor como variable, pero su valor queda escrito en la instrucción que lo usó.",
+      "trampa": "«ARG no persiste» es media verdad: no está en el entorno, sí en el historial.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-capas-05",
+      "tema": "capas",
+      "conceptos": [
+        "secretos"
+      ],
+      "enunciado": "¿Cómo usas una clave durante la construcción sin dejarla en la imagen?",
+      "correcta": "`RUN --mount=type=secret,id=clave …`",
+      "distractores": [
+        "`ENV` y, en la línea siguiente, borrarla",
+        "`COPY` del archivo y un `RUN rm` después",
+        "`ARG` con otro nombre"
+      ],
+      "explicacion": "El secreto se monta solo durante ese `RUN`. Comprobado: no aparece en el historial.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-capas-06",
+      "tema": "capas",
+      "conceptos": [
+        "limpiar"
+      ],
+      "enunciado": "¿Por qué se escribe `apt-get install … && rm -rf /var/lib/apt/lists/*` en un solo `RUN`?",
+      "correcta": "Para que lo temporal no quede en una capa",
+      "distractores": [
+        "Porque `rm` solo funciona en el mismo `RUN` que `apt-get`",
+        "Para que se ejecute más deprisa",
+        "Porque Docker admite un solo RUN"
+      ],
+      "explicacion": "Lo que se crea y se borra en la misma instrucción no ocupa en la imagen.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-capas-07",
+      "tema": "capas",
+      "conceptos": [
+        "cache"
+      ],
+      "enunciado": "¿Qué cedes al juntar todas las órdenes en un único `RUN`?",
+      "correcta": "La caché de cada orden",
+      "distractores": [
+        "La imagen crece",
+        "El contenedor arranca más lento",
+        "Ya no puedes usar CMD"
+      ],
+      "explicacion": "Junta lo que se limpia junto. Lo que cambia a ritmos distintos va separado.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-imagen-produccion-01",
+      "tema": "imagen-produccion",
+      "conceptos": [
+        "etapas"
+      ],
+      "enunciado": "¿Qué consigue un Dockerfile de varias etapas?",
+      "correcta": "Que la imagen final lleve solo el resultado",
+      "distractores": [
+        "Que se construyan varias imágenes con nombres distintos",
+        "Que el contenedor arranque por fases",
+        "Que la imagen funcione en varios sistemas operativos"
+      ],
+      "explicacion": "`COPY --from=` trae lo que hace falta de una etapa anterior. El resto se queda fuera.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-imagen-produccion-02",
+      "tema": "imagen-produccion",
+      "conceptos": [
+        "etapas"
+      ],
+      "enunciado": "¿Qué hace `COPY --from=construir /out/app.jar /app.jar`?",
+      "correcta": "Copia un archivo desde la etapa llamada `construir`",
+      "distractores": [
+        "Copia un archivo desde tu carpeta `construir`",
+        "Copia desde un contenedor en marcha llamado `construir`",
+        "Descarga `app.jar` de un registro"
+      ],
+      "explicacion": "El nombre se da con `FROM … AS construir`.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-imagen-produccion-03",
+      "tema": "imagen-produccion",
+      "conceptos": [
+        "usuario"
+      ],
+      "enunciado": "Si el Dockerfile no lleva `USER` y la imagen base tampoco, ¿con qué usuario corre el proceso?",
+      "correcta": "root",
+      "distractores": [
+        "Uno sin privilegios que crea Docker",
+        "El de tu sesión en el equipo",
+        "nobody"
+      ],
+      "explicacion": "Por eso se añade `USER`: si alguien entra por un fallo, puede hacer menos.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-imagen-produccion-04",
+      "tema": "imagen-produccion",
+      "conceptos": [
+        "etiquetas"
+      ],
+      "enunciado": "¿Qué significa la etiqueta `latest`?",
+      "correcta": "La que se usa si no escribes ninguna",
+      "distractores": [
+        "La última versión publicada, siempre",
+        "La última versión probada",
+        "La que se actualiza sola en tus contenedores"
+      ],
+      "explicacion": "Es un nombre como otro. En producción se escribe la versión.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-imagen-produccion-05",
+      "tema": "imagen-produccion",
+      "conceptos": [
+        "digest"
+      ],
+      "enunciado": "Necesitas que cada despliegue use exactamente la misma imagen. ¿Qué referencia no se puede mover?",
+      "correcta": "El digest: `app@sha256:…`",
+      "distractores": [
+        "`app:latest`",
+        "`app:1.4`",
+        "`app:produccion`"
+      ],
+      "explicacion": "El digest sale del contenido. Una etiqueta la puede sobrescribir cualquiera que publique.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-imagen-produccion-06",
+      "tema": "imagen-produccion",
+      "conceptos": [
+        "etiquetas"
+      ],
+      "enunciado": "Ya publicaste `1.4.2` y tiene un fallo. ¿Qué haces?",
+      "correcta": "Publicar `1.4.3` con la corrección",
+      "distractores": [
+        "Sobrescribir `1.4.2`",
+        "Mover solo `latest`",
+        "Borrar `1.4.2` y volver a subirla con el mismo nombre"
+      ],
+      "explicacion": "Si reutilizas la etiqueta, nadie sabe qué está ejecutando quien ya la descargó.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-imagen-produccion-07",
+      "tema": "imagen-produccion",
+      "conceptos": [
+        "alpine"
+      ],
+      "enunciado": "¿Qué puede fallar al pasar una imagen de Debian a Alpine?",
+      "correcta": "Las dependencias nativas",
+      "distractores": [
+        "Las variables de entorno, que Alpine no admite",
+        "Los puertos, que cambian de número",
+        "Nada: solo cambia el tamaño"
+      ],
+      "explicacion": "Pesa menos, pero hay que probarla con tu aplicación.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-volumenes-01",
+      "tema": "volumenes",
+      "conceptos": [
+        "persistencia"
+      ],
+      "enunciado": "¿Dónde deben ir los datos de una base en Docker?",
+      "correcta": "En un volumen montado en su carpeta de datos",
+      "distractores": [
+        "En la capa del contenedor, sin eliminarlo nunca",
+        "En la imagen, con `COPY`",
+        "En una variable de entorno"
+      ],
+      "explicacion": "El volumen vive aparte: puedes eliminar y recrear el contenedor.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-volumenes-02",
+      "tema": "volumenes",
+      "conceptos": [
+        "bind"
+      ],
+      "enunciado": "En `-v ./html:/web` y `-v datos:/web`, ¿qué cambia?",
+      "correcta": "Solo el segundo es un volumen de Docker",
+      "distractores": [
+        "El primero es de solo lectura",
+        "El segundo se borra al detener el contenedor",
+        "Nada: son dos formas de escribir lo mismo"
+      ],
+      "explicacion": "Si empieza por `./` o `/`, es una carpeta del equipo. Si es un nombre, un volumen.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-volumenes-03",
+      "tema": "volumenes",
+      "conceptos": [
+        "compose-down"
+      ],
+      "enunciado": "¿Qué orden borra los datos de la base de un proyecto de Compose?",
+      "correcta": "`docker compose down -v`",
+      "distractores": [
+        "`docker compose down`",
+        "`docker compose stop`",
+        "`docker compose restart`"
+      ],
+      "explicacion": "`down` quita contenedores y red. La `-v` añade los volúmenes, y no se pueden recuperar.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-volumenes-04",
+      "tema": "volumenes",
+      "conceptos": [
+        "bind"
+      ],
+      "enunciado": "Montas una carpeta vacía de tu equipo sobre una ruta de la imagen que tenía archivos. ¿Qué ve el contenedor?",
+      "correcta": "La ruta vacía: tu carpeta tapa lo que había",
+      "distractores": [
+        "Los archivos de la imagen, copiados a tu carpeta",
+        "Una mezcla de los dos",
+        "Un error al arrancar"
+      ],
+      "explicacion": "Es distinto con un volumen con nombre vacío: ese sí se llena con lo de la imagen.",
+      "trampa": "Copiar el contenido lo hacen los volúmenes con nombre, no las carpetas tuyas.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-volumenes-05",
+      "tema": "volumenes",
+      "conceptos": [
+        "solo-lectura"
+      ],
+      "enunciado": "¿Qué hace `:ro` en `-v conf:/etc/app:ro`?",
+      "correcta": "Impide que el contenedor escriba ahí",
+      "distractores": [
+        "Borra el volumen al terminar",
+        "Lo comparte con otros contenedores",
+        "Lo guarda en memoria"
+      ],
+      "explicacion": "Al intentar escribir, falla con «Read-only file system».",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-volumenes-06",
+      "tema": "volumenes",
+      "conceptos": [
+        "prune"
+      ],
+      "enunciado": "¿Qué borra `docker volume prune` sin más opciones?",
+      "correcta": "Solo los volúmenes sin nombre que nadie usa",
+      "distractores": [
+        "Todos los volúmenes",
+        "Todos los que nadie usa, con nombre o sin él",
+        "Los volúmenes de contenedores detenidos"
+      ],
+      "explicacion": "Los que tienen nombre necesitan `-a`. Aun así, mira antes con `docker volume ls`.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-volumenes-07",
+      "tema": "volumenes",
+      "conceptos": [
+        "copias"
+      ],
+      "enunciado": "¿Un volumen sustituye a una copia de seguridad?",
+      "correcta": "No: también se puede perder",
+      "distractores": [
+        "Sí: Docker guarda versiones anteriores",
+        "Sí, si tiene nombre",
+        "Sí, mientras no uses `docker stop`"
+      ],
+      "explicacion": "Sobrevive al contenedor, no a un disco roto ni a un `down -v`.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 2, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-compose-01",
+      "tema": "compose",
+      "conceptos": [
+        "nombre"
+      ],
+      "enunciado": "En Compose, ¿con qué dirección llega `api` al servicio `bd` de PostgreSQL?",
+      "correcta": "`bd:5432`",
+      "distractores": [
+        "`localhost:5432`",
+        "La IP que muestra `docker inspect`, escrita a mano",
+        "`compose:5432`"
+      ],
+      "explicacion": "En la red del proyecto, cada servicio se encuentra por su nombre.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-compose-02",
+      "tema": "compose",
+      "conceptos": [
+        "build"
+      ],
+      "enunciado": "¿Qué diferencia hay entre `build` e `image` en un servicio?",
+      "correcta": "`build` dice cómo construirla; `image`, qué imagen usar",
+      "distractores": [
+        "`build` es para producción e `image` para desarrollo",
+        "`image` construye y `build` descarga",
+        "No se pueden usar en el mismo archivo"
+      ],
+      "explicacion": "Tu código lleva `build`. PostgreSQL lleva `image: postgres:16`.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-compose-03",
+      "tema": "compose",
+      "conceptos": [
+        "build"
+      ],
+      "enunciado": "Cambias el código, haces `docker compose up -d` y todo sigue igual. ¿Qué falta?",
+      "correcta": "`--build`, para reconstruir la imagen",
+      "distractores": [
+        "`-v`, para vaciar los volúmenes",
+        "`docker compose restart`",
+        "Reiniciar Docker"
+      ],
+      "explicacion": "Si la imagen ya existe, Compose la usa tal cual.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-compose-04",
+      "tema": "compose",
+      "conceptos": [
+        "down"
+      ],
+      "enunciado": "¿Qué quita `docker compose down`?",
+      "correcta": "Los contenedores y las redes del proyecto",
+      "distractores": [
+        "Solo detiene los contenedores",
+        "Contenedores, redes, volúmenes e imágenes",
+        "Todos los contenedores de tu equipo"
+      ],
+      "explicacion": "Para solo detener está `stop`. Para llevarse los datos, `down -v`.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-compose-05",
+      "tema": "compose",
+      "conceptos": [
+        "separar"
+      ],
+      "enunciado": "¿Por qué no meter la web, la API y la base en un solo contenedor?",
+      "correcta": "No podrías actualizarlas por separado",
+      "distractores": [
+        "Docker no admite más de un proceso por contenedor",
+        "La imagen no se podría etiquetar",
+        "Los puertos dejarían de funcionar"
+      ],
+      "explicacion": "Se puede, pero pierdes lo que hace útil al contenedor: una pieza, una tarea.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-compose-06",
+      "tema": "compose",
+      "conceptos": [
+        "limites"
+      ],
+      "enunciado": "¿Qué necesidad te lleva de Compose a un orquestador como Kubernetes?",
+      "correcta": "Usar varias máquinas",
+      "distractores": [
+        "Tener más de tres servicios",
+        "Usar variables de entorno",
+        "Tener una base de datos"
+      ],
+      "explicacion": "Compose trabaja en una sola máquina. Un orquestador resuelve más y cuesta más de mantener.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-compose-07",
+      "tema": "compose",
+      "conceptos": [
+        "ps"
+      ],
+      "enunciado": "Haces `up -d` y la web no responde. ¿Cuál es la primera orden?",
+      "correcta": "`docker compose ps -a`",
+      "distractores": [
+        "`docker compose down -v`",
+        "`docker system prune`",
+        "`docker compose build --no-cache`"
+      ],
+      "explicacion": "Enseña qué servicios corren y cuáles salieron. Después, `logs` del que cayó.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-configuracion-01",
+      "tema": "configuracion",
+      "conceptos": [
+        "env"
+      ],
+      "enunciado": "¿Qué hace el archivo `.env` junto a `compose.yaml`?",
+      "correcta": "Rellena los `${…}` del archivo de Compose",
+      "distractores": [
+        "Mete todas sus variables en todos los contenedores",
+        "Sustituye al Dockerfile",
+        "Cifra las contraseñas"
+      ],
+      "explicacion": "Para meter variables en un contenedor está `env_file`, o `environment`.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-configuracion-02",
+      "tema": "configuracion",
+      "conceptos": [
+        "precedencia"
+      ],
+      "enunciado": "`NIVEL` está en `environment` y también en `env_file`. ¿Cuál gana?",
+      "correcta": "El de `environment`",
+      "distractores": [
+        "El de `env_file`",
+        "El último que aparezca en el archivo",
+        "Ninguno: Compose da error"
+      ],
+      "explicacion": "Comprobado: `environment` manda sobre `env_file`.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-configuracion-03",
+      "tema": "configuracion",
+      "conceptos": [
+        "recrear"
+      ],
+      "enunciado": "Cambias una variable de un servicio. ¿Con qué se aplica?",
+      "correcta": "`docker compose up -d`",
+      "distractores": [
+        "`docker compose restart`",
+        "`docker compose logs`",
+        "Se aplica sola"
+      ],
+      "explicacion": "`restart` arranca el mismo contenedor, con el entorno que ya tenía.",
+      "trampa": "`restart` parece lo natural y no sirve.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-configuracion-04",
+      "tema": "configuracion",
+      "conceptos": [
+        "config"
+      ],
+      "enunciado": "¿Cómo ves el archivo de Compose con las variables ya sustituidas?",
+      "correcta": "`docker compose config`",
+      "distractores": [
+        "`docker compose ps`",
+        "`docker inspect .env`",
+        "`docker compose env --show`"
+      ],
+      "explicacion": "Es lo primero cuando una variable no llega como esperabas.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-configuracion-05",
+      "tema": "configuracion",
+      "conceptos": [
+        "git"
+      ],
+      "enunciado": "Subiste un `.env` con una clave real y lo borras en el siguiente commit. ¿Qué falta?",
+      "correcta": "Cambiar la clave",
+      "distractores": [
+        "Nada: ya no está",
+        "Añadirlo a `.dockerignore`",
+        "Hacer `docker compose down`"
+      ],
+      "explicacion": "Quien tenga el repositorio la puede leer en el commit anterior.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-configuracion-06",
+      "tema": "configuracion",
+      "conceptos": [
+        "git"
+      ],
+      "enunciado": "Tu `.gitignore` tiene `.env` y `.env.*`. ¿Qué línea hace falta para versionar la plantilla?",
+      "correcta": "`!.env.example`",
+      "distractores": [
+        "`.env.example`",
+        "`+.env.example`",
+        "Ninguna: las plantillas se suben siempre"
+      ],
+      "explicacion": "`.env.*` también ignora `.env.example`. La exclamación hace la excepción.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-configuracion-07",
+      "tema": "configuracion",
+      "conceptos": [
+        "ambientes"
+      ],
+      "enunciado": "¿Qué debe cambiar entre pruebas y producción?",
+      "correcta": "La configuración; la imagen es la misma",
+      "distractores": [
+        "La imagen; la configuración es la misma",
+        "Las dos cosas",
+        "El Dockerfile"
+      ],
+      "explicacion": "Así lo que llega a producción es justo lo que se probó.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 3, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-puertos-01",
+      "tema": "puertos",
+      "conceptos": [
+        "publicar"
+      ],
+      "enunciado": "En `-p 8080:80`, ¿qué puerto abres en el navegador?",
+      "correcta": "El 8080",
+      "distractores": [
+        "El 80",
+        "Cualquiera de los dos",
+        "El 8080 y el 80 a la vez"
+      ],
+      "explicacion": "Va fuera, dentro: puerto de tu equipo y puerto del contenedor.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-puertos-02",
+      "tema": "puertos",
+      "conceptos": [
+        "expose"
+      ],
+      "enunciado": "¿Qué hace `EXPOSE 8000` en un Dockerfile?",
+      "correcta": "Documenta el puerto; no lo abre hacia fuera",
+      "distractores": [
+        "Publica el 8000 en tu equipo",
+        "Obliga a la aplicación a usar el 8000",
+        "Cierra todos los demás"
+      ],
+      "explicacion": "Para abrirlo hace falta `-p`, o `ports` en Compose.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-puertos-03",
+      "tema": "puertos",
+      "conceptos": [
+        "ocupado"
+      ],
+      "enunciado": "Sale «port is already allocated» con `-p 8080:80`. ¿Qué cambias?",
+      "correcta": "El de la izquierda: `-p 8081:80`",
+      "distractores": [
+        "El de la derecha: `-p 8080:81`",
+        "Los dos",
+        "El `EXPOSE` del Dockerfile"
+      ],
+      "explicacion": "El ocupado es el de tu equipo. Por dentro la aplicación sigue en el 80.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-puertos-04",
+      "tema": "puertos",
+      "conceptos": [
+        "escucha"
+      ],
+      "enunciado": "La aplicación dice «escuchando en 127.0.0.1:8000», publicaste el puerto y no responde. ¿Por qué?",
+      "correcta": "Solo acepta conexiones desde dentro",
+      "distractores": [
+        "El puerto 8000 está reservado",
+        "Falta `EXPOSE`",
+        "Hay que usar la IP del contenedor en el navegador"
+      ],
+      "explicacion": "Para el contenedor, 127.0.0.1 es él mismo. Lo que llega de fuera entra por otra interfaz.",
+      "trampa": "Sin `EXPOSE` también funcionaría: no es lo que falta.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-puertos-05",
+      "tema": "puertos",
+      "conceptos": [
+        "exposicion"
+      ],
+      "enunciado": "¿Quién puede llegar a una base publicada con `-p 5432:5432`?",
+      "correcta": "Cualquiera que alcance tu máquina",
+      "distractores": [
+        "Solo tú, desde localhost, salvo que cambies algo",
+        "Solo los demás contenedores",
+        "Nadie, si tiene contraseña"
+      ],
+      "explicacion": "Con `-p 127.0.0.1:5432:5432` queda solo para tu equipo.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-puertos-06",
+      "tema": "puertos",
+      "conceptos": [
+        "interno"
+      ],
+      "enunciado": "La API y la base están en la misma red de Docker. ¿Hay que publicar el puerto de la base?",
+      "correcta": "No hace falta",
+      "distractores": [
+        "Sí, siempre",
+        "Sí, pero solo en Linux",
+        "Solo si la API está en Java"
+      ],
+      "explicacion": "Publicar sirve para entrar desde fuera. Lo que no se publica, no hay que defenderlo.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-puertos-07",
+      "tema": "puertos",
+      "conceptos": [
+        "ver"
+      ],
+      "enunciado": "¿Qué orden dice qué puertos tiene publicados un contenedor?",
+      "correcta": "`docker port web`",
+      "distractores": [
+        "`docker expose web`",
+        "`docker network ls`",
+        "`docker images`"
+      ],
+      "explicacion": "También salen en la columna PORTS de `docker ps`. Si `docker port` no enseña nada, no hay ninguno.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-redes-01",
+      "tema": "redes",
+      "conceptos": [
+        "localhost"
+      ],
+      "enunciado": "La API, en un contenedor, usa `localhost:5432` y no llega a la base. ¿Por qué?",
+      "correcta": "Dentro de un contenedor, localhost es ese mismo contenedor",
+      "distractores": [
+        "PostgreSQL no admite conexiones de contenedores",
+        "Falta publicar el puerto de la API",
+        "localhost solo funciona con HTTPS"
+      ],
+      "explicacion": "Se usa el nombre del otro contenedor o servicio: `bd:5432`.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-redes-02",
+      "tema": "redes",
+      "conceptos": [
+        "dns"
+      ],
+      "enunciado": "Dos contenedores lanzados con `docker run`, sin más. ¿Se encuentran por su nombre?",
+      "correcta": "No, en la red por defecto",
+      "distractores": [
+        "Sí, siempre",
+        "Solo si los dos publican algún puerto",
+        "Solo si usan la misma imagen"
+      ],
+      "explicacion": "Hay que crear una red y poner a los dos en ella. Compose lo hace por ti.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-redes-03",
+      "tema": "redes",
+      "conceptos": [
+        "puerto-interno"
+      ],
+      "enunciado": "Un servicio `web` publica `8081:8000`. ¿A qué dirección le habla otro contenedor de su red?",
+      "correcta": "`web:8000`",
+      "distractores": [
+        "`web:8081`",
+        "`localhost:8081`",
+        "`localhost:8000`"
+      ],
+      "explicacion": "El 8081 solo existe en tu equipo. Entre contenedores se usa el puerto interno.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-redes-04",
+      "tema": "redes",
+      "conceptos": [
+        "ip"
+      ],
+      "enunciado": "¿Por qué no escribir la IP de un contenedor en la configuración?",
+      "correcta": "Puede cambiar al recrearlo",
+      "distractores": [
+        "Docker prohíbe usar IP",
+        "Las IP de Docker son más lentas",
+        "La IP solo funciona desde el navegador"
+      ],
+      "explicacion": "Docker resuelve el nombre a la IP que toque en cada momento.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-redes-05",
+      "tema": "redes",
+      "conceptos": [
+        "separar"
+      ],
+      "enunciado": "`web` está en la red `frente`, `bd` en `fondo` y `api` en las dos. ¿Qué pasa si `web` busca `bd`?",
+      "correcta": "No resuelve ni el nombre",
+      "distractores": [
+        "Conecta pasando por `api`",
+        "Resuelve el nombre, pero pide contraseña",
+        "Conecta si `bd` publica su puerto"
+      ],
+      "explicacion": "Sin una red en común no se ven. Así, entrar por la web no deja la base a un paso.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-redes-06",
+      "tema": "redes",
+      "conceptos": [
+        "anfitrion"
+      ],
+      "enunciado": "Desde un contenedor quieres llegar a un servicio que corre en tu equipo, con Docker Desktop. ¿Qué nombre usas?",
+      "correcta": "`host.docker.internal`",
+      "distractores": [
+        "`localhost`",
+        "`docker.local`",
+        "El nombre del contenedor"
+      ],
+      "explicacion": "`localhost` sería el propio contenedor.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-redes-07",
+      "tema": "redes",
+      "conceptos": [
+        "diagnostico"
+      ],
+      "enunciado": "La API no conecta con `bd`. ¿Qué dice `getent hosts bd`, ejecutado dentro de la API?",
+      "correcta": "Si el nombre se resuelve",
+      "distractores": [
+        "Si la contraseña es correcta",
+        "Cuánta memoria gasta la base",
+        "Qué versión de PostgreSQL hay"
+      ],
+      "explicacion": "Separa un problema de red de uno de puerto o de credenciales.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-arranque-01",
+      "tema": "arranque",
+      "conceptos": [
+        "depends-on"
+      ],
+      "enunciado": "¿Qué garantiza `depends_on: [bd]`?",
+      "correcta": "Que `bd` arranca antes",
+      "distractores": [
+        "Que `bd` ya acepta conexiones",
+        "Que `bd` se reinicia si falla",
+        "Que las dos arrancan a la vez"
+      ],
+      "explicacion": "Un contenedor en marcha puede llevar dentro un servicio que aún se prepara.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-arranque-02",
+      "tema": "arranque",
+      "conceptos": [
+        "salud"
+      ],
+      "enunciado": "¿Qué hace falta para que Compose espere a que la base responda?",
+      "correcta": "`healthcheck` y `service_healthy`",
+      "distractores": [
+        "Un `sleep 30` en el Dockerfile",
+        "Poner `bd` la primera en el archivo",
+        "`restart: always` en la base"
+      ],
+      "explicacion": "La espera fija es una apuesta. El healthcheck pregunta de verdad.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-arranque-03",
+      "tema": "arranque",
+      "conceptos": [
+        "salud"
+      ],
+      "enunciado": "¿Cómo sabe Docker que un contenedor está sano?",
+      "correcta": "Ejecuta dentro una orden de prueba",
+      "distractores": [
+        "Mira si el proceso gasta CPU",
+        "Abre desde fuera el puerto de EXPOSE",
+        "Lee los registros buscando «error»"
+      ],
+      "explicacion": "La orden corre dentro de la imagen: tiene que existir ahí.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-arranque-04",
+      "tema": "arranque",
+      "conceptos": [
+        "salud"
+      ],
+      "enunciado": "Tu healthcheck usa `curl`, la aplicación funciona y sale `unhealthy`. ¿Qué miras primero?",
+      "correcta": "Si la imagen tiene `curl`",
+      "distractores": [
+        "Si el puerto está publicado",
+        "Si hay espacio en disco",
+        "Si la red es `bridge`"
+      ],
+      "explicacion": "Muchas imágenes `slim` no lo traen, y entonces la prueba falla siempre.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-arranque-05",
+      "tema": "arranque",
+      "conceptos": [
+        "reinicio"
+      ],
+      "enunciado": "¿Qué hace `restart: on-failure:3`?",
+      "correcta": "Lo reintenta tres veces si sale con error",
+      "distractores": [
+        "Reinicia el contenedor cada tres minutos",
+        "Lo reinicia tres veces, tanto si falla como si no",
+        "Lo reinicia si está `unhealthy` tres veces"
+      ],
+      "explicacion": "Si sale con 0, no lo reinicia.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-arranque-06",
+      "tema": "arranque",
+      "conceptos": [
+        "reinicio"
+      ],
+      "enunciado": "En Compose, un contenedor queda `unhealthy` pero su proceso sigue. ¿Qué hace Compose?",
+      "correcta": "Nada: solo lo marca",
+      "distractores": [
+        "Lo reinicia al momento",
+        "Lo elimina",
+        "Detiene todo el proyecto a la vez"
+      ],
+      "explicacion": "`restart` responde a que el proceso muera. La salud sirve para esperar y para avisar.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    },
+    {
+      "id": "docker-arranque-07",
+      "tema": "arranque",
+      "conceptos": [
+        "reintentos"
+      ],
+      "enunciado": "La base se reinicia a media tarde. ¿Basta con `service_healthy` para que la API lo soporte?",
+      "correcta": "No: solo actúa al arrancar",
+      "distractores": [
+        "Sí: Compose detiene la API hasta que vuelva",
+        "Sí, si las dos comparten red",
+        "No: hay que volver a construir la imagen"
+      ],
+      "explicacion": "Durante la ejecución la conexión es cosa de la aplicación.",
+      "fuente": "Proyecto fundamentos-docker-react, módulo 4, contrastado con docs.docker.com y Docker 29.8",
+      "verificada": true
+    }
+  ]
+}

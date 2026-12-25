@@ -1,0 +1,22 @@
+{
+  "pasos": [
+    { "titulo": "Git", "tecnologias": ["Git"], "tramos": ["git-guardar", "git-ramas", "git-equipo"] },
+    { "titulo": "Java", "tecnologias": ["Java"], "tramos": ["java-objetos", "java-familias", "java-colecciones", "java-solidez"] },
+    { "titulo": "SQL y PostgreSQL", "tecnologias": ["SQL", "PostgreSQL"], "etapas": ["datos-producto", "datos-pedido", "datos-indices"] },
+    { "titulo": "Cómo viaja una petición a una API", "tecnologias": ["REST"], "etapas": ["arquitectura-peticion"] },
+    { "titulo": "Spring Boot", "tecnologias": ["Spring Boot"], "tramos": ["spring-cimientos", "spring-contenedor", "spring-web", "spring-datos", "spring-seguridad"] },
+    { "titulo": "React", "tecnologias": ["React"], "tramos": ["react-pantallas", "react-datos", "react-formularios", "react-spring"] },
+    { "titulo": "Pruebas en Java", "tecnologias": ["Pruebas"], "si": "Java", "etapas": ["java-pruebas"] },
+    { "titulo": "MongoDB", "tecnologias": ["MongoDB"], "tramos": ["mongodb-documentos", "mongodb-consultas"] },
+    { "titulo": "Docker", "tecnologias": ["Docker"], "tramos": ["docker-contenedores", "docker-imagenes", "docker-compose", "docker-redes"] },
+    { "titulo": "Colas y mensajes", "tecnologias": ["Kafka"], "tramos": ["sistemas-colas", "sistemas-mensajes", "sistemas-registro"] },
+    { "titulo": "Agentes de IA", "tecnologias": ["Agentes e IA"], "tramos": ["agentes-base", "agentes-codigo", "agentes-construir", "agentes-empresa"] }
+  ],
+  "puestos": [
+    { "id": "backend-java", "titulo": "Backend con Java", "resumen": "Escribes la API y las reglas del negocio, y hablas con la base de datos.", "buscar": ["Desarrollador Java Junior", "Backend Java", "Java Spring Boot", "Java Developer"], "consulta": "Java" },
+    { "id": "fullstack", "titulo": "Full stack", "resumen": "Haces la pantalla y la API que la alimenta.", "buscar": ["Full Stack Junior", "Full Stack Java React", "Full Stack Developer"], "consulta": "Full Stack" },
+    { "id": "frontend", "titulo": "Frontend", "resumen": "Haces lo que ve y toca quien usa la aplicación.", "buscar": ["Frontend Junior", "Desarrollador React", "Frontend Developer"], "consulta": "React" },
+    { "id": "devops", "titulo": "DevOps y nube", "resumen": "Consigues que lo que otros escriben llegue a producción y siga en pie.", "buscar": ["DevOps Junior", "Cloud Engineer", "Site Reliability Engineer"], "consulta": "DevOps" },
+    { "id": "ia", "titulo": "Inteligencia artificial", "resumen": "Conectas modelos y agentes con las aplicaciones de una empresa.", "buscar": ["AI Engineer", "Desarrollador IA", "Machine Learning Engineer"], "consulta": "LLM" }
+  ]
+}

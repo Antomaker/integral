@@ -1,0 +1,9 @@
+* text=auto
+# Se ejecutan en Linux: con saltos de línea de Windows no arrancan.
+mvnw text eol=lf
+Dockerfile text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.blend binary
+*.glb binary
+*.mp4 binary

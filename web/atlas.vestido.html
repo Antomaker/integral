@@ -1,0 +1,28 @@
+<!-- Lo que Integral cambia del atlas al servirlo, sin tocar su carpeta: su letra, sus colores y sin XP. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap">
+<style>
+  /* Los mismos valores que src/estilo.css, con los nombres del atlas. */
+  :root {
+    --bg: #f1efe9; --panel: #f7f5f0; --raise: #fcfbf8; --ink: #2f3437; --muted: #5a6064; --line: #d9d5cb;
+    --accent: #35608a; --accent-ink: #fcfbf8; --gold2: #35608a; --ok: #2c6a4f; --bad: #a03838;
+    --f-display: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif; --f-title: var(--f-display); --f-body: var(--f-display);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --bg: #1b1e21; --panel: #22262a; --raise: #2a2f34; --ink: #d8d6d0; --muted: #a6aaac; --line: #3c4248;
+      --accent: #94b8dc; --accent-ink: #1b1e21; --gold2: #94b8dc; --ok: #7dbf9e; --bad: #e8958f;
+    }
+  }
+  :root[data-theme='dark'] {
+    --bg: #1b1e21; --panel: #22262a; --raise: #2a2f34; --ink: #d8d6d0; --muted: #a6aaac; --line: #3c4248;
+    --accent: #94b8dc; --accent-ink: #1b1e21; --gold2: #94b8dc; --ok: #7dbf9e; --bad: #e8958f;
+  }
+  /* El marcador de rango y XP. */
+  #t-hud { display: none; }
+</style>
+<script>
+  {
+    const avisar = window.toast;
+    window.toast = (mensaje) => avisar(String(mensaje).replace(/ · \+\d+ XP/, ''));
+  }
+</script>

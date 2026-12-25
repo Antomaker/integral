@@ -1,0 +1,6 @@
+[
+  { "fila": "Pedido 101", "cliente": "Ana", "unidades": 3, "total": 52.50 },
+  { "fila": "Pedido 102", "cliente": "Luis", "unidades": 0, "total": 0 },
+  { "fila": "Pedido 103", "cliente": "Ana", "unidades": 3, "total": 50 },
+  { "fila": "Pedido 104", "cliente": "Luis", "unidades": 4, "total": 50 }
+]

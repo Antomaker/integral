@@ -1,0 +1,30 @@
+{
+  "titulo": "El muelle de las piezas",
+  "pasos": [
+    {
+      "titulo": "Firmar el contrato",
+      "texto": "El muelle solo exige una forma: el conector dorado. `Cupon` lo trae y encaja. `Socio` llega sin él, y el compilador no lo deja pasar.",
+      "rotulos": { "r-muelle": "interface Descuento", "r-cupon": "Cupon", "r-socio": "sin aplicar()" }
+    },
+    {
+      "titulo": "El mismo recorrido, piezas distintas",
+      "texto": "El total pasa por cada pieza de la lista. La cinta no sabe quién es cada una: todas reciben un total y devuelven otro. La última ha llegado hoy, y **la cinta no ha cambiado**.",
+      "rotulos": { "r-lista": "List<Descuento>", "r-nueva": "Nueva: BlackFriday" }
+    },
+    {
+      "titulo": "Recibir la pieza",
+      "texto": "Con el `new` dentro, la base de datos está soldada a la caja. Si se pide por el constructor, queda un hueco: en la tienda se conecta la base, y en las pruebas, una ligera que responde al instante.",
+      "rotulos": { "r-clase": "Caja(Catalogo c)", "r-real": "PostgreSQL", "r-prueba": "De prueba" }
+    },
+    {
+      "titulo": "De clase a lambda",
+      "texto": "La clase trae caja, etiqueta y constructor para hacer una sola cuenta. La lambda es solo la cuenta, con **el mismo conector**. Por eso vale en el mismo sitio.",
+      "rotulos": { "r-caja": "class Mitad…", "r-lambda": "total -> …", "r-muelle": "Un solo método" }
+    }
+  ],
+  "cede": "Cada contrato es un archivo más y un salto más al leer: ya no ves qué código se ejecuta, solo qué promete. Y cambiarlo rompe a todos los que lo firmaron. Con una sola pieza detrás, suele sobrar.",
+  "documentacion": [
+    { "titulo": "Interfaces, en el tutorial oficial de Java (en inglés)", "url": "https://dev.java/learn/interfaces/" },
+    { "titulo": "Expresiones lambda, en el tutorial oficial de Java (en inglés)", "url": "https://dev.java/learn/lambdas/" }
+  ]
+}

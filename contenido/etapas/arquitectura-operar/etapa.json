@@ -1,0 +1,8 @@
+{
+  "titulo": "El día de las rebajas",
+  "resumen": "La tienda está completa. Queda lo que no se ve en el código: aguantar el pico, saber cuánto se puede fallar, elegir dónde corre y dejar escrito por qué.",
+  "ruta": "arquitectura",
+  "capitulo": 5,
+  "requiere": ["arquitectura-amenazas", "datos-replicas", "spring-operar"],
+  "escudos": ["java-diseno"]
+}

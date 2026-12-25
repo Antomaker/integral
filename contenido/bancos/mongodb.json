@@ -1,0 +1,1459 @@
+{
+  "titulo": "MongoDB",
+  "ruta": "datos",
+  "simulacro": {
+    "preguntas": 30,
+    "minutos": 45
+  },
+  "temas": {
+    "panorama": {
+      "titulo": "Panorama",
+      "doc": "https://www.mongodb.com/docs/manual/introduction/"
+    },
+    "modelado": {
+      "titulo": "Modelado de datos",
+      "doc": "https://www.mongodb.com/docs/manual/data-modeling/"
+    },
+    "crud": {
+      "titulo": "Consultas y agregación",
+      "doc": "https://www.mongodb.com/docs/manual/aggregation/"
+    },
+    "indices": {
+      "titulo": "Índices",
+      "doc": "https://www.mongodb.com/docs/manual/indexes/"
+    },
+    "herramientas": {
+      "titulo": "Seguridad y herramientas",
+      "doc": "https://www.mongodb.com/docs/atlas/setup-cluster-security/"
+    },
+    "busqueda": {
+      "titulo": "Búsqueda",
+      "doc": "https://www.mongodb.com/docs/atlas/atlas-search/"
+    },
+    "driver-java": {
+      "titulo": "Driver de Java",
+      "doc": "https://www.mongodb.com/docs/drivers/java/sync/current/"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "mg-r2d-01",
+      "tema": "modelado",
+      "conceptos": ["embeber"],
+      "enunciado": "¿Qué característica del modelo de documentos permite guardar datos relacionados en un solo documento?",
+      "correcta": "Embedding",
+      "distractores": [
+        "Polymorphism",
+        "Referencing",
+        "Normalization"
+      ],
+      "explicacion": "Embedding guarda datos relacionados como subdocumentos o arrays dentro del mismo documento.",
+      "trampa": "Referencing es lo contrario: datos en documentos separados unidos por `_id`.",
+      "fuente": "mongodb-prep (R2D-01)",
+      "verificada": true
+    },
+    {
+      "id": "mg-r2d-02",
+      "tema": "modelado",
+      "conceptos": ["workload-driven-design"],
+      "enunciado": "¿Por qué es importante identificar workloads y optimizar el esquema en MongoDB?",
+      "correcta": "Para mejorar el rendimiento de las consultas y la eficiencia de la aplicación",
+      "distractores": [
+        "Para guardar datos en forma normalizada",
+        "Para minimizar migraciones",
+        "Para reducir el número de colecciones"
+      ],
+      "explicacion": "En MongoDB el workload define el esquema: se modela según cómo se lee y escribe.",
+      "trampa": "'Forma normalizada' es pensamiento relacional. Antonio la marcó al principio.",
+      "fuente": "mongodb-prep (R2D-02)",
+      "verificada": true
+    },
+    {
+      "id": "mg-r2d-03",
+      "tema": "modelado",
+      "conceptos": ["workload-driven-design"],
+      "enunciado": "Librería: 200 lecturas/s de reseñas, 5 updates/s de stock, 10 libros nuevos por hora. ¿El workload es read-heavy o write-heavy?",
+      "correcta": "Read-heavy",
+      "distractores": [
+        "Write-heavy",
+        "Lecturas y escrituras iguales",
+        "Solo lecturas"
+      ],
+      "explicacion": "Proporción aproximada 40:1 de lecturas sobre escrituras.",
+      "trampa": "'Solo lecturas' es falso porque sí hay escrituras.",
+      "fuente": "mongodb-prep (R2D-03)",
+      "verificada": true
+    },
+    {
+      "id": "mg-r2d-04",
+      "tema": "modelado",
+      "conceptos": ["embeber"],
+      "enunciado": "¿Cuál es una diferencia clave de referencing y embedding en MongoDB frente al modelo relacional?",
+      "correcta": "Embedding permite guardar datos relacionados juntos en un solo documento para acceso eficiente",
+      "distractores": [
+        "Referencing requiere definir foreign keys como en SQL",
+        "Referencing duplica datos automáticamente",
+        "Embedding impone reglas de esquema estrictas"
+      ],
+      "explicacion": "MongoDB no impone foreign keys; una referencia es solo un `_id` guardado en un campo.",
+      "trampa": "La opción de foreign keys suena familiar desde SQL pero es falsa.",
+      "fuente": "mongodb-prep (R2D-04)",
+      "verificada": true
+    },
+    {
+      "id": "mg-r2d-05",
+      "tema": "modelado",
+      "conceptos": ["relacion-1-1"],
+      "enunciado": "Países y su ciudad más grande (1:1, se leen sobre todo los países). ¿Cómo modelarlo?",
+      "correcta": "Embeber la ciudad como subdocumento dentro del país",
+      "distractores": [
+        "Embeber la ciudad como campos sueltos en el país",
+        "Referencia a la ciudad desde el país",
+        "Referencia al país desde la ciudad"
+      ],
+      "explicacion": "1:1 pequeño y leído junto → embeber; el subdocumento agrupa lógicamente los datos.",
+      "trampa": "Hay dos opciones de embedding; el curso prefiere el subdocumento sobre campos sueltos.",
+      "fuente": "mongodb-prep (R2D-05)",
+      "verificada": false
+    },
+    {
+      "id": "mg-r2d-07",
+      "tema": "modelado",
+      "conceptos": ["relacion-1-n"],
+      "enunciado": "Proyectos y tareas: muchos proyectos, cada uno con potencialmente muchas tareas. ¿Cómo modelarlo?",
+      "correcta": "Colección separada de tareas con el `projectId` en cada tarea",
+      "distractores": [
+        "Embeber array de tareas en el proyecto",
+        "Proyecto con array de IDs de tareas",
+        "Subdocumento con claves = IDs de tarea"
+      ],
+      "explicacion": "1:N sin límite → referencia en el lado 'muchos' para no romper el límite de 16 MB.",
+      "trampa": "El array de IDs en el proyecto también crece sin límite.",
+      "fuente": "mongodb-prep (R2D-07)",
+      "verificada": true
+    },
+    {
+      "id": "mg-r2d-08",
+      "tema": "modelado",
+      "conceptos": ["relacion-n-m"],
+      "enunciado": "Películas y actores (N:M). ¿Cómo modelarlo?",
+      "correcta": "Dos colecciones con referencia en el lado más consultado",
+      "distractores": [
+        "Embeber actores completos en cada película",
+        "Embeber películas completas en cada actor",
+        "Subdocumento con pares clave-valor de actores"
+      ],
+      "explicacion": "Embeber documentos completos en N:M duplica datos y complica las actualizaciones.",
+      "trampa": "Claves dinámicas otra vez.",
+      "fuente": "mongodb-prep (R2D-08)",
+      "verificada": true
+    },
+    {
+      "id": "mg-r2d-09",
+      "tema": "modelado",
+      "conceptos": ["schema-validation"],
+      "enunciado": "¿Cómo funciona schema validation en MongoDB?",
+      "correcta": "Es opcional y se aplica por colección",
+      "distractores": [
+        "Es obligatoria en todas las colecciones",
+        "Solo aplica a documentos nuevos",
+        "No soporta colecciones polimórficas"
+      ],
+      "explicacion": "También aplica a updates; soporta polimorfismo con oneOf/anyOf en `$jsonSchema`.",
+      "trampa": "'Solo documentos nuevos' confunde con `validationLevel`: moderate.",
+      "fuente": "mongodb-prep (R2D-09)",
+      "verificada": true
+    },
+    {
+      "id": "mg-r2d-10",
+      "tema": "modelado",
+      "conceptos": ["schema-validation"],
+      "enunciado": "Cada reseña debe llevar `username` (texto), `rating` (entero de 0 a 5) y `comments` (array de 3 como máximo), todos obligatorios. ¿Qué esquema lo valida?",
+      "correcta": "El que tiene required + rating `bsonType` int con minimum/maximum + comments `maxItems` 3",
+      "distractores": [
+        "Igual pero sin required",
+        "Con required pero rating 'number' y sin límites",
+        "Sin required ni restricciones"
+      ],
+      "explicacion": "properties valida si el campo existe; required exige que exista.",
+      "trampa": "El esquema idéntico sin required.",
+      "fuente": "mongodb-prep (R2D-10), corregida",
+      "verificada": true
+    },
+    {
+      "id": "mg-ovw-01",
+      "tema": "panorama",
+      "conceptos": ["document-model"],
+      "enunciado": "¿En qué formato guarda MongoDB los datos?",
+      "correcta": "En documentos con esquema flexible",
+      "distractores": [
+        "Tablas con filas y columnas",
+        "Formato estructurado con esquema fijo",
+        "Pares clave-valor sin estructura"
+      ],
+      "explicacion": "Documentos BSON con esquema flexible.",
+      "fuente": "mongodb-prep (OVW-01)",
+      "verificada": true
+    },
+    {
+      "id": "mg-ovw-02",
+      "tema": "panorama",
+      "conceptos": ["document-model"],
+      "enunciado": "¿Cuál es la unidad mínima que guarda información de un objeto y su metadata?",
+      "correcta": "Document",
+      "distractores": [
+        "Table",
+        "Row",
+        "Column"
+      ],
+      "explicacion": "Equivalencias: table→collection, row→document, column→field.",
+      "fuente": "mongodb-prep (OVW-02)",
+      "verificada": true
+    },
+    {
+      "id": "mg-ovw-05",
+      "tema": "panorama",
+      "conceptos": ["distribuido"],
+      "enunciado": "¿Qué es un sistema distribuido en el contexto de bases de datos?",
+      "correcta": "Un sistema donde los datos se reparten en múltiples máquinas",
+      "distractores": [
+        "Una base en una sola máquina",
+        "Un solo servidor para todo",
+        "Datos en varias colecciones de una sola base"
+      ],
+      "explicacion": "Repartir los datos permite crecer y resistir la caída de una máquina. A cambio hay que coordinar copias y fallos de red.",
+      "trampa": "Varias colecciones ≠ distribuido.",
+      "fuente": "mongodb-prep (OVW-05), explicación añadida",
+      "verificada": true
+    },
+    {
+      "id": "mg-ovw-06",
+      "tema": "panorama",
+      "conceptos": ["replication-vs-sharding"],
+      "enunciado": "¿Qué característica usar para alta disponibilidad?",
+      "correcta": "Replication",
+      "distractores": [
+        "Sharding",
+        "Indexing",
+        "Aggregation"
+      ],
+      "explicacion": "Replica set: copias de los datos; si cae el primario, un secundario es elegido.",
+      "trampa": "Sharding es escalabilidad, no alta disponibilidad.",
+      "fuente": "mongodb-prep (OVW-06)",
+      "verificada": true
+    },
+    {
+      "id": "mg-ovw-07",
+      "tema": "panorama",
+      "conceptos": ["replication-vs-sharding"],
+      "enunciado": "Escalar para datos masivos particionándolos entre máquinas. ¿Qué característica?",
+      "correcta": "Sharding",
+      "distractores": [
+        "Replication",
+        "Compression",
+        "Encryption"
+      ],
+      "explicacion": "Particionar = repartir distintos datos.",
+      "trampa": "Replication copia, no reparte.",
+      "fuente": "mongodb-prep (OVW-07)",
+      "verificada": true
+    },
+    {
+      "id": "mg-ovw-08",
+      "tema": "herramientas",
+      "conceptos": ["alta-disponibilidad"],
+      "enunciado": "E-commerce global en Atlas que necesita alta disponibilidad ante caídas inesperadas. ¿Cómo asegurar resiliencia?",
+      "correcta": "Desplegar clusters en múltiples regiones y availability zones",
+      "distractores": [
+        "Un primario con varios nodos de backup",
+        "Replica set de tres nodos",
+        "Intervención manual para cambiar a backup"
+      ],
+      "explicacion": "Un replica set en una sola región no sobrevive a la caída de la región.",
+      "trampa": "El replica set de 3 nodos es lo mínimo por defecto en Atlas, no la estrategia global.",
+      "fuente": "mongodb-prep (OVW-08)",
+      "verificada": false
+    },
+    {
+      "id": "mg-ovw-09",
+      "tema": "panorama",
+      "conceptos": ["search-vs-vector"],
+      "enunciado": "Chatbot de IA que responde por significado y contexto, no por palabras exactas. ¿Qué capacidad usar?",
+      "correcta": "`MongoDB Vector Search`",
+      "distractores": [
+        "`MongoDB Search`",
+        "Aggregation framework",
+        "Sharding"
+      ],
+      "explicacion": "Vector Search compara embeddings (significado).",
+      "trampa": "MongoDB Search es full-text por palabras clave.",
+      "fuente": "mongodb-prep (OVW-09)",
+      "verificada": true
+    },
+    {
+      "id": "mg-ovw-10",
+      "tema": "herramientas",
+      "conceptos": ["atlas"],
+      "enunciado": "Empresa preocupada por overhead operativo y escalabilidad on-premises. ¿Qué característica de Atlas ayuda?",
+      "correcta": "Automated database management and scaling",
+      "distractores": [
+        "Customizable hardware configurations",
+        "On-premises data storage",
+        "Manual data backup processes"
+      ],
+      "explicacion": "Atlas automatiza parches, backups, monitoreo y autoscaling.",
+      "fuente": "mongodb-prep (OVW-10)",
+      "verificada": true
+    },
+    {
+      "id": "mg-dtr-01",
+      "tema": "crud",
+      "conceptos": ["aggregation"],
+      "enunciado": "¿Qué es un aggregation pipeline?",
+      "correcta": "Una secuencia de etapas que procesan documentos",
+      "distractores": [
+        "Un método para crear índices",
+        "Una herramienta para usuarios y roles",
+        "Una forma de guardar datos binarios"
+      ],
+      "explicacion": "Cada etapa recibe la salida de la anterior.",
+      "fuente": "mongodb-prep (DTR-01)",
+      "verificada": true
+    },
+    {
+      "id": "mg-dtr-02",
+      "tema": "crud",
+      "conceptos": ["aggregation-orden"],
+      "enunciado": "¿Por qué importa el orden de las etapas en un pipeline con `$sort`, `$match` y `$limit`?",
+      "correcta": "Porque afecta el resultado del pipeline",
+      "distractores": [
+        "Determina los campos indexados",
+        "Cambia tipos de datos",
+        "Modifica la estructura de las colecciones"
+      ],
+      "explicacion": "Cambiar el orden cambia lo que recibe cada etapa. Además lo ideal es `$match` → `$sort` → `$limit` por rendimiento.",
+      "fuente": "mongodb-prep (DTR-02)",
+      "verificada": true
+    },
+    {
+      "id": "mg-dtr-03",
+      "tema": "crud",
+      "conceptos": ["match"],
+      "enunciado": "Filtrar feedback enviado en 2025 según el campo created. ¿Qué etapa?",
+      "correcta": "`$match`",
+      "distractores": [
+        "`$group`",
+        "`$unwind`",
+        "`$project`"
+      ],
+      "explicacion": "Se filtra con un rango: `{ $match: { created: { $gte: ISODate('2025-01-01'), $lt: ISODate('2026-01-01') } } }`.",
+      "trampa": "Usar `$lt` del 1 de enero siguiente, no `$lte` 31 de diciembre (horas).",
+      "fuente": "mongodb-prep (DTR-03)",
+      "verificada": true
+    },
+    {
+      "id": "mg-dtr-04",
+      "tema": "crud",
+      "conceptos": ["unwind"],
+      "enunciado": "Película con array reviews → un documento por cada review. ¿Qué etapa?",
+      "correcta": "`$unwind`",
+      "distractores": [
+        "`$group`",
+        "`$match`",
+        "`$project`"
+      ],
+      "explicacion": "Desarma el array; sin `preserveNullAndEmptyArrays` descarta documentos con array vacío o sin el campo.",
+      "trampa": "`$group` hace lo contrario.",
+      "fuente": "mongodb-prep (DTR-04)",
+      "verificada": true
+    },
+    {
+      "id": "mg-dtr-05",
+      "tema": "crud",
+      "conceptos": ["group"],
+      "enunciado": "Transacciones → total de amount por `accountId`. ¿Qué etapa?",
+      "correcta": "`$group`",
+      "distractores": [
+        "`$unwind`",
+        "`$match`",
+        "`$project`"
+      ],
+      "explicacion": "`{ $group: { _id: '$accountId', totalAmount: { $sum: '$amount' } } }`",
+      "trampa": "La salida usa `_id`, no `accountId`; renombrar requiere `$project`.",
+      "fuente": "mongodb-prep (DTR-05)",
+      "verificada": true
+    },
+    {
+      "id": "mg-dtr-06",
+      "tema": "crud",
+      "conceptos": ["project"],
+      "enunciado": "Empleados con muchos campos → dataset solo con `employeeId`, name, department. ¿Qué etapa?",
+      "correcta": "`$project`",
+      "distractores": [
+        "`$group`",
+        "`$unwind`",
+        "`$match`"
+      ],
+      "explicacion": "`_id` se incluye por defecto salvo que se excluya.",
+      "fuente": "mongodb-prep (DTR-06)",
+      "verificada": true
+    },
+    {
+      "id": "mg-dtr-07",
+      "tema": "crud",
+      "conceptos": ["aggregation-orden"],
+      "enunciado": "Top 10 puntajes de los últimos 30 días. ¿Qué operaciones y en qué orden?",
+      "correcta": "`$match, $sort, $limit`",
+      "distractores": [
+        "`$sort, $match, $limit`",
+        "`$match, $limit, $sort`",
+        "`$sort, $limit, $match`"
+      ],
+      "explicacion": "Filtrar, ordenar y cortar.",
+      "trampa": "`$sort`,`$match`,`$limit` da el resultado correcto pero es ineficiente.",
+      "fuente": "mongodb-prep (DTR-07)",
+      "verificada": true
+    },
+    {
+      "id": "mg-dtr-08",
+      "tema": "crud",
+      "conceptos": ["lookup"],
+      "enunciado": "Quieres combinar `orders` y `customers` como en un JOIN de SQL, con `orders.customerId` apuntando a `customers._id`. ¿Con qué etapa?",
+      "correcta": "`$lookup`",
+      "distractores": [
+        "`$match`",
+        "`$group`",
+        "`$set/$addFields`"
+      ],
+      "explicacion": "from, `localField`, `foreignField`, as. El resultado siempre es un array.",
+      "fuente": "mongodb-prep (DTR-08)",
+      "verificada": true
+    },
+    {
+      "id": "mg-dtr-09",
+      "tema": "crud",
+      "conceptos": ["set"],
+      "enunciado": "Aplicas `{ $set: { readTime: '$pages' } }` a una colección de libros. ¿Qué devuelve?",
+      "correcta": "Se conservan `_id`, title, pages y se agrega `readTime` con el valor de pages (150, 200)",
+      "distractores": [
+        "`Solo readTime`",
+        "Sin pages",
+        "`readTime`: 1"
+      ],
+      "explicacion": "`$set` y `$addFields` añaden sin borrar; `'$pages'` es una referencia al valor del campo.",
+      "trampa": "Confundir `$set` con `$project`, o `'$pages'` con un texto literal.",
+      "fuente": "mongodb-prep (DTR-09)",
+      "verificada": true
+    },
+    {
+      "id": "mg-dtr-10",
+      "tema": "crud",
+      "conceptos": ["explain"],
+      "enunciado": "¿Qué dos datos de `explain()` sirven para optimizar un pipeline?",
+      "correcta": "El uso de índices y los tiempos de ejecución",
+      "distractores": [
+        "Schema y tipos",
+        "Tamaño de BD y storage engine",
+        "Permisos y roles"
+      ],
+      "explicacion": "IXSCAN vs COLLSCAN, `executionTimeMillis`, `totalDocsExamined` vs `nReturned`.",
+      "fuente": "mongodb-prep (DTR-10), corregida",
+      "verificada": true
+    },
+    {
+      "id": "mg-idx-01",
+      "tema": "indices",
+      "conceptos": ["compound-index"],
+      "enunciado": "¿Qué tipo de índice permite indexar múltiples campos en uno solo?",
+      "correcta": "Compound index",
+      "distractores": [
+        "Geospatial index",
+        "Text index",
+        "TTL index"
+      ],
+      "explicacion": "Un índice compuesto guarda varios campos en un orden. Sirve para consultas que empiezan por los primeros.",
+      "fuente": "mongodb-prep (IDX-01), explicación añadida",
+      "verificada": true
+    },
+    {
+      "id": "mg-idx-02",
+      "tema": "indices",
+      "conceptos": ["index-tradeoff"],
+      "enunciado": "Escrituras lentas y muchísimos índices en la colección. ¿Cómo mejorar?",
+      "correcta": "Consolidar índices",
+      "distractores": [
+        "Mejorar la red",
+        "Aumentar almacenamiento",
+        "Agregar más índices"
+      ],
+      "explicacion": "Cada índice se actualiza en cada escritura. Eliminar redundantes (`{a:1}` sobra si existe `{a:1,b:1}`).",
+      "trampa": "Agregar más índices.",
+      "fuente": "mongodb-prep (IDX-02)",
+      "verificada": true
+    },
+    {
+      "id": "mg-idx-03",
+      "tema": "indices",
+      "conceptos": ["workload-driven-design"],
+      "enunciado": "¿Qué paso es esencial para una estrategia de indexación efectiva?",
+      "correcta": "Identificar las consultas clave que necesitan índices",
+      "distractores": [
+        "Indexar todos los campos",
+        "Indexar según tamaño de colección",
+        "Identificar todos los campos indexables"
+      ],
+      "explicacion": "El workload define los índices.",
+      "fuente": "mongodb-prep (IDX-03)",
+      "verificada": true
+    },
+    {
+      "id": "mg-idx-04",
+      "tema": "indices",
+      "conceptos": ["esr"],
+      "enunciado": "La colección `messages` se consulta por `senderId`; por `senderId` y `status`, ordenando por `sentAt`; y por `senderId`, `status` y un rango de `sentAt`. ¿Qué índice único soporta las tres?",
+      "correcta": "`{ senderId: 1, status: 1, sentAt: -1 }`",
+      "distractores": [
+        "`{ status: 1, sentAt: -1, senderId: 1 }`",
+        "`{ senderId: 1, sentAt: -1, status: 1 }`",
+        "`{ status: 1, senderId: 1, sentAt: -1 }`"
+      ],
+      "explicacion": "Regla ESR + prefijo.",
+      "trampa": "Empezar por status rompe la consulta 1.",
+      "fuente": "mongodb-prep (IDX-04)",
+      "verificada": true
+    },
+    {
+      "id": "mg-idx-05",
+      "tema": "indices",
+      "conceptos": ["compound-index"],
+      "enunciado": "¿Qué impacto tiene el orden de los campos en un índice compuesto?",
+      "correcta": "Afecta el tamaño del índice y la capacidad de soportar consultas",
+      "distractores": [
+        "Solo consultas",
+        "Solo tamaño",
+        "Ninguno"
+      ],
+      "explicacion": "Prefijo para consultas; compresión de prefijos de WiredTiger para tamaño.",
+      "fuente": "mongodb-prep (IDX-05)",
+      "verificada": false
+    },
+    {
+      "id": "mg-idx-06",
+      "tema": "indices",
+      "conceptos": ["esr"],
+      "enunciado": "¿Qué guía se recomienda para ordenar campos en un índice compuesto?",
+      "correcta": "Igualdad primero, luego sort, luego rango",
+      "distractores": [
+        "Sort, igualdad, rango",
+        "Rango, igualdad, sort",
+        "Igualdad, rango, sort"
+      ],
+      "explicacion": "ESR. Rango antes del sort obliga a ordenar en memoria.",
+      "trampa": "Igualdad-Rango-Sort.",
+      "fuente": "mongodb-prep (IDX-06)",
+      "verificada": true
+    },
+    {
+      "id": "mg-idx-07",
+      "tema": "indices",
+      "conceptos": ["esr"],
+      "enunciado": "¿Qué índice conviene a esta consulta?\n\n```js\ndb.books.find({ bookOfTheMonth: 1, rating: { $gt: 4.5 } })\n  .sort({ releaseDate: -1 })\n```",
+      "correcta": "`{ bookOfTheMonth: 1, releaseDate: -1, rating: 1 }`",
+      "distractores": [
+        "`{ rating: 1, releaseDate: -1, bookOfTheMonth: 1 }`",
+        "`{ bookOfTheMonth: 1, rating: 1, releaseDate: -1 }`",
+        "`{ rating: 1, bookOfTheMonth: 1, releaseDate: -1 }`"
+      ],
+      "explicacion": "E=bookOfTheMonth, S=releaseDate, R=rating.",
+      "trampa": "E-R-S parece lógico.",
+      "fuente": "mongodb-prep (IDX-07)",
+      "verificada": true
+    },
+    {
+      "id": "mg-idx-08",
+      "tema": "indices",
+      "conceptos": ["index-sort"],
+      "enunciado": "Resultados ordenados por `examResult` de mejor a peor y luego `lastName` alfabético. ¿Índice?",
+      "correcta": "`examResult` descendente y `lastName` ascendente",
+      "distractores": [
+        "`lastName` y `examResult` ascendentes",
+        "`lastName` y `examResult` descendentes",
+        "`lastName` asc y `examResult` desc"
+      ],
+      "explicacion": "El orden de campos sigue el sort; la dirección importa. Sirve también para el sort inverso exacto.",
+      "fuente": "mongodb-prep (IDX-08)",
+      "verificada": true
+    },
+    {
+      "id": "mg-idx-09",
+      "tema": "indices",
+      "conceptos": ["cardinalidad"],
+      "enunciado": "Buscas por `category` y `name`, con solo unas 20 categorías, y quieres un índice pequeño. ¿Cuál eliges?",
+      "correcta": "`{ category: 1, name: 1 }`",
+      "distractores": [
+        "`{ name: 1, category: 1 }`",
+        "`{ category: 1 }`",
+        "`{ name: 1 }`"
+      ],
+      "explicacion": "Baja cardinalidad primero → mejor compresión de prefijos.",
+      "trampa": "Índices de un solo campo no cubren la consulta.",
+      "fuente": "mongodb-prep (IDX-09)",
+      "verificada": false
+    },
+    {
+      "id": "mg-idx-10",
+      "tema": "indices",
+      "conceptos": ["explain"],
+      "enunciado": "¿Qué método verifica que una consulta usa un índice?",
+      "correcta": "`explain()`",
+      "distractores": [
+        "`getIndexes()`",
+        "`createIndexes()`",
+        "`hideIndexes()`"
+      ],
+      "explicacion": "`explain()` muestra el plan: `IXSCAN` si usa un índice, `COLLSCAN` si recorre la colección. `getIndexes()` solo dice cuáles existen.",
+      "trampa": "`hideIndexes` oculta un índice para probar su eliminación.",
+      "fuente": "mongodb-prep (IDX-10), explicación añadida",
+      "verificada": true
+    },
+    {
+      "id": "mg-sec-01",
+      "tema": "herramientas",
+      "conceptos": ["tls"],
+      "enunciado": "¿Propósito principal de TLS en MongoDB?",
+      "correcta": "Asegurar la comunicación entre cliente y servidor",
+      "distractores": [
+        "Comprimir datos",
+        "Connection pooling",
+        "Optimizar consultas"
+      ],
+      "explicacion": "Cifrado en tránsito.",
+      "fuente": "mongodb-prep (SEC-01)",
+      "verificada": true
+    },
+    {
+      "id": "mg-sec-02",
+      "tema": "herramientas",
+      "conceptos": ["autenticar-vs-cifrar"],
+      "enunciado": "¿Qué asegura el tráfico de red entre miembros de un replica set?",
+      "correcta": "Certificates",
+      "distractores": [
+        "SCRAM",
+        "Token-based Authentication",
+        "Federated Authentication"
+      ],
+      "explicacion": "TLS/x.509.",
+      "trampa": "SCRAM autentica, no cifra.",
+      "fuente": "mongodb-prep (SEC-02)",
+      "verificada": false
+    },
+    {
+      "id": "mg-sec-03",
+      "tema": "herramientas",
+      "conceptos": ["tls"],
+      "enunciado": "¿Rol principal de TLS/SSL en comunicaciones por internet?",
+      "correcta": "Cifrar datos en tránsito y autenticar la identidad de las partes",
+      "distractores": [
+        "Comprimir tráfico",
+        "Enrutar",
+        "Monitorear red"
+      ],
+      "explicacion": "TLS cifra lo que viaja y comprueba con certificados que hablas con quien crees.",
+      "fuente": "mongodb-prep (SEC-03), explicación añadida",
+      "verificada": true
+    },
+    {
+      "id": "mg-sec-04",
+      "tema": "herramientas",
+      "conceptos": ["autenticar-vs-cifrar"],
+      "enunciado": "Primer paso para configurar TLS/SSL en un replica set",
+      "correcta": "Verificar la identidad de los peers con certificados digitales",
+      "distractores": [
+        "Generar una shared secret key",
+        "Activar logging del tráfico",
+        "Bloquear todo el tráfico entrante en el firewall"
+      ],
+      "explicacion": "Antes de cifrar, cada miembro debe saber que el otro es quien dice ser. Para eso están los certificados.",
+      "trampa": "Shared secret = keyfile (autenticación interna), no TLS.",
+      "fuente": "mongodb-prep (SEC-04), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "mg-sec-05",
+      "tema": "herramientas",
+      "conceptos": ["atlas"],
+      "enunciado": "Diferencia de TLS en Atlas vs self-managed",
+      "correcta": "Atlas lo habilita por defecto; self-managed se configura manualmente",
+      "distractores": [
+        "Ambos manual",
+        "Ambos automático",
+        "Atlas manual y self-managed automático"
+      ],
+      "explicacion": "En Atlas no se puede desactivar.",
+      "fuente": "mongodb-prep (SEC-05)",
+      "verificada": true
+    },
+    {
+      "id": "mg-sec-06",
+      "tema": "herramientas",
+      "conceptos": ["atlas-cli"],
+      "enunciado": "Atlas CLI: agregar una IP al IP access list",
+      "correcta": "`accessList create`",
+      "distractores": [
+        "`accessList add`",
+        "`accessList insert`",
+        "`accessList update`"
+      ],
+      "explicacion": "atlas `accessLists` create `<IP>` --type `ipAddress`",
+      "trampa": "La CLI usa verbos create/list/describe/delete.",
+      "fuente": "mongodb-prep (SEC-06)",
+      "verificada": true
+    },
+    {
+      "id": "mg-sec-07",
+      "tema": "herramientas",
+      "conceptos": ["ip-access-list"],
+      "enunciado": "¿Propósito principal del IP access list en Atlas?",
+      "correcta": "Crear un allowlist tipo firewall de ubicaciones de red",
+      "distractores": [
+        "Crear credenciales",
+        "Configurar sharding",
+        "Configurar connection pooling"
+      ],
+      "explicacion": "Network Access ≠ Database Access.",
+      "fuente": "mongodb-prep (SEC-07)",
+      "verificada": true
+    },
+    {
+      "id": "mg-sec-08",
+      "tema": "herramientas",
+      "conceptos": ["peering"],
+      "enunciado": "¿Cómo reduce el network peering el riesgo de intercepción y DDoS?",
+      "correcta": "Conexión directa y privada entre dos VPCs que evita el internet público",
+      "distractores": [
+        "Protocolo de cifrado avanzado",
+        "Honeypot",
+        "Servidor aislado con sincronización por lotes"
+      ],
+      "explicacion": "El tráfico va por la red privada del proveedor, así que no pasa por donde podrían interceptarlo o saturarlo.",
+      "trampa": "Cifrado = TLS, ya activo.",
+      "fuente": "mongodb-prep (SEC-08), explicación añadida",
+      "verificada": true
+    },
+    {
+      "id": "mg-sec-09",
+      "tema": "herramientas",
+      "conceptos": ["peering"],
+      "enunciado": "¿Cómo mejora la seguridad el network peering?",
+      "correcta": "Conectando la VPC del proveedor cloud con la VPC de Atlas",
+      "distractores": [
+        "Cifrando tráfico con Atlas",
+        "Más entradas en el IP access list",
+        "Bastion host con proxy"
+      ],
+      "explicacion": "Las dos redes se ven como una sola, sin exponer el cluster a internet. A cambio, cada una alcanza a la otra.",
+      "fuente": "mongodb-prep (SEC-09), explicación añadida",
+      "verificada": true
+    },
+    {
+      "id": "mg-sec-10",
+      "tema": "herramientas",
+      "conceptos": ["private-endpoint"],
+      "enunciado": "Ventaja clave de los private endpoints en privacidad",
+      "correcta": "Conexión directa y específica a un recurso en vez de enlazar dos redes completas",
+      "distractores": [
+        "Ruteo multi-cloud",
+        "Caché de baja latencia",
+        "Alertas bidireccionales"
+      ],
+      "explicacion": "Peering une redes; PrivateLink expone solo el cluster.",
+      "fuente": "mongodb-prep (SEC-10)",
+      "verificada": true
+    },
+    {
+      "id": "mg-src-01",
+      "tema": "busqueda",
+      "conceptos": ["search"],
+      "enunciado": "App de recetas: búsqueda por palabras clave, rápida y relevante, sin infraestructura extra. ¿Qué servicio?",
+      "correcta": "`MongoDB Search`",
+      "distractores": [
+        "Atlas Online Archive",
+        "Atlas Stream Processing",
+        "Relational Migrator"
+      ],
+      "explicacion": "Full-text con Lucene integrado en Atlas.",
+      "fuente": "mongodb-prep (SRC-01)",
+      "verificada": true
+    },
+    {
+      "id": "mg-src-02",
+      "tema": "busqueda",
+      "conceptos": ["search"],
+      "enunciado": "Pasos básicos para implementar MongoDB Search",
+      "correcta": "Crear un search index en la colección y usar la etapa `$search`",
+      "distractores": [
+        "Crear una base nueva y usar `$match`",
+        "`$lookup` y luego buscar",
+        "Crear un search index y usar `$group`"
+      ],
+      "explicacion": "`$search` debe ser la primera etapa del pipeline.",
+      "trampa": "`$match` no hace búsqueda full-text.",
+      "fuente": "mongodb-prep (SRC-02)",
+      "verificada": true
+    },
+    {
+      "id": "mg-src-03",
+      "tema": "busqueda",
+      "conceptos": ["search"],
+      "enunciado": "¿Para qué caso de uso implementar MongoDB Search?",
+      "correcta": "E-commerce que da información de productos rápida y relevante",
+      "distractores": [
+        "Pronóstico del clima",
+        "Transacciones financieras en tiempo real",
+        "Mensajería en tiempo real"
+      ],
+      "explicacion": "Encaja donde la gente busca texto y espera primero lo más relevante.",
+      "fuente": "mongodb-prep (SRC-03), explicación añadida",
+      "verificada": true
+    },
+    {
+      "id": "mg-src-04",
+      "tema": "busqueda",
+      "conceptos": ["relevancia"],
+      "enunciado": "Función principal del relevancy ranking",
+      "correcta": "Ordenar resultados por relevancia",
+      "distractores": [
+        "Filtrar irrelevantes antes de buscar",
+        "Acelerar la búsqueda",
+        "Guardar consultas"
+      ],
+      "explicacion": "Score BM25; `{ $meta: 'searchScore' }`.",
+      "trampa": "El ranking ordena, no filtra.",
+      "fuente": "mongodb-prep (SRC-04)",
+      "verificada": true
+    },
+    {
+      "id": "mg-src-05",
+      "tema": "busqueda",
+      "conceptos": ["search-planning"],
+      "enunciado": "¿Cómo contribuye planificar Search antes de implementarlo?",
+      "correcta": "Identifica campos críticos a indexar, reduce el índice y mejora el rendimiento",
+      "distractores": [
+        "Genera índices para todos los campos",
+        "Ejecuta consultas en paralelo",
+        "Usa configuraciones por defecto"
+      ],
+      "explicacion": "Decidir antes qué campos se buscan evita indexar de más: el índice ocupa menos y responde antes.",
+      "fuente": "mongodb-prep (SRC-05), explicación añadida",
+      "verificada": true
+    },
+    {
+      "id": "mg-src-06",
+      "tema": "busqueda",
+      "conceptos": ["search-planning"],
+      "enunciado": "¿Qué dos decisiones son esenciales al planificar MongoDB Search?",
+      "correcta": "Qué campos se buscan y qué tan exacta debe ser la coincidencia",
+      "distractores": [
+        "Cuántos documentos hay y en qué servidor están",
+        "Usar un solo índice para todas las colecciones y cuál es",
+        "Crear una colección solo con campos buscables y su nombre"
+      ],
+      "explicacion": "Los campos deciden el mapeo, estático o dinámico. La exactitud decide los operadores: `text`, `phrase`, `autocomplete` o coincidencia aproximada.",
+      "trampa": "Marcar solo una.",
+      "fuente": "mongodb-prep (SRC-06), corregida",
+      "verificada": true
+    },
+    {
+      "id": "mg-src-07",
+      "tema": "busqueda",
+      "conceptos": ["mapping"],
+      "enunciado": "¿Cuándo usar mapeo dinámico?",
+      "correcta": "Cuando el esquema cambia con frecuencia y se agregan campos nuevos",
+      "distractores": [
+        "Almacenamiento mínimo",
+        "Campos específicos y esquema fijo",
+        "Rendimiento y eficiencia primero"
+      ],
+      "explicacion": "El mapeo dinámico indexa los campos nuevos solo. A cambio, el índice crece con campos que quizá nadie busca.",
+      "trampa": "Las otras tres describen el mapeo estático.",
+      "fuente": "mongodb-prep (SRC-07), explicación añadida",
+      "verificada": true
+    },
+    {
+      "id": "mg-src-08",
+      "tema": "busqueda",
+      "conceptos": ["mapping"],
+      "enunciado": "Biblioteca: indexar solo title, author, `publicationDate`; esquema estable. ¿Tipo de mapeo?",
+      "correcta": "Static mapping",
+      "distractores": [
+        "Dynamic mapping",
+        "Vector mapping",
+        "Hybrid mapping"
+      ],
+      "explicacion": "Se declaran los campos y se desactiva el resto: `{ mappings: { dynamic: false, fields: { ... } } }`.",
+      "trampa": "'Hybrid mapping' no existe.",
+      "fuente": "mongodb-prep (SRC-08)",
+      "verificada": true
+    },
+    {
+      "id": "mg-src-09",
+      "tema": "busqueda",
+      "conceptos": ["mapping"],
+      "enunciado": "Subdocumento product con name (string) y price (number). ¿Cómo definirlo en el search index?",
+      "correcta": "`{ product: { type: \"document\", fields: { name: { type: \"string\" }, price: { type: \"number\" } } } }`",
+      "distractores": [
+        "`{ product: { type: \"variable\" } }`",
+        "`{ \"product.name\": { type: \"string\" }, \"product.price\": { type: \"number\" } }`",
+        "`{ product: { type: \"array\", items: \"string\" } }`"
+      ],
+      "explicacion": "En el índice se anida con document + fields; en las consultas se usa punto.",
+      "trampa": "La notación con punto.",
+      "fuente": "mongodb-prep (SRC-09), corregida",
+      "verificada": true
+    },
+    {
+      "id": "mg-src-10",
+      "tema": "busqueda",
+      "conceptos": ["compound"],
+      "enunciado": "`$search`: keywords en title/description y libros publicados entre 2010 y 2020",
+      "correcta": "compound con must: [ text en title/description, range en `publicationDate` gte 2010 lte 2020 ]",
+      "distractores": [
+        "`must text + mustNot range`",
+        "must con range y text invertidos",
+        "must text + should range"
+      ],
+      "explicacion": "`must` obliga y suma puntuación; `filter` obliga sin sumar; `should` es opcional; `mustNot` excluye.",
+      "trampa": "should parece filtrar pero solo sube el score.",
+      "fuente": "mongodb-prep (SRC-10)",
+      "verificada": true
+    },
+    {
+      "id": "mg-n-ovw-01",
+      "tema": "panorama",
+      "conceptos": ["bson"],
+      "enunciado": "¿Qué formato usa MongoDB internamente para almacenar los documentos?",
+      "correcta": "BSON",
+      "distractores": [
+        "JSON en texto plano",
+        "XML",
+        "CSV"
+      ],
+      "explicacion": "BSON es la representación binaria de JSON con tipos extra (Date, `ObjectId`, Decimal128, etc.).",
+      "trampa": "JSON es lo que ves en mongosh; lo que se guarda es BSON.",
+      "fuente": "mongodb-prep (N-OVW-01)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-ovw-02",
+      "tema": "panorama",
+      "conceptos": ["id"],
+      "enunciado": "¿Qué tipo tiene por defecto el `_id` que MongoDB genera automáticamente?",
+      "correcta": "`ObjectId`",
+      "distractores": [
+        "UUID",
+        "Entero autoincremental",
+        "String de 8 caracteres"
+      ],
+      "explicacion": "Si no envías `_id`, el driver genera un `ObjectId` de 12 bytes.",
+      "trampa": "No existe autoincremento como en SQL.",
+      "fuente": "mongodb-prep (N-OVW-02)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-ovw-03",
+      "tema": "panorama",
+      "conceptos": ["jerarquia"],
+      "enunciado": "¿Cuál es la jerarquía correcta, de mayor a menor?",
+      "correcta": "Cluster > base de datos > colección > documento",
+      "distractores": [
+        "Cluster > colección > base de datos > documento",
+        "Base de datos > cluster > documento > colección",
+        "Colección > base de datos > cluster > documento"
+      ],
+      "explicacion": "Un cluster contiene bases de datos; estas contienen colecciones; las colecciones contienen documentos.",
+      "trampa": "No confundir colección (≈ tabla) con base de datos.",
+      "fuente": "mongodb-prep (N-OVW-03)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-dtr-02",
+      "tema": "modelado",
+      "conceptos": ["workload"],
+      "enunciado": "¿Qué principio guía el modelado en MongoDB?",
+      "correcta": "Los datos que se acceden juntos se guardan juntos",
+      "distractores": [
+        "Normalizar siempre hasta 3FN",
+        "Una colección por cada entidad sin excepción",
+        "Nunca duplicar datos"
+      ],
+      "explicacion": "Se modela según el workload: las consultas más frecuentes deciden embeber o referenciar.",
+      "trampa": "Normalizar como en relacional suele dar muchos `$lookup`.",
+      "fuente": "mongodb-prep (N-DTR-02)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-dtr-03",
+      "tema": "modelado",
+      "conceptos": ["embeber"],
+      "enunciado": "¿Qué ventaja principal tiene embeber datos relacionados?",
+      "correcta": "Se leen en una sola operación sin joins",
+      "distractores": [
+        "Nunca crece el tamaño del documento",
+        "Permite relaciones N:M sin límite",
+        "Evita tener que usar índices"
+      ],
+      "explicacion": "Una sola lectura trae todo; el costo es documentos más grandes y posible duplicación.",
+      "trampa": "Embeber no ayuda si el array crece sin límite.",
+      "fuente": "mongodb-prep (N-DTR-03)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-crd-01",
+      "tema": "crud",
+      "conceptos": ["insertmany"],
+      "enunciado": "Con `insertMany` ordenado (por defecto), si el documento 3 de 5 falla, ¿qué pasa?",
+      "correcta": "Se detiene: los 2 primeros quedan insertados y los demás no",
+      "distractores": [
+        "Se revierte todo",
+        "Se insertan los 4 restantes",
+        "No se inserta ninguno"
+      ],
+      "explicacion": "ordered:true se detiene en el primer error; con ordered:false continúa con los demás.",
+      "trampa": "Sin transacción no hay rollback automático.",
+      "fuente": "mongodb-prep (N-CRD-01)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-crd-02",
+      "tema": "crud",
+      "conceptos": ["updateone"],
+      "enunciado": "¿Qué ocurre con `updateOne({ _id: 1 }, { name: \"Ana\" })`, sin operador?",
+      "correcta": "Error: el documento de actualización necesita operadores como `$set`",
+      "distractores": [
+        "Reemplaza el documento completo",
+        "Agrega el campo name",
+        "No hace nada y devuelve 0 modificados"
+      ],
+      "explicacion": "`updateOne` exige operadores; para reemplazar todo el documento se usa `replaceOne`.",
+      "trampa": "Confundir `updateOne` con `replaceOne`.",
+      "fuente": "mongodb-prep (N-CRD-02)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-crd-03",
+      "tema": "crud",
+      "conceptos": ["array-update"],
+      "enunciado": "¿Qué operador agrega un valor a un array solo si no existe ya?",
+      "correcta": "`$addToSet`",
+      "distractores": [
+        "`$push`",
+        "`$pull`",
+        "`$each`"
+      ],
+      "explicacion": "`$addToSet` evita duplicados; `$push` agrega siempre.",
+      "trampa": "`$each` es un modificador de `$push/$addToSet`, no hace la tarea por sí solo.",
+      "fuente": "mongodb-prep (N-CRD-03)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-crd-04",
+      "tema": "crud",
+      "conceptos": ["sort-limit"],
+      "enunciado": "¿Qué devuelve `find().limit(3).sort({ age: -1 })`?",
+      "correcta": "Los 3 documentos con mayor age",
+      "distractores": [
+        "3 documentos cualesquiera ordenados por age",
+        "Los 3 con menor age",
+        "Un error por el orden"
+      ],
+      "explicacion": "El servidor aplica sort antes que limit sin importar el orden en que se encadenen.",
+      "trampa": "El orden de encadenado no cambia el resultado.",
+      "fuente": "mongodb-prep (N-CRD-04)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-crd-05",
+      "tema": "crud",
+      "conceptos": ["deletemany"],
+      "enunciado": "¿Qué hace `deleteMany({})` sobre una colección?",
+      "correcta": "Borra todos los documentos pero conserva la colección y sus índices",
+      "distractores": [
+        "Elimina la colección",
+        "Elimina la base de datos",
+        "No hace nada sin filtro"
+      ],
+      "explicacion": "Un filtro vacío coincide con todo. Para borrar la colección se usa `drop()`.",
+      "trampa": "`drop()` y `deleteMany({})` no son equivalentes.",
+      "fuente": "mongodb-prep (N-CRD-05)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-crd-06",
+      "tema": "crud",
+      "conceptos": ["inc"],
+      "enunciado": "Haces `$inc` sobre un campo que no existe en el documento. ¿Qué pasa?",
+      "correcta": "Se crea el campo con el valor del incremento",
+      "distractores": [
+        "Error",
+        "Se ignora la operación",
+        "Se crea con valor null"
+      ],
+      "explicacion": "`$inc` crea el campo con ese valor si no existía.",
+      "trampa": "Solo falla si el campo existe y no es numérico.",
+      "fuente": "mongodb-prep (N-CRD-06)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-idx-01",
+      "tema": "indices",
+      "conceptos": ["id-index"],
+      "enunciado": "¿Qué índice existe automáticamente en toda colección?",
+      "correcta": "Un índice único sobre `_id`",
+      "distractores": [
+        "Ninguno",
+        "Un índice de texto",
+        "Uno sobre el primer campo insertado"
+      ],
+      "explicacion": "MongoDB crea el índice de `_id` al crear la colección.",
+      "trampa": "No puede eliminarse.",
+      "fuente": "mongodb-prep (N-IDX-01)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-idx-02",
+      "tema": "indices",
+      "conceptos": ["unique-index"],
+      "enunciado": "¿Qué opción crea un índice que rechaza valores duplicados?",
+      "correcta": "unique: true",
+      "distractores": [
+        "sparse: true",
+        "`expireAfterSeconds`",
+        "background: true"
+      ],
+      "explicacion": "`createIndex({email:1},{unique:true})`.",
+      "trampa": "sparse solo omite documentos sin el campo.",
+      "fuente": "mongodb-prep (N-IDX-02)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-idx-03",
+      "tema": "indices",
+      "conceptos": ["multikey"],
+      "enunciado": "¿Cuándo se crea un índice multikey?",
+      "correcta": "Cuando el campo indexado contiene un array",
+      "distractores": [
+        "Cuando el índice tiene más de un campo",
+        "Cuando hay más de un índice en la colección",
+        "Cuando se indexa un subdocumento"
+      ],
+      "explicacion": "Se crea una entrada por cada elemento del array.",
+      "trampa": "Compuesto ≠ multikey.",
+      "fuente": "mongodb-prep (N-IDX-03)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-idx-04",
+      "tema": "indices",
+      "conceptos": ["ttl"],
+      "enunciado": "¿Para qué sirve un índice TTL?",
+      "correcta": "Eliminar documentos automáticamente pasado un tiempo",
+      "distractores": [
+        "Acelerar búsquedas de texto",
+        "Forzar unicidad temporal",
+        "Comprimir documentos antiguos"
+      ],
+      "explicacion": "Se define con `expireAfterSeconds` sobre un campo de fecha.",
+      "trampa": "El campo debe ser de tipo Date.",
+      "fuente": "mongodb-prep (N-IDX-04)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-idx-05",
+      "tema": "indices",
+      "conceptos": ["covered-query"],
+      "enunciado": "¿Qué es una covered query?",
+      "correcta": "Una consulta resuelta solo con el índice, sin leer documentos",
+      "distractores": [
+        "Una consulta cubierta por una transacción",
+        "Una consulta con `$match` al inicio",
+        "Una consulta que usa caché"
+      ],
+      "explicacion": "Todos los campos filtrados y devueltos están en el índice (y se excluye `_id` si no está).",
+      "trampa": "Si proyectas `_id` y no está en el índice, deja de ser covered.",
+      "fuente": "mongodb-prep (N-IDX-05)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-tls-01",
+      "tema": "herramientas",
+      "conceptos": ["dump-export"],
+      "enunciado": "¿Qué herramienta exporta una base de datos en formato BSON para respaldo?",
+      "correcta": "mongodump",
+      "distractores": [
+        "mongoexport",
+        "mongosh",
+        "mongostat"
+      ],
+      "explicacion": "mongodump/mongorestore trabajan con BSON; mongoexport/mongoimport con JSON o CSV.",
+      "trampa": "mongoexport no conserva los tipos BSON.",
+      "fuente": "mongodb-prep (N-TLS-01)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-tls-02",
+      "tema": "herramientas",
+      "conceptos": ["compass"],
+      "enunciado": "¿Cuál es la herramienta gráfica oficial para explorar datos y ver planes de explain?",
+      "correcta": "`MongoDB Compass`",
+      "distractores": [
+        "mongosh",
+        "mongodump",
+        "Atlas Search"
+      ],
+      "explicacion": "Compass es la GUI: consultas, agregaciones, índices y explain.",
+      "trampa": "mongosh es la consola, no la GUI.",
+      "fuente": "mongodb-prep (N-TLS-02)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-tls-03",
+      "tema": "herramientas",
+      "conceptos": ["atlas-cli"],
+      "enunciado": "¿Qué comando de Atlas CLI lista los clusters del proyecto?",
+      "correcta": "atlas clusters list",
+      "distractores": [
+        "atlas list clusters",
+        "atlas show clusters",
+        "mongosh clusters"
+      ],
+      "explicacion": "Los comandos siguen el patrón atlas `<recurso>` `<acción>`.",
+      "trampa": "No es mongosh: Atlas CLI es otra herramienta.",
+      "fuente": "mongodb-prep (N-TLS-03)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-src-01",
+      "tema": "busqueda",
+      "conceptos": ["lucene"],
+      "enunciado": "¿Sobre qué motor se construye Atlas Search?",
+      "correcta": "Apache Lucene",
+      "distractores": [
+        "Elasticsearch embebido",
+        "`PostgreSQL full-text`",
+        "Redis"
+      ],
+      "explicacion": "Atlas Search usa Lucene y se consulta con la etapa `$search`.",
+      "trampa": "No es el `$text` de `find()`.",
+      "fuente": "mongodb-prep (N-SRC-01)",
+      "verificada": false
+    },
+    {
+      "id": "mg-n-src-03",
+      "tema": "busqueda",
+      "conceptos": ["vector-search"],
+      "enunciado": "¿Qué etapa se usa para búsqueda semántica con embeddings?",
+      "correcta": "`$vectorSearch`",
+      "distractores": [
+        "`$search` con text",
+        "`$near`",
+        "`$geoNear`"
+      ],
+      "explicacion": "Vector Search compara vectores para similitud semántica.",
+      "trampa": "Full-text y vectorial son búsquedas distintas.",
+      "fuente": "mongodb-prep (N-SRC-03)",
+      "verificada": false
+    },
+    {
+      "id": "mg-j-01",
+      "tema": "driver-java",
+      "conceptos": ["builders"],
+      "enunciado": "Completa para filtrar documentos donde status sea \"A\".\n\n```java\ncollection.find(____(\"status\", \"A\"))\n```",
+      "correcta": "`Filters.eq`",
+      "distractores": [
+        "`Projections.eq`",
+        "`Updates.eq`",
+        "`Sorts.eq`"
+      ],
+      "explicacion": "Filters construye condiciones: eq, gt, lt, and, or...",
+      "trampa": "Cada builder tiene su propósito: Filters filtra.",
+      "fuente": "mongodb-prep (J-01)",
+      "verificada": false
+    },
+    {
+      "id": "mg-j-02",
+      "tema": "driver-java",
+      "conceptos": ["builders"],
+      "enunciado": "Completa para poner status en \"B\" con `updateOne`.\n\n```java\ncollection.updateOne(Filters.eq(\"_id\", id), ____(\"status\", \"B\"))\n```",
+      "correcta": "`Updates.set`",
+      "distractores": [
+        "`Filters.set`",
+        "`Projections.set`",
+        "`Document.set`"
+      ],
+      "explicacion": "Updates.set equivale a `$set`.",
+      "trampa": "Pasar un Document sin operadores a `updateOne` falla.",
+      "fuente": "mongodb-prep (J-02)",
+      "verificada": false
+    },
+    {
+      "id": "mg-j-03",
+      "tema": "driver-java",
+      "conceptos": ["builders"],
+      "enunciado": "Completa para ordenar por pop de mayor a menor.\n\n```java\ncollection.find().sort(____(\"pop\"))\n```",
+      "correcta": "`Sorts.descending`",
+      "distractores": [
+        "`Sorts.desc`",
+        "`Filters.descending`",
+        "`Projections.descending`"
+      ],
+      "explicacion": "Sorts.ascending y Sorts.descending.",
+      "trampa": "Los nombres son largos: descending, no desc.",
+      "fuente": "mongodb-prep (J-03)",
+      "verificada": false
+    },
+    {
+      "id": "mg-j-04",
+      "tema": "driver-java",
+      "conceptos": ["first"],
+      "enunciado": "¿Qué devuelve `first()` si ningún documento cumple el filtro?\n\n```java\nDocument d = collection.find(Filters.eq(\"x\", 1)).first();\n```",
+      "correcta": "`null`",
+      "distractores": [
+        "Un Document vacío",
+        "`Lanza NoSuchElementException`",
+        "Un `Optional.empty()`"
+      ],
+      "explicacion": "`first()` devuelve el primer documento o null.",
+      "trampa": "Hay que comprobar null antes de usar el resultado.",
+      "fuente": "mongodb-prep (J-04)",
+      "verificada": false
+    },
+    {
+      "id": "mg-j-05",
+      "tema": "driver-java",
+      "conceptos": ["transacciones"],
+      "enunciado": "Completa para ejecutar las operaciones dentro de una transacción.\n\n```java\ntry (ClientSession session = client.startSession()) {\n  ____(() -> { /* ops con session */ return \"ok\"; });\n}\n```",
+      "correcta": "`session.withTransaction`",
+      "distractores": [
+        "`client.beginTransaction`",
+        "`collection.transaction`",
+        "`session.commitAll`"
+      ],
+      "explicacion": "`withTransaction(body)` gestiona inicio, commit y reintentos.",
+      "trampa": "Cada operación debe recibir la session; necesita replica set.",
+      "fuente": "mongodb-prep (J-05)",
+      "verificada": false
+    },
+    {
+      "id": "mg-j-06",
+      "tema": "driver-java",
+      "conceptos": ["projection"],
+      "enunciado": "Completa para devolver los campos sin `_id`.\n\n```java\ncollection.find().projection(Projections.fields(Projections.include(\"name\"), ____()))\n```",
+      "correcta": "`Projections.excludeId`",
+      "distractores": [
+        "`Projections.withoutId`",
+        "`Projections.skipId`",
+        "`Filters.excludeId`"
+      ],
+      "explicacion": "`Projections.excludeId()` es el atajo; `exclude(\"_id\")` también funciona.",
+      "trampa": "No se mezcla include y exclude, salvo `_id`.",
+      "fuente": "mongodb-prep (J-06), corregida",
+      "verificada": false
+    },
+    {
+      "id": "mg-j-07",
+      "tema": "driver-java",
+      "conceptos": ["aggregation-java"],
+      "enunciado": "Completa el acumulador para contar documentos por grupo.\n\n```java\nAggregates.group(\"$city\", ____)\n```",
+      "correcta": "`Accumulators.sum(\"total\", 1)`",
+      "distractores": [
+        "`Accumulators.count(\"total\")`",
+        "`Accumulators.add(\"total\", 1)`",
+        "`Aggregates.sum(\"total\", 1)`"
+      ],
+      "explicacion": "`$sum` con 1 por documento cuenta el grupo.",
+      "trampa": "El builder es Accumulators, no Aggregates.",
+      "fuente": "mongodb-prep (J-07)",
+      "verificada": false
+    },
+    {
+      "id": "mg-j-08",
+      "tema": "driver-java",
+      "conceptos": ["results"],
+      "enunciado": "¿Cómo obtienes cuántos documentos eliminó `deleteMany`?\n\n```java\nDeleteResult result = collection.deleteMany(Filters.lt(\"age\", 18));\n```",
+      "correcta": "`result.getDeletedCount()`",
+      "distractores": [
+        "`result.getModifiedCount()`",
+        "`result.size()`",
+        "`result.getInsertedId()`"
+      ],
+      "explicacion": "`deleteMany` devuelve `DeleteResult`.",
+      "trampa": "`getModifiedCount` es de `UpdateResult`.",
+      "fuente": "mongodb-prep (J-08)",
+      "verificada": false
+    },
+    {
+      "id": "mg-j-09",
+      "tema": "driver-java",
+      "conceptos": ["mongoclient"],
+      "enunciado": "¿Cuántos `MongoClient` debe crear una aplicación?\n\n```java\ntry (MongoClient client = MongoClients.create(uri)) { ... }\n```",
+      "correcta": "Uno, compartido en toda la app",
+      "distractores": [
+        "Uno por cada operación",
+        "Uno por hilo",
+        "Uno por colección"
+      ],
+      "explicacion": "`MongoClient` gestiona un pool de conexiones y es thread-safe.",
+      "trampa": "Crear uno por petición agota conexiones.",
+      "fuente": "mongodb-prep (J-09)",
+      "verificada": false
+    },
+    {
+      "id": "mg-j-10",
+      "tema": "driver-java",
+      "conceptos": ["replaceone"],
+      "enunciado": "Completa para reemplazar el documento completo con `newDoc`.\n\n```java\ncollection.____(Filters.eq(\"_id\", id), newDoc)\n```",
+      "correcta": "`replaceOne`",
+      "distractores": [
+        "`updateOne`",
+        "`findOneAndUpdate`",
+        "`insertOne`"
+      ],
+      "explicacion": "`replaceOne` conserva `_id` y descarta los campos no incluidos.",
+      "trampa": "No lleva operadores de actualización.",
+      "fuente": "mongodb-prep (J-10)",
+      "verificada": false
+    },
+    {
+      "id": "mg-j-11",
+      "tema": "driver-java",
+      "conceptos": ["findoneandupdate"],
+      "enunciado": "Para que `findOneAndUpdate` devuelva el documento ya modificado, ¿qué opción usas?\n\n```java\nnew FindOneAndUpdateOptions().returnDocument(____)\n```",
+      "correcta": "`ReturnDocument.AFTER`",
+      "distractores": [
+        "`ReturnDocument.NEW`",
+        "`upsert(true)`",
+        "`returnAfter(true)`"
+      ],
+      "explicacion": "Por defecto devuelve el documento antes del cambio.",
+      "trampa": "En mongosh es new:true; en Java es `ReturnDocument.AFTER`.",
+      "fuente": "mongodb-prep (J-11)",
+      "verificada": false
+    },
+    {
+      "id": "mg-j-12",
+      "tema": "driver-java",
+      "conceptos": ["aggregation-java"],
+      "enunciado": "Completa para ejecutar un pipeline y recorrer los resultados.\n\n```java\n____.forEach(d -> System.out.println(d.toJson()));\n```",
+      "correcta": "`collection.aggregate(pipeline)`",
+      "distractores": [
+        "`collection.find(pipeline)`",
+        "`collection.pipeline(pipeline)`",
+        "`Aggregates.run(pipeline)`"
+      ],
+      "explicacion": "aggregate recibe una `List<Bson>` y devuelve un `AggregateIterable`.",
+      "trampa": "Es perezoso: hay que iterar.",
+      "fuente": "mongodb-prep (J-12)",
+      "verificada": false
+    }
+  ]
+}

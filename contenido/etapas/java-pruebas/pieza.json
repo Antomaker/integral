@@ -1,0 +1,36 @@
+{
+  "titulo": "El banco de pruebas",
+  "pasos": [
+    {
+      "titulo": "Preparar, hacer, comprobar",
+      "texto": "La pieza pasa por tres puestos. En el último se mide contra **lo esperado**, escrito a mano. Si coincide, luz verde.",
+      "rotulos": { "r-preparar": "Preparar", "r-hacer": "Hacer", "r-comprobar": "Comprobar" }
+    },
+    {
+      "titulo": "Los bordes",
+      "texto": "Probar en medio de cada lado sale verde. El fallo está **justo donde la regla cambia**, y solo se enciende ahí.",
+      "rotulos": { "r-frontera": "Aquí cambia la regla" }
+    },
+    {
+      "titulo": "Romper a propósito",
+      "texto": "Se estropea una copia cada vez y se pasan las pruebas. Las que se ponen en rojo están descubiertas. **La que sigue en verde** dice qué prueba falta.",
+      "rotulos": { "r-mutantes": "Copias rotas", "r-vivo": "Nadie lo ha visto" }
+    },
+    {
+      "titulo": "El doble",
+      "texto": "El banco de verdad cobra y tarda. Se aparta y se pone **otro con el mismo enchufe**, que contesta lo que le digas y recuerda quién lo ha llamado.",
+      "rotulos": { "r-banco": "El de verdad", "r-doble": "El doble" }
+    },
+    {
+      "titulo": "Muchas abajo, pocas arriba",
+      "texto": "Las pequeñas se pasan en un momento y dicen el sitio exacto. Las grandes comprueban que todo encaja, y tardan. **La mayoría van abajo.**",
+      "rotulos": { "r-unidad": "Unidad", "r-integracion": "Integración", "r-punta": "De punta a punta" }
+    }
+  ],
+  "cede": "Las pruebas son código que también se mantiene, y cuesta escribirlas antes de ver nada en pantalla. A cambio, se puede tocar el resto sin miedo. No demuestran que no haya fallos: avisan de los que alguien pensó en buscar.",
+  "documentacion": [
+    { "titulo": "Escribir pruebas con JUnit (en inglés)", "url": "https://docs.junit.org/current/writing-tests/intro.html" },
+    { "titulo": "Mockito (en inglés)", "url": "https://site.mockito.org/" },
+    { "titulo": "AssertJ (en inglés)", "url": "https://assertj.github.io/doc/" }
+  ]
+}

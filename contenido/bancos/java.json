@@ -1,0 +1,3034 @@
+{
+  "titulo": "Java",
+  "ruta": "java",
+  "simulacro": {
+    "preguntas": 22,
+    "minutos": 25
+  },
+  "temas": {
+    "clases": {
+      "titulo": "Clases y objetos",
+      "doc": "https://dev.java/learn/classes-objects/"
+    },
+    "constructores": {
+      "titulo": "Constructores",
+      "doc": "https://dev.java/learn/classes-objects/creating-classes/"
+    },
+    "encapsulacion": {
+      "titulo": "Encapsulación",
+      "doc": "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html"
+    },
+    "herencia": {
+      "titulo": "Herencia",
+      "doc": "https://dev.java/learn/inheritance/"
+    },
+    "polimorfismo": {
+      "titulo": "Polimorfismo",
+      "doc": "https://dev.java/learn/inheritance/polymorphism/"
+    },
+    "clases-abstractas": {
+      "titulo": "Clases abstractas",
+      "doc": "https://dev.java/learn/inheritance/abstract-classes/"
+    },
+    "interfaces": {
+      "titulo": "Interfaces",
+      "doc": "https://dev.java/learn/interfaces/"
+    },
+    "genericos": {
+      "titulo": "Genéricos",
+      "doc": "https://dev.java/learn/generics/"
+    },
+    "lambdas": {
+      "titulo": "Lambdas",
+      "doc": "https://dev.java/learn/lambdas/"
+    },
+    "streams": {
+      "titulo": "Streams",
+      "doc": "https://dev.java/learn/api/streams/"
+    },
+    "optional": {
+      "titulo": "Optional",
+      "doc": "https://dev.java/learn/api/streams/optionals/"
+    },
+    "colecciones": {
+      "titulo": "Colecciones",
+      "doc": "https://dev.java/learn/api/collections-framework/"
+    },
+    "ordenar": {
+      "titulo": "Ordenar objetos",
+      "doc": "https://docs.oracle.com/javase/tutorial/collections/interfaces/order.html"
+    },
+    "ficheros": {
+      "titulo": "Ficheros",
+      "doc": "https://dev.java/learn/java-io/"
+    },
+    "excepciones": {
+      "titulo": "Excepciones",
+      "doc": "https://dev.java/learn/exceptions/"
+    },
+    "lenguaje": {
+      "titulo": "Piezas del lenguaje",
+      "doc": "https://dev.java/learn/language-basics/"
+    },
+    "java-moderno": {
+      "titulo": "Java moderno",
+      "doc": "https://docs.oracle.com/en/java/javase/25/language/java-language-changes-release.html"
+    },
+    "uml": {
+      "titulo": "UML",
+      "doc": "https://www.omg.org/spec/UML/"
+    },
+    "swing": {
+      "titulo": "Swing",
+      "doc": "https://docs.oracle.com/javase/tutorial/uiswing/"
+    },
+    "diseno": {
+      "titulo": "Diseño: MVC, SOLID y patrones"
+    },
+    "requisitos": {
+      "titulo": "Análisis de requisitos"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "ex-1",
+      "tema": "clases",
+      "conceptos": ["clases"],
+      "enunciado": "¿Cuál keyword se usa para declarar una clase en Java?",
+      "correcta": "`class`",
+      "distractores": [
+        "object",
+        "struct",
+        "type"
+      ],
+      "explicacion": "En Java la keyword es `class`. No existe `struct` ni `object` ni `type` como declarador de clase.",
+      "fuente": "java_learn (examen, 1)",
+      "verificada": false
+    },
+    {
+      "id": "ex-2",
+      "tema": "clases",
+      "conceptos": ["clases"],
+      "enunciado": "¿Qué es un objeto en Java?",
+      "correcta": "Una instancia concreta de una clase",
+      "distractores": [
+        "Una plantilla que define atributos y comportamiento",
+        "Un método estático de una clase",
+        "Un tipo primitivo especial"
+      ],
+      "explicacion": "Un objeto es una instancia concreta creada a partir de una clase. La clase es la plantilla; el objeto es la entidad real en memoria.",
+      "fuente": "java_learn (examen, 2)",
+      "verificada": false
+    },
+    {
+      "id": "ex-3",
+      "tema": "encapsulacion",
+      "conceptos": ["encapsulacion"],
+      "enunciado": "¿Qué modificador de acceso hace que un atributo solo sea visible dentro de su propia clase?",
+      "correcta": "`private`",
+      "distractores": [
+        "`public`",
+        "`protected`",
+        "`default`"
+      ],
+      "explicacion": "`private` restringe el acceso únicamente a la propia clase. `public` es global, `protected` permite acceso a subclases y paquete, y `default` solo al paquete.",
+      "fuente": "java_learn (examen, 3)",
+      "verificada": false
+    },
+    {
+      "id": "ex-4",
+      "tema": "constructores",
+      "conceptos": ["constructores"],
+      "enunciado": "¿Cuántos constructores puede tener una clase en Java?",
+      "correcta": "Ilimitados, siempre que tengan distintos parámetros",
+      "distractores": [
+        "Solo uno",
+        "Máximo dos",
+        "Ninguno, Java genera uno automáticamente"
+      ],
+      "explicacion": "Java permite sobrecarga de constructores: puedes definir varios constructores con distintas firmas (tipos o cantidad de parámetros).",
+      "fuente": "java_learn (examen, 4)",
+      "verificada": false
+    },
+    {
+      "id": "ex-5",
+      "tema": "clases",
+      "conceptos": ["clases"],
+      "enunciado": "¿Qué imprime este código?\n\n```java\nclass Caja { int valor = 10; }\nSystem.out.println(new Caja().valor);\n```",
+      "correcta": "10",
+      "distractores": [
+        "`null`",
+        "0",
+        "Error de compilación"
+      ],
+      "explicacion": "El atributo `valor` se inicializa a 10 en su declaración, así que `new Caja().valor` devuelve 10.",
+      "fuente": "java_learn (examen, 5), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-6",
+      "tema": "polimorfismo",
+      "conceptos": ["polimorfismo"],
+      "enunciado": "¿Qué es la sobrecarga de métodos (method overloading)?",
+      "correcta": "Definir varios métodos con el mismo nombre pero distintos parámetros",
+      "distractores": [
+        "Redefinir un método heredado de la superclase",
+        "Llamar a un método desde otro método",
+        "Hacer que un método sea estático"
+      ],
+      "explicacion": "La sobrecarga permite múltiples métodos con el mismo nombre en la misma clase, diferenciados por su firma (tipo y/o número de parámetros).",
+      "fuente": "java_learn (examen, 6)",
+      "verificada": false
+    },
+    {
+      "id": "ex-7",
+      "tema": "clases",
+      "conceptos": ["clases"],
+      "enunciado": "¿Qué representa `this` dentro de un método de instancia?",
+      "correcta": "La referencia al objeto actual",
+      "distractores": [
+        "La clase a la que pertenece el método",
+        "La superclase del objeto actual",
+        "El método que se está ejecutando"
+      ],
+      "explicacion": "`this` es una referencia implícita al objeto sobre el que se invoca el método. Se usa para diferenciar atributos de parámetros con el mismo nombre.",
+      "fuente": "java_learn (examen, 7)",
+      "verificada": false
+    },
+    {
+      "id": "ex-8",
+      "tema": "constructores",
+      "conceptos": ["constructores"],
+      "enunciado": "Si no defines ningún constructor en una clase, Java…",
+      "correcta": "Proporciona un constructor sin parámetros por defecto",
+      "distractores": [
+        "Lanza un error de compilación",
+        "Obliga a usar el constructor de Object",
+        "No permite instanciar la clase"
+      ],
+      "explicacion": "El compilador Java inserta automáticamente un constructor sin parámetros vacío si no se define ninguno. En cuanto defines uno explícito, el implícito desaparece.",
+      "fuente": "java_learn (examen, 8)",
+      "verificada": false
+    },
+    {
+      "id": "ex-9",
+      "tema": "lenguaje",
+      "conceptos": ["lenguaje"],
+      "enunciado": "¿Qué devuelve `getClass().getSimpleName()` llamado sobre `new ArrayList<>()`?",
+      "correcta": "`\"ArrayList\"`",
+      "distractores": [
+        "`\"java.util.ArrayList\"`",
+        "\"List\"",
+        "\"Collection\""
+      ],
+      "explicacion": "`getSimpleName()` devuelve solo el nombre sin el paquete, en este caso `\"ArrayList\"`. `getName()` devolvería la ruta completa.",
+      "fuente": "java_learn (examen, 9)",
+      "verificada": false
+    },
+    {
+      "id": "ex-10",
+      "tema": "encapsulacion",
+      "conceptos": ["encapsulacion"],
+      "enunciado": "¿Cuál de los siguientes principios de encapsulación es INCORRECTO?",
+      "correcta": "Un setter siempre debe aceptar cualquier valor sin validación",
+      "distractores": [
+        "Los atributos deben ser privados",
+        "Los métodos públicos forman la interfaz del objeto",
+        "Los getters no deben devolver referencias mutables directas a colecciones internas"
+      ],
+      "explicacion": "Un buen setter valida el valor antes de asignarlo. Aceptar cualquier valor sin validación viola el principio de encapsulación e integridad del objeto.",
+      "fuente": "java_learn (examen, 10)",
+      "verificada": false
+    },
+    {
+      "id": "ex-11",
+      "tema": "herencia",
+      "conceptos": ["herencia"],
+      "enunciado": "¿Qué keyword se usa en Java para que una clase herede de otra?",
+      "correcta": "`extends`",
+      "distractores": [
+        "`implements`",
+        "inherits",
+        "`super`"
+      ],
+      "explicacion": "`extends` establece la relación de herencia. `implements` se usa para interfaces, no para clases.",
+      "fuente": "java_learn (examen, 11)",
+      "verificada": false
+    },
+    {
+      "id": "ex-12",
+      "tema": "herencia",
+      "conceptos": ["herencia"],
+      "enunciado": "¿Puede una clase en Java heredar de más de una clase al mismo tiempo?",
+      "correcta": "No, Java solo permite herencia simple de clases",
+      "distractores": [
+        "Sí, sin restricciones",
+        "Solo si las clases base son abstractas",
+        "Sí, usando la palabra clave `multi`"
+      ],
+      "explicacion": "Java solo permite herencia simple para evitar el \"problema del diamante\". Para herencia múltiple de comportamiento se usan interfaces.",
+      "fuente": "java_learn (examen, 12)",
+      "verificada": false
+    },
+    {
+      "id": "ex-13",
+      "tema": "constructores",
+      "conceptos": ["constructores"],
+      "enunciado": "¿Qué hace `super()` dentro de un constructor?",
+      "correcta": "Invoca el constructor de la superclase",
+      "distractores": [
+        "Llama al método `toString()` de la superclase",
+        "Crea una nueva instancia de la superclase",
+        "Accede a un atributo estático de la superclase"
+      ],
+      "explicacion": "`super()` llama al constructor de la superclase. Hasta Java 24 tenía que ser la primera instrucción; desde Java 25 puede haber antes instrucciones que no usen el objeto, por ejemplo para validar un argumento.",
+      "fuente": "java_learn (examen, 13), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-14",
+      "tema": "polimorfismo",
+      "conceptos": ["polimorfismo"],
+      "enunciado": "¿Qué anotación en Java indica que un método sobreescribe uno de la superclase?",
+      "correcta": "`@Override`",
+      "distractores": [
+        "`@Inherited`",
+        "`@Overrides`",
+        "`@Super`"
+      ],
+      "explicacion": "`@Override` es una anotación de compilación que verifica que el método efectivamente sobreescribe uno de la superclase. No es obligatoria, pero es buena práctica.",
+      "fuente": "java_learn (examen, 14)",
+      "verificada": false
+    },
+    {
+      "id": "ex-15",
+      "tema": "clases-abstractas",
+      "conceptos": ["clases-abstractas"],
+      "enunciado": "¿Una clase abstracta puede tener métodos con implementación (concretos)?",
+      "correcta": "Sí, puede mezclar métodos abstractos y concretos",
+      "distractores": [
+        "No, todos sus métodos deben ser abstractos",
+        "Solo si implementa una interfaz",
+        "Solo si no tiene constructores"
+      ],
+      "explicacion": "Una clase abstracta puede tener cualquier combinación de métodos abstractos (sin cuerpo) y concretos (con implementación). Solo no puede instanciarse directamente.",
+      "fuente": "java_learn (examen, 15)",
+      "verificada": false
+    },
+    {
+      "id": "ex-16",
+      "tema": "polimorfismo",
+      "conceptos": ["polimorfismo"],
+      "enunciado": "¿Qué imprime este código?\n\n```java\nclass A { void saludar() { System.out.print(\"A\"); } }\nclass B extends A { void saludar() { System.out.print(\"B\"); } }\nA obj = new B();\nobj.saludar();\n```",
+      "correcta": "B",
+      "distractores": [
+        "A",
+        "AB",
+        "No compila"
+      ],
+      "explicacion": "El polimorfismo dinámico (dynamic dispatch) resuelve el método en tiempo de ejecución según el tipo real del objeto (`B`), no el tipo de la referencia (`A`). Imprime \"B\".",
+      "fuente": "java_learn (examen, 16), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-17",
+      "tema": "herencia",
+      "conceptos": ["herencia"],
+      "enunciado": "¿Qué hace el operador `instanceof` en Java?",
+      "correcta": "Verifica si un objeto es instancia de una clase o interfaz",
+      "distractores": [
+        "Crea una nueva instancia de una clase",
+        "Compara dos referencias de objeto",
+        "Convierte un objeto a otro tipo"
+      ],
+      "explicacion": "`instanceof` devuelve `true` si el objeto es una instancia del tipo indicado (incluyendo subclases). Ejemplo: `obj instanceof Animal`.",
+      "fuente": "java_learn (examen, 17)",
+      "verificada": false
+    },
+    {
+      "id": "ex-18",
+      "tema": "herencia",
+      "conceptos": ["herencia"],
+      "enunciado": "¿Cuál es la diferencia principal entre herencia y composición?",
+      "correcta": "Herencia es \"es-un\" y composición es \"tiene-un\"",
+      "distractores": [
+        "Herencia es \"tiene-un\" y composición es \"es-un\"",
+        "Ambas son equivalentes en Java",
+        "La composición solo aplica a interfaces"
+      ],
+      "explicacion": "Herencia modela relaciones \"es-un\" (un Perro ES un Animal). Composición modela \"tiene-un\" (un Coche TIENE un Motor). La composición suele preferirse sobre herencia.",
+      "fuente": "java_learn (examen, 18)",
+      "verificada": false
+    },
+    {
+      "id": "ex-19",
+      "tema": "clases-abstractas",
+      "conceptos": ["clases-abstractas"],
+      "enunciado": "¿Qué sucede si una subclase no implementa todos los métodos abstractos de su superclase abstracta?",
+      "correcta": "La subclase debe declararse también como abstracta",
+      "distractores": [
+        "Se compila con advertencias",
+        "Java genera implementaciones vacías automáticamente",
+        "Lanza `NullPointerException` en tiempo de ejecución"
+      ],
+      "explicacion": "Si una clase concreta no implementa todos los métodos abstractos heredados, debe declararse a su vez como `abstract`, o el compilador lanza un error.",
+      "fuente": "java_learn (examen, 19)",
+      "verificada": false
+    },
+    {
+      "id": "ex-20",
+      "tema": "interfaces",
+      "conceptos": ["interfaces"],
+      "enunciado": "¿Puede una interfaz extender otra interfaz en Java?",
+      "correcta": "Sí, usando `extends` y puede extender múltiples interfaces",
+      "distractores": [
+        "No, las interfaces no pueden extenderse entre sí",
+        "Sí, pero solo usando `implements`",
+        "Solo si las dos son funcionales"
+      ],
+      "explicacion": "Una interfaz puede extender una o varias interfaces usando `extends`. Ejemplo: `interface C extends A, B {}`. Esto sí permite \"herencia múltiple\" de contratos.",
+      "fuente": "java_learn (examen, 20)",
+      "verificada": false
+    },
+    {
+      "id": "ex-21",
+      "tema": "genericos",
+      "conceptos": ["genericos"],
+      "enunciado": "¿Cómo se declara una clase genérica con un parámetro de tipo T en Java?",
+      "correcta": "`class Caja<T>`",
+      "distractores": [
+        "class Caja[T]",
+        "`class Caja(T)`",
+        "`class Caja{T}`"
+      ],
+      "explicacion": "Los parámetros de tipo en genéricos de Java se encierran entre ángulos: `class Caja<T>`. Se pueden usar múltiples: `class Par<K,V>`.",
+      "fuente": "java_learn (examen, 21)",
+      "verificada": false
+    },
+    {
+      "id": "ex-22",
+      "tema": "lambdas",
+      "conceptos": ["lambdas"],
+      "enunciado": "¿Cuál es la sintaxis básica de una expresión lambda en Java?",
+      "correcta": "`x -> x * 2`",
+      "distractores": [
+        "`function(x) { return x*2; }`",
+        "`lambda x: x * 2`",
+        "`(x) => x * 2`"
+      ],
+      "explicacion": "La sintaxis lambda en Java es `(params) -> expresión` o `(params) -> { bloque; }`. Sin paréntesis si hay un solo parámetro no ambiguo.",
+      "fuente": "java_learn (examen, 22)",
+      "verificada": false
+    },
+    {
+      "id": "ex-23",
+      "tema": "streams",
+      "conceptos": ["streams"],
+      "enunciado": "¿Qué hace `Stream.filter(predicate)` en Java?",
+      "correcta": "Elimina elementos que NO cumplen el predicado",
+      "distractores": [
+        "Transforma cada elemento del stream",
+        "Cuenta los elementos del stream",
+        "Ordena los elementos del stream"
+      ],
+      "explicacion": "`filter()` es una operación intermedia que mantiene solo los elementos para los que el predicado devuelve `true`, descartando el resto.",
+      "fuente": "java_learn (examen, 23)",
+      "verificada": false
+    },
+    {
+      "id": "ex-24",
+      "tema": "lambdas",
+      "conceptos": ["lambdas"],
+      "enunciado": "¿Cuál interfaz funcional recibe un argumento de tipo T y devuelve un boolean?",
+      "correcta": "`Predicate<T>`",
+      "distractores": [
+        "`Function<T,R>`",
+        "`Consumer<T>`",
+        "`Supplier<T>`"
+      ],
+      "explicacion": "`Predicate<T>` tiene el método abstracto `boolean test(T t)`. Es la interfaz funcional estándar para condiciones/filtros.",
+      "fuente": "java_learn (examen, 24), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-25",
+      "tema": "streams",
+      "conceptos": ["streams"],
+      "enunciado": "¿Qué diferencia hay entre `map()` y `flatMap()` en Streams?",
+      "correcta": "`map()` devuelve el mismo número de elementos; `flatMap()` puede cambiar la cantidad",
+      "distractores": [
+        "`flatMap()` es más rápido que `map()`",
+        "`map()` solo funciona con enteros",
+        "No hay diferencia práctica"
+      ],
+      "explicacion": "`map()` aplica una función 1→1 a cada elemento. `flatMap()` aplica una función 1→Stream y luego aplana todos los streams resultado en uno solo.",
+      "fuente": "java_learn (examen, 25)",
+      "verificada": false
+    },
+    {
+      "id": "ex-26",
+      "tema": "optional",
+      "conceptos": ["optional"],
+      "enunciado": "¿Cuál es la forma correcta de obtener el valor de un `Optional<String>` con un valor por defecto \"N/A\"?",
+      "correcta": "`opt.orElse(\"N/A\")`",
+      "distractores": [
+        "`opt.get(\"N/A\")`",
+        "`opt.getValue(\"N/A\")`",
+        "`opt.defaultIfEmpty(\"N/A\")`"
+      ],
+      "explicacion": "`Optional.orElse(valor)` devuelve el valor contenido si está presente, o el valor por defecto indicado si está vacío.",
+      "fuente": "java_learn (examen, 26)",
+      "verificada": false
+    },
+    {
+      "id": "ex-27",
+      "tema": "streams",
+      "conceptos": ["streams"],
+      "enunciado": "¿Qué devuelve `Stream.collect(Collectors.groupingBy(Persona::getDepartamento))`?",
+      "correcta": "`Map<String, List<Persona>>`",
+      "distractores": [
+        "`List<String>`",
+        "`Set<Persona>`",
+        "`Optional<Persona>`"
+      ],
+      "explicacion": "`Collectors.groupingBy()` agrupa los elementos en un `Map` donde la clave es el resultado del clasificador y el valor es una `List` de elementos de ese grupo.",
+      "fuente": "java_learn (examen, 27)",
+      "verificada": false
+    },
+    {
+      "id": "ex-28",
+      "tema": "genericos",
+      "conceptos": ["genericos"],
+      "enunciado": "¿Qué es un wildcard `? extends T` en genéricos?",
+      "correcta": "Permite cualquier tipo que sea T o una subclase de T",
+      "distractores": [
+        "Indica que el tipo debe ser exactamente T",
+        "Permite cualquier tipo que sea T o una superclase de T",
+        "Indica que el tipo es nullable"
+      ],
+      "explicacion": "`? extends T` acepta `T` o cualquier subclase suya. Permite leer, pero no añadir elementos (salvo `null`).",
+      "fuente": "java_learn (examen, 28), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-29",
+      "tema": "streams",
+      "conceptos": ["streams"],
+      "enunciado": "¿Qué hace `Stream.reduce(0, Integer::sum)`?",
+      "correcta": "Combina todos los elementos acumulativamente partiendo de 0",
+      "distractores": [
+        "Filtra elementos iguales a 0",
+        "Devuelve el primer elemento del stream",
+        "Convierte el stream a una lista de enteros"
+      ],
+      "explicacion": "`reduce(identidad, acumulador)` combina elementos acumulativamente. Con `Integer::sum` y 0 como identidad, suma todos los enteros del stream.",
+      "fuente": "java_learn (examen, 29)",
+      "verificada": false
+    },
+    {
+      "id": "ex-30",
+      "tema": "streams",
+      "conceptos": ["streams"],
+      "enunciado": "¿Cuándo se deben usar Streams paralelos (`parallelStream()`)?",
+      "correcta": "Con muchos datos, operaciones costosas y sin estado compartido, y midiendo antes y después",
+      "distractores": [
+        "Siempre, son más rápidos",
+        "Cuando queremos el mismo orden de procesamiento que la colección",
+        "Nunca; Java los desaprueba en versiones modernas"
+      ],
+      "explicacion": "Los streams paralelos reparten el trabajo entre hilos, y repartirlo también cuesta. Con pocos datos u operaciones baratas suelen ir más lentos.",
+      "fuente": "java_learn (examen, 30), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-31",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Cuál implementación de `List` permite acceso aleatorio en `O(1)`?",
+      "correcta": "`ArrayList`",
+      "distractores": [
+        "`LinkedList`",
+        "`ArrayDeque`",
+        "`PriorityQueue`"
+      ],
+      "explicacion": "`ArrayList` usa un array interno, así que el acceso por índice es `O(1)`. `LinkedList` requiere recorrer los nodos, lo que es `O(n)`.",
+      "fuente": "java_learn (examen, 31)",
+      "verificada": false
+    },
+    {
+      "id": "ex-32",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Qué garantiza un `Set` en Java?",
+      "correcta": "No permite elementos duplicados",
+      "distractores": [
+        "Mantiene el orden de inserción",
+        "Permite acceso por índice",
+        "Los elementos están ordenados numéricamente"
+      ],
+      "explicacion": "La característica fundamental de un Set es que no permite elementos duplicados. `HashSet` no garantiza orden; `LinkedHashSet` conserva inserción; `TreeSet` ordena.",
+      "fuente": "java_learn (examen, 32)",
+      "verificada": false
+    },
+    {
+      "id": "ex-33",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Qué método de `Map` devuelve el valor asociado a una clave?",
+      "correcta": "`map.get(key)`",
+      "distractores": [
+        "`map.value(key)`",
+        "`map.fetch(key)`",
+        "`map.retrieve(key)`"
+      ],
+      "explicacion": "`Map.get(key)` devuelve el valor asociado a la clave, o `null` si la clave no existe. Para evitar null puedes usar `getOrDefault(key, defaultValue)`.",
+      "fuente": "java_learn (examen, 33)",
+      "verificada": false
+    },
+    {
+      "id": "ex-34",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Cuál es la diferencia entre `HashMap` y `TreeMap`?",
+      "correcta": "`TreeMap` ordena las claves según orden natural; `HashMap` no garantiza orden",
+      "distractores": [
+        "`HashMap` ordena las claves; `TreeMap` no",
+        "Son idénticos en comportamiento",
+        "`TreeMap permite claves nulas; HashMap no`"
+      ],
+      "explicacion": "`TreeMap` mantiene las claves ordenadas (natural o por Comparator), implementando `NavigableMap`. `HashMap` ofrece `O(1)` para operaciones básicas pero no garantiza ningún orden.",
+      "fuente": "java_learn (examen, 34)",
+      "verificada": false
+    },
+    {
+      "id": "ex-35",
+      "tema": "ordenar",
+      "conceptos": ["ordenar"],
+      "enunciado": "¿Qué interfaz debe implementar un objeto para ser usado como elemento en un `TreeSet`?",
+      "correcta": "Comparable",
+      "distractores": [
+        "Serializable",
+        "Cloneable",
+        "Iterable"
+      ],
+      "explicacion": "`TreeSet` necesita comparar elementos para mantenerlos ordenados. Los objetos deben implementar `Comparable<T>` o se debe proporcionar un `Comparator` en el constructor.",
+      "fuente": "java_learn (examen, 35)",
+      "verificada": false
+    },
+    {
+      "id": "ex-36",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Qué devuelve `Map.entrySet()`?",
+      "correcta": "`Set<Map.Entry<K,V>>`",
+      "distractores": [
+        "`Set<K>`",
+        "`Collection<V>`",
+        "`List<Pair<K,V>>`"
+      ],
+      "explicacion": "`entrySet()` devuelve un `Set` de `Map.Entry` donde cada entry contiene la clave (`getKey()`) y el valor (`getValue()`). Es la forma más eficiente de iterar un Map.",
+      "fuente": "java_learn (examen, 36)",
+      "verificada": false
+    },
+    {
+      "id": "ex-37",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Cuál es la complejidad temporal promedio de `HashMap.get(key)`?",
+      "correcta": "`O(1)`",
+      "distractores": [
+        "`O(log n)`",
+        "`O(n)`",
+        "`O(n log n)`"
+      ],
+      "explicacion": "`HashMap` usa hashing para acceso directo a bucket, dando `O(1)` amortizado. En el peor caso (muchas colisiones) puede degradarse a `O(n)`, aunque Java 8+ usa árboles rojo-negro en los buckets.",
+      "fuente": "java_learn (examen, 37)",
+      "verificada": false
+    },
+    {
+      "id": "ex-38",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Cuál operación es más eficiente en `LinkedList` que en `ArrayList`?",
+      "correcta": "Insertar y eliminar al principio",
+      "distractores": [
+        "Acceder a un elemento por su índice",
+        "Buscar un elemento",
+        "Recorrer todos los elementos"
+      ],
+      "explicacion": "`LinkedList` solo cambia dos enlaces, mientras que `ArrayList` desplaza todos los elementos. En el medio hay que recorrer la lista hasta llegar, así que la ventaja se pierde.",
+      "fuente": "java_learn (examen, 38), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-39",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Qué diferencia hay entre `Iterator` y `ListIterator`?",
+      "correcta": "`ListIterator` permite recorrer en ambas direcciones y modificar elementos; `Iterator` solo hacia adelante",
+      "distractores": [
+        "`Iterator` permite recorrer hacia atrás; `ListIterator` solo hacia adelante",
+        "Son exactamente iguales",
+        "`Iterator` funciona con Map; `ListIterator` con List"
+      ],
+      "explicacion": "`ListIterator` extiende `Iterator` añadiendo `hasPrevious()`, `previous()`, `add()`, `set()` y `nextIndex()`. Solo funciona con List, no con Sets ni Maps.",
+      "fuente": "java_learn (examen, 39)",
+      "verificada": false
+    },
+    {
+      "id": "ex-40",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Qué hace `Collections.unmodifiableList(list)` y qué limitación tiene?",
+      "correcta": "Devuelve una vista no modificable de la lista, pero la lista subyacente sigue siendo mutable",
+      "distractores": [
+        "Crea una copia profunda inmutable de la lista",
+        "Convierte la lista a un array inmutable",
+        "Serializa la lista automáticamente"
+      ],
+      "explicacion": "`unmodifiableList()` es un wrapper que lanza `UnsupportedOperationException` en operaciones mutantes. Pero si la lista original se modifica, la vista también refleja los cambios.",
+      "fuente": "java_learn (examen, 40)",
+      "verificada": false
+    },
+    {
+      "id": "ex-41",
+      "tema": "ficheros",
+      "conceptos": ["ficheros"],
+      "enunciado": "¿Qué clase de Java permite leer líneas de texto de un archivo de forma eficiente?",
+      "correcta": "`BufferedReader`",
+      "distractores": [
+        "`FileInputStream`",
+        "`FileReader`",
+        "`DataInputStream`"
+      ],
+      "explicacion": "`BufferedReader` envuelve un reader y proporciona el método `readLine()` para leer líneas completas eficientemente gracias a su buffer interno.",
+      "fuente": "java_learn (examen, 41)",
+      "verificada": false
+    },
+    {
+      "id": "ex-42",
+      "tema": "ficheros",
+      "conceptos": ["ficheros"],
+      "enunciado": "¿Qué interfaz debe implementar una clase para poder serializarse con `ObjectOutputStream`?",
+      "correcta": "Serializable",
+      "distractores": [
+        "Cloneable",
+        "Comparable",
+        "Saveable"
+      ],
+      "explicacion": "`java.io.Serializable` es una interfaz marcadora (sin métodos) que habilita la serialización. Si no se implementa, lanza `NotSerializableException`.",
+      "fuente": "java_learn (examen, 42)",
+      "verificada": false
+    },
+    {
+      "id": "ex-43",
+      "tema": "ficheros",
+      "conceptos": ["ficheros"],
+      "enunciado": "¿Qué keyword indica que un campo de una clase serializable NO debe persistirse?",
+      "correcta": "`transient`",
+      "distractores": [
+        "`final`",
+        "`abstract`",
+        "`volatile`"
+      ],
+      "explicacion": "El modificador `transient` excluye un campo de la serialización. Los campos `static` tampoco se serializan (pertenecen a la clase, no al objeto).",
+      "fuente": "java_learn (examen, 43), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-44",
+      "tema": "ficheros",
+      "conceptos": ["ficheros"],
+      "enunciado": "¿Qué ventaja ofrece `try-with-resources` sobre el bloque `try-finally` tradicional?",
+      "correcta": "Cierra automáticamente los recursos que implementen `AutoCloseable`, aunque se lance una excepción",
+      "distractores": [
+        "Es más rápido",
+        "Permite múltiples bloques catch",
+        "Evita lanzar excepciones"
+      ],
+      "explicacion": "Con `try-with-resources`, el compilador garantiza que `close()` se llame al salir del bloque, incluso si ocurre una excepción, evitando fugas de recursos.",
+      "fuente": "java_learn (examen, 44)",
+      "verificada": false
+    },
+    {
+      "id": "ex-45",
+      "tema": "ficheros",
+      "conceptos": ["ficheros"],
+      "enunciado": "¿Cuál es la diferencia entre `FileInputStream` y `FileReader`?",
+      "correcta": "`FileInputStream` lee bytes; `FileReader` lee caracteres con decodificación de charset",
+      "distractores": [
+        "Son equivalentes, solo tienen distinto nombre",
+        "`FileReader` es más lento",
+        "`FileInputStream` solo funciona con archivos binarios de audio"
+      ],
+      "explicacion": "`FileInputStream` entrega bytes. `FileReader` los convierte en caracteres con un charset: UTF-8 por defecto desde Java 18, o el que indiques.",
+      "fuente": "java_learn (examen, 45), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-46",
+      "tema": "ficheros",
+      "conceptos": ["ficheros"],
+      "enunciado": "¿Qué método de `java.nio.file.Files` lee todo el contenido de un archivo de texto como `List<String>`?",
+      "correcta": "`Files.readAllLines(path)`",
+      "distractores": [
+        "`Files.readString(path)`",
+        "`Files.readAllBytes(path)`",
+        "`Files.newBufferedReader(path)`"
+      ],
+      "explicacion": "`Files.readAllLines(Path, Charset)` devuelve una `List<String>` con todas las líneas. Para archivos muy grandes es preferible `Files.lines()` (Stream lazy).",
+      "fuente": "java_learn (examen, 46), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-47",
+      "tema": "ficheros",
+      "conceptos": ["ficheros"],
+      "enunciado": "¿Qué clase de NIO.2 representa una ruta de archivo o directorio?",
+      "correcta": "Path",
+      "distractores": [
+        "File",
+        "URI",
+        "`FileDescriptor`"
+      ],
+      "explicacion": "`java.nio.file.Path` es la abstracción moderna de ruta en NIO.2. Se obtiene con `Paths.get(\"ruta\")` o `Path.of(\"ruta\")` (Java 11+). `java.io.File` es la API antigua.",
+      "fuente": "java_learn (examen, 47)",
+      "verificada": false
+    },
+    {
+      "id": "ex-48",
+      "tema": "ficheros",
+      "conceptos": ["ficheros"],
+      "enunciado": "¿Qué hace `Files.walk(path)`?",
+      "correcta": "Devuelve un `Stream<Path>` recorriendo el árbol de directorios en profundidad",
+      "distractores": [
+        "Solo lista los archivos del directorio raíz sin recursar",
+        "Mueve todos los archivos al directorio raíz",
+        "Elimina recursivamente el directorio"
+      ],
+      "explicacion": "`Files.walk(path)` genera un `Stream<Path>` lazy que recorre el árbol en profundidad. Puedes filtrar con `.filter(Files::isRegularFile)` etc.",
+      "fuente": "java_learn (examen, 48)",
+      "verificada": false
+    },
+    {
+      "id": "ex-49",
+      "tema": "ficheros",
+      "conceptos": ["ficheros"],
+      "enunciado": "¿Qué es el `serialVersionUID` en una clase serializable y por qué es importante?",
+      "correcta": "Un identificador de versión que Java usa para verificar compatibilidad al deserializar",
+      "distractores": [
+        "Un identificador de instancia generado en tiempo de ejecución",
+        "El número de campos serializables de la clase",
+        "Un checksum de los datos serializados"
+      ],
+      "explicacion": "Si la estructura de la clase cambia entre serialización y deserialización, Java compara el `serialVersionUID` para decidir si son compatibles. Si no coincide, lanza `InvalidClassException`.",
+      "fuente": "java_learn (examen, 49)",
+      "verificada": false
+    },
+    {
+      "id": "ex-50",
+      "tema": "ficheros",
+      "conceptos": ["ficheros"],
+      "enunciado": "¿Cuál clase de NIO permite operaciones de escritura/lectura en canales con buffers para máximo rendimiento?",
+      "correcta": "`FileChannel`",
+      "distractores": [
+        "`FileWriter`",
+        "`PrintWriter`",
+        "`DataStream`"
+      ],
+      "explicacion": "`FileChannel` de NIO permite operaciones de E/S con `ByteBuffer`, soporta memory-mapped files y operaciones de canal a canal, siendo la opción más eficiente para I/O intensivo.",
+      "fuente": "java_learn (examen, 50)",
+      "verificada": false
+    },
+    {
+      "id": "ex-51",
+      "tema": "interfaces",
+      "conceptos": ["interfaces"],
+      "enunciado": "¿Qué diferencia clave existe entre una interfaz y una clase abstracta en Java?",
+      "correcta": "Una clase puede implementar múltiples interfaces, pero solo heredar de una clase",
+      "distractores": [
+        "Las interfaces pueden tener constructores; las abstractas no",
+        "Las clases abstractas no pueden tener métodos",
+        "Las interfaces no permiten métodos default"
+      ],
+      "explicacion": "Una clase puede implementar múltiples interfaces (herencia múltiple de contratos) pero solo extender una clase. Desde Java 8 las interfaces también pueden tener métodos `default` y `static`.",
+      "fuente": "java_learn (examen, 51)",
+      "verificada": false
+    },
+    {
+      "id": "ex-52",
+      "tema": "lambdas",
+      "conceptos": ["lambdas"],
+      "enunciado": "¿Qué es una interfaz funcional en Java?",
+      "correcta": "Una interfaz con exactamente un método abstracto (SAM)",
+      "distractores": [
+        "Una interfaz que extiende `Function<T,R>`",
+        "Una interfaz que solo tiene métodos default",
+        "Una interfaz anotada con `@Functional`"
+      ],
+      "explicacion": "Una interfaz funcional tiene exactamente un método abstracto (Single Abstract Method). Se pueden usar como objetivo de lambdas y referencias a métodos. La anotación `@FunctionalInterface` valida esto en compilación.",
+      "fuente": "java_learn (examen, 52)",
+      "verificada": false
+    },
+    {
+      "id": "ex-54",
+      "tema": "interfaces",
+      "conceptos": ["interfaces"],
+      "enunciado": "¿Para qué sirve un método `default` en una interfaz (Java 8+)?",
+      "correcta": "Para hacer el método opcional de implementar, con una implementación de reserva",
+      "distractores": [
+        "Para declarar un método como privado",
+        "Para indicar que el método no puede sobreescribirse",
+        "Para hacer la interfaz abstracta"
+      ],
+      "explicacion": "Los métodos `default` tienen cuerpo en la interfaz y las clases implementadoras los heredan automáticamente. Se introdujeron en Java 8 para añadir funcionalidad a interfaces existentes sin romper el código que las implementa.",
+      "fuente": "java_learn (examen, 54)",
+      "verificada": false
+    },
+    {
+      "id": "ex-55",
+      "tema": "ordenar",
+      "conceptos": ["ordenar"],
+      "enunciado": "¿Qué debe devolver `compareTo(T other)` de `Comparable` cuando `this` es menor que `other`?",
+      "correcta": "Un número negativo",
+      "distractores": [
+        "true",
+        "false",
+        "0"
+      ],
+      "explicacion": "`compareTo` devuelve: negativo si `this < other`, 0 si son iguales, positivo si `this > other`. Esta convención la usan `TreeSet`, `TreeMap`, `Collections.sort()`, etc.",
+      "fuente": "java_learn (examen, 55)",
+      "verificada": false
+    },
+    {
+      "id": "ex-56",
+      "tema": "ordenar",
+      "conceptos": ["ordenar"],
+      "enunciado": "¿Cuál es la diferencia entre `Comparable` y `Comparator`?",
+      "correcta": "`Comparable` define el orden natural dentro de la clase; `Comparator` define un orden externo alternativo",
+      "distractores": [
+        "`Comparable` es externo a la clase; `Comparator` está dentro de ella",
+        "Son idénticos",
+        "`Comparator` solo funciona con primitivos"
+      ],
+      "explicacion": "`Comparable` lo implementa la propia clase (orden natural). `Comparator` es un objeto externo que define un criterio de comparación alternativo. Puedes tener múltiples `Comparator` para la misma clase.",
+      "fuente": "java_learn (examen, 56)",
+      "verificada": false
+    },
+    {
+      "id": "ex-57",
+      "tema": "interfaces",
+      "conceptos": ["interfaces"],
+      "enunciado": "¿Puede una interfaz tener atributos en Java?",
+      "correcta": "Sí, pero implícitamente son `public static final` (constantes)",
+      "distractores": [
+        "No, las interfaces no pueden tener atributos",
+        "Sí, y pueden ser privados o protegidos",
+        "Solo puede tener atributos `static`"
+      ],
+      "explicacion": "Los atributos de una interfaz son automáticamente `public static final` (constantes de clase). No puede haber atributos de instancia en interfaces.",
+      "fuente": "java_learn (examen, 57)",
+      "verificada": false
+    },
+    {
+      "id": "ex-58",
+      "tema": "interfaces",
+      "conceptos": ["interfaces"],
+      "enunciado": "¿Cómo se resuelve el conflicto cuando una clase implementa dos interfaces que tienen el mismo método `default`?",
+      "correcta": "La clase debe sobreescribir el método para resolver la ambigüedad",
+      "distractores": [
+        "Java elige la primera interfaz declarada",
+        "Lanza un error en tiempo de ejecución",
+        "Java elige el método de la interfaz más específica automáticamente"
+      ],
+      "explicacion": "El compilador obliga a que la clase sobreescriba el método conflictivo. Dentro de la sobreescritura puedes llamar explícitamente a una versión con `InterfazA.super.metodo()`.",
+      "fuente": "java_learn (examen, 58)",
+      "verificada": false
+    },
+    {
+      "id": "ex-59",
+      "tema": "ordenar",
+      "conceptos": ["ordenar"],
+      "enunciado": "¿Qué hace `Comparator.comparing(Persona::getNombre).thenComparing(Persona::getEdad)`?",
+      "correcta": "Compara por nombre y, en caso de empate, por edad",
+      "distractores": [
+        "Compara solo por nombre",
+        "Compara solo por edad si los nombres son distintos",
+        "Lanza excepción si los nombres son iguales"
+      ],
+      "explicacion": "`comparing()` crea el comparador por nombre. `thenComparing()` encadena un criterio secundario. Si los nombres son iguales, decide por edad. Este patrón de chaining es común en Java 8+.",
+      "fuente": "java_learn (examen, 59)",
+      "verificada": false
+    },
+    {
+      "id": "ex-60",
+      "tema": "lambdas",
+      "conceptos": ["lambdas"],
+      "enunciado": "¿Cuál interfaz funcional representa una operación que recibe dos argumentos del mismo tipo y devuelve el mismo tipo?",
+      "correcta": "`BinaryOperator<T>`",
+      "distractores": [
+        "`UnaryOperator<T>`",
+        "`BiPredicate<T,T>`",
+        "`BiConsumer<T,T>`"
+      ],
+      "explicacion": "`BinaryOperator<T>` extiende `BiFunction<T,T,T>` y representa operaciones como `Integer::sum`. Es la forma semánticamente correcta para operaciones binarias homogéneas.",
+      "fuente": "java_learn (examen, 60), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-61",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "¿Qué símbolo de visibilidad en UML representa un atributo privado?",
+      "correcta": "`-`",
+      "distractores": [
+        "`+`",
+        "`#`",
+        "`~`"
+      ],
+      "explicacion": "En UML: `-` = private, `+` = public, `#` = protected, `~` = package (o default). Estos prefijos aparecen antes del nombre del atributo o método.",
+      "fuente": "java_learn (examen, 61)",
+      "verificada": false
+    },
+    {
+      "id": "ex-62",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "¿Qué tipo de relación UML representa \"Empresa contiene Empleados, y si la Empresa desaparece, los Empleados también\"?",
+      "correcta": "Composición",
+      "distractores": [
+        "Asociación",
+        "Agregación",
+        "Dependencia"
+      ],
+      "explicacion": "Composición (◆ relleno) es la relación parte-todo donde la parte no puede existir sin el todo. Si el todo se destruye, sus partes también. Agregación (◇ vacío) es más débil: las partes pueden sobrevivir.",
+      "fuente": "java_learn (examen, 62)",
+      "verificada": false
+    },
+    {
+      "id": "ex-63",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "¿Cómo se representa la herencia (generalización) en un diagrama de clases UML?",
+      "correcta": "Línea continua con flecha abierta (triangular) hacia la superclase",
+      "distractores": [
+        "Línea continua con flecha rellena",
+        "Línea discontinua con flecha abierta",
+        "Línea continua con rombo"
+      ],
+      "explicacion": "La herencia en UML se dibuja con una línea continua y una flecha con punta triangular hueca apuntando hacia la superclase. La línea discontinua con flecha abierta representa realización (interfaz).",
+      "fuente": "java_learn (examen, 63)",
+      "verificada": false
+    },
+    {
+      "id": "ex-64",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "¿Qué significa la multiplicidad `0..*` en una relación UML?",
+      "correcta": "Cero o más (cualquier cantidad)",
+      "distractores": [
+        "Exactamente cero o uno",
+        "Entre cero y dos",
+        "Al menos uno"
+      ],
+      "explicacion": "`0..*` indica \"cero o más\". Es equivalente a escribir `*`. `0..1` sería \"cero o uno\", `1..*` sería \"uno o más\", `1` sería \"exactamente uno\".",
+      "fuente": "java_learn (examen, 64)",
+      "verificada": false
+    },
+    {
+      "id": "ex-65",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "¿Cuál es la diferencia entre una Asociación y una Dependencia en UML?",
+      "correcta": "Asociación es estructural (una clase tiene referencia a la otra); Dependencia es más débil (usa la otra, ej: como parámetro)",
+      "distractores": [
+        "Son sinónimos",
+        "Dependencia es más fuerte que Asociación",
+        "Asociación es solo para colecciones"
+      ],
+      "explicacion": "Asociación implica una referencia persistente entre objetos (atributo). Dependencia (línea discontinua →) es transitoria: una clase usa otra en un método (parámetro, variable local) sin mantener referencia.",
+      "fuente": "java_learn (examen, 65)",
+      "verificada": false
+    },
+    {
+      "id": "ex-66",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "¿Cómo se indica una clase abstracta en un diagrama de clases UML?",
+      "correcta": "Con el nombre en cursiva o con la propiedad `{abstract}`",
+      "distractores": [
+        "Con líneas discontinuas alrededor",
+        "Con una flecha especial",
+        "Con el símbolo `<< >>`"
+      ],
+      "explicacion": "La cursiva es la forma habitual. A mano, donde la cursiva no se distingue, se usa `{abstract}`.",
+      "fuente": "java_learn (examen, 66), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-67",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "¿Qué indica el estereotipo `«interface»` en UML?",
+      "correcta": "Que el elemento es una interfaz (contrato sin implementación)",
+      "distractores": [
+        "Que la clase es abstracta",
+        "Que la clase usa herencia múltiple",
+        "Que la clase tiene métodos estáticos"
+      ],
+      "explicacion": "El estereotipo `«interface»` sobre un clasificador UML indica que se trata de una interfaz: un contrato de operaciones sin implementación propia. La relación de implementación se dibuja con línea discontinua y flecha triangular.",
+      "fuente": "java_learn (examen, 67)",
+      "verificada": false
+    },
+    {
+      "id": "ex-68",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "En UML, ¿qué información puede aparecer en una línea de relación entre dos clases?",
+      "correcta": "Nombre de la relación, multiplicidades, nombre de rol en cada extremo y navegabilidad",
+      "distractores": [
+        "Solo el nombre de la relación",
+        "Solo la multiplicidad en cada extremo",
+        "Solo la dirección de la flecha"
+      ],
+      "explicacion": "Una relación UML puede tener: nombre de la asociación, multiplicidades en ambos extremos, nombres de rol (a veces), y flechas de navegabilidad que indican qué clase puede navegar a la otra.",
+      "fuente": "java_learn (examen, 68)",
+      "verificada": false
+    },
+    {
+      "id": "ex-69",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "¿Cuál relación UML modelaría correctamente que un `Pedido` contiene varios `ItemPedido`, y cada `ItemPedido` referencia un `Producto`?",
+      "correcta": "Pedido —Composición→ `ItemPedido` —Asociación→ Producto",
+      "distractores": [
+        "Pedido —Asociación→ `ItemPedido` —Asociación→ Producto",
+        "Pedido —Agregación→ `ItemPedido` —Herencia→ Producto",
+        "Pedido —Dependencia→ `ItemPedido` —Composición→ Producto"
+      ],
+      "explicacion": "Un `ItemPedido` no existe sin el Pedido que lo contiene → Composición (◆). El Producto es independiente y solo es referenciado por `ItemPedido` → Asociación simple.",
+      "fuente": "java_learn (examen, 69)",
+      "verificada": false
+    },
+    {
+      "id": "ex-70",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "¿Qué diagrama UML muestra cómo fluyen los datos y las llamadas entre objetos en tiempo de ejecución?",
+      "correcta": "Diagrama de secuencia",
+      "distractores": [
+        "Diagrama de clases",
+        "Diagrama de componentes",
+        "Diagrama de despliegue"
+      ],
+      "explicacion": "El diagrama de secuencia muestra la interacción entre objetos a lo largo del tiempo: quién llama a quién, en qué orden, y los mensajes que se intercambian. Es útil para modelar casos de uso.",
+      "fuente": "java_learn (examen, 70)",
+      "verificada": false
+    },
+    {
+      "id": "ex-71",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Qué clase representa la ventana principal de una aplicación Swing?",
+      "correcta": "JFrame",
+      "distractores": [
+        "JWindow",
+        "JDialog",
+        "JPanel"
+      ],
+      "explicacion": "`JFrame` es el contenedor de nivel superior que proporciona la ventana principal con barra de título, botones de sistema y borde. `JPanel` es un contenedor genérico sin decoración de ventana.",
+      "fuente": "java_learn (examen, 71)",
+      "verificada": false
+    },
+    {
+      "id": "ex-72",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Qué método hace visible un `JFrame` ya configurado?",
+      "correcta": "`frame.setVisible(true)`",
+      "distractores": [
+        "`frame.show()`",
+        "`frame.open()`",
+        "`frame.display()`"
+      ],
+      "explicacion": "`setVisible(true)` hace visible el frame. `pack()` antes ajusta el tamaño al contenido. Antiguamente existía `show()` pero está deprecated.",
+      "fuente": "java_learn (examen, 72)",
+      "verificada": false
+    },
+    {
+      "id": "ex-73",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Cuál es el layout manager por defecto de un `JPanel`?",
+      "correcta": "`FlowLayout`",
+      "distractores": [
+        "`BorderLayout`",
+        "`GridLayout`",
+        "`BoxLayout`"
+      ],
+      "explicacion": "Un `JPanel` usa `FlowLayout` por defecto, que coloca los componentes en fila de izquierda a derecha, pasando a la siguiente fila cuando se llena. `JFrame`'s content pane usa `BorderLayout`.",
+      "fuente": "java_learn (examen, 73)",
+      "verificada": false
+    },
+    {
+      "id": "ex-74",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Qué interfaz debe implementarse para responder a clics de botón en Swing?",
+      "correcta": "`ActionListener`",
+      "distractores": [
+        "`MouseListener`",
+        "`KeyListener`",
+        "`ClickListener`"
+      ],
+      "explicacion": "`ActionListener` con su método `actionPerformed(ActionEvent e)` es la interfaz estándar para responder a acciones de botón, menú y teclas Enter en campos de texto.",
+      "fuente": "java_learn (examen, 74)",
+      "verificada": false
+    },
+    {
+      "id": "ex-75",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Por qué se usa `SwingUtilities.invokeLater(Runnable)`?",
+      "correcta": "Para garantizar que el código de UI se ejecute en el Event Dispatch Thread (EDT)",
+      "distractores": [
+        "Para ejecutar código en un hilo secundario separado del EDT",
+        "Para retrasar la ejecución 1 segundo",
+        "Para cancelar operaciones de swing anteriores"
+      ],
+      "explicacion": "Swing NO es thread-safe. Toda actualización de la UI debe hacerse en el EDT. `invokeLater()` encola el `Runnable` para ejecutarse en el EDT, evitando condiciones de carrera.",
+      "fuente": "java_learn (examen, 75)",
+      "verificada": false
+    },
+    {
+      "id": "ex-76",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Qué layout divide el contenedor en 5 zonas: NORTH, SOUTH, EAST, WEST y CENTER?",
+      "correcta": "`BorderLayout`",
+      "distractores": [
+        "`FlowLayout`",
+        "`GridLayout`",
+        "`CardLayout`"
+      ],
+      "explicacion": "`BorderLayout` organiza el espacio en 5 regiones. CENTER ocupa el espacio restante. Es el layout por defecto del content pane de `JFrame`.",
+      "fuente": "java_learn (examen, 76)",
+      "verificada": false
+    },
+    {
+      "id": "ex-77",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Cómo se añade un `JButton` al panel de contenido de un `JFrame`?",
+      "correcta": "`frame.add(button)`",
+      "distractores": [
+        "`frame.insert(button)`",
+        "`frame.setContent(button)`",
+        "`button.addTo(frame)`"
+      ],
+      "explicacion": "Desde Java 5, `frame.add()` equivale a `frame.getContentPane().add()`.",
+      "fuente": "java_learn (examen, 77), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-78",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Qué clase de Swing permite mostrar una tabla de datos con filas y columnas?",
+      "correcta": "JTable",
+      "distractores": [
+        "JList",
+        "JTree",
+        "JGrid"
+      ],
+      "explicacion": "`JTable` muestra datos tabulares. Se alimenta con un `TableModel` (típicamente `DefaultTableModel`). Para funcionar correctamente se suele envolver en un `JScrollPane`.",
+      "fuente": "java_learn (examen, 78)",
+      "verificada": false
+    },
+    {
+      "id": "ex-79",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Qué hace `frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)`?",
+      "correcta": "Termina la aplicación (JVM) cuando el usuario cierra la ventana",
+      "distractores": [
+        "Minimiza la ventana al cerrarla",
+        "Oculta la ventana pero mantiene la JVM corriendo",
+        "Lanza un evento de cierre que debe gestionarse manualmente"
+      ],
+      "explicacion": "`EXIT_ON_CLOSE` llama a `System.exit(0)` al cerrar la ventana, terminando la JVM. Otras opciones: `HIDE_ON_CLOSE`, `DISPOSE_ON_CLOSE`, `DO_NOTHING_ON_CLOSE`.",
+      "fuente": "java_learn (examen, 79)",
+      "verificada": false
+    },
+    {
+      "id": "ex-80",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Cuál es la forma correcta de actualizar la UI de Swing desde un hilo de fondo (`SwingWorker`)?",
+      "correcta": "Sobreescribir `done()` o `process()` de `SwingWorker` para actualizar la UI en el EDT",
+      "distractores": [
+        "Llamar a los métodos de UI directamente desde el hilo de fondo",
+        "Usar `Thread.sleep()` y luego actualizar la UI",
+        "Usar un Timer con delay 0"
+      ],
+      "explicacion": "`SwingWorker.done()` y `process()` se ejecutan automáticamente en el EDT. La tarea pesada va en `doInBackground()` (hilo de fondo). Nunca actualices la UI desde un hilo que no sea el EDT.",
+      "fuente": "java_learn (examen, 80)",
+      "verificada": false
+    },
+    {
+      "id": "ex-81",
+      "tema": "excepciones",
+      "conceptos": ["excepciones"],
+      "enunciado": "¿Cuál es la clase raíz de todas las excepciones en Java?",
+      "correcta": "Throwable",
+      "distractores": [
+        "Error",
+        "Exception",
+        "`RuntimeException`"
+      ],
+      "explicacion": "`Throwable` es la superclase de toda la jerarquía. Se divide en `Error` (problemas graves del sistema) y `Exception` (situaciones recuperables). `RuntimeException` extiende `Exception`.",
+      "fuente": "java_learn (examen, 81)",
+      "verificada": false
+    },
+    {
+      "id": "ex-82",
+      "tema": "excepciones",
+      "conceptos": ["excepciones"],
+      "enunciado": "¿Cuál de estas es una excepción \"unchecked\" (no verificada)?",
+      "correcta": "`NullPointerException`",
+      "distractores": [
+        "IOException",
+        "SQLException",
+        "`FileNotFoundException`"
+      ],
+      "explicacion": "`NullPointerException` extiende `RuntimeException`, que son unchecked (no hace falta declararlas con `throws`). `IOException`, `SQLException` y `FileNotFoundException` son checked.",
+      "fuente": "java_learn (examen, 82)",
+      "verificada": false
+    },
+    {
+      "id": "ex-83",
+      "tema": "excepciones",
+      "conceptos": ["excepciones"],
+      "enunciado": "¿Qué garantiza el bloque `finally` en un try-catch-finally?",
+      "correcta": "Siempre se ejecuta, haya o no excepción (salvo `System.exit()`)",
+      "distractores": [
+        "Se ejecuta solo si no hay excepción",
+        "Se ejecuta solo si hay una excepción",
+        "Se ejecuta después de que el programa termina"
+      ],
+      "explicacion": "`finally` siempre se ejecuta tras el bloque `try` (y el `catch` si aplica), sin importar si hubo o no excepción. La única excepción a esto es una llamada a `System.exit()` o un fallo de la JVM.",
+      "fuente": "java_learn (examen, 83)",
+      "verificada": false
+    },
+    {
+      "id": "ex-84",
+      "tema": "excepciones",
+      "conceptos": ["excepciones"],
+      "enunciado": "¿Cuál es la diferencia entre `throw` y `throws` en Java?",
+      "correcta": "`throw` lanza una excepción; `throws` declara que un método puede lanzar una excepción",
+      "distractores": [
+        "Son sinónimos",
+        "`throws` lanza la excepción; `throw` la declara",
+        "`throw` se usa en interfaces; `throws` en clases"
+      ],
+      "explicacion": "`throw` es la instrucción para lanzar una excepción: `throw new MiException()`. `throws` es parte de la firma del método para declarar excepciones checked que puede propagar: `void leer() throws IOException`.",
+      "fuente": "java_learn (examen, 84)",
+      "verificada": false
+    },
+    {
+      "id": "ex-85",
+      "tema": "excepciones",
+      "conceptos": ["excepciones"],
+      "enunciado": "¿Cómo se crea una excepción personalizada checked en Java?",
+      "correcta": "`class MiEx extends Exception`",
+      "distractores": [
+        "`class MiEx extends RuntimeException`",
+        "`class MiEx implements Exception`",
+        "`class MiEx extends Throwable implements Checked`"
+      ],
+      "explicacion": "Para crear una checked exception se extiende `Exception` (o alguna subclase que no sea `RuntimeException`). Para unchecked se extiende `RuntimeException`.",
+      "fuente": "java_learn (examen, 85)",
+      "verificada": false
+    },
+    {
+      "id": "ex-86",
+      "tema": "excepciones",
+      "conceptos": ["excepciones"],
+      "enunciado": "¿Qué imprime este código?\n\n```java\ntry {\n    int x = 1 / 0;\n} catch (ArithmeticException e) {\n    System.out.print(\"A\");\n} finally {\n    System.out.print(\"B\");\n}\n```",
+      "correcta": "AB",
+      "distractores": [
+        "A",
+        "B",
+        "Error en tiempo de ejecución sin salida"
+      ],
+      "explicacion": "`1/0` lanza `ArithmeticException`, que es capturada por el catch → imprime \"A\". Luego siempre se ejecuta el finally → imprime \"B\". Resultado: \"AB\".",
+      "fuente": "java_learn (examen, 86), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-87",
+      "tema": "excepciones",
+      "conceptos": ["excepciones"],
+      "enunciado": "¿Qué es una excepción encadenada (chained exception)?",
+      "correcta": "Una excepción que tiene como causa otra excepción, preservando el stack trace original",
+      "distractores": [
+        "Una excepción que lanza otra excepción dentro de su catch",
+        "Una lista de excepciones lanzadas en secuencia",
+        "Dos `catch` encadenados con `|`"
+      ],
+      "explicacion": "Con `new MiException(\"msg\", causaOriginal)` o `setCause()` se preserva la excepción raíz. Útil para traducir excepciones de bajo nivel a de dominio sin perder información de depuración.",
+      "fuente": "java_learn (examen, 87)",
+      "verificada": false
+    },
+    {
+      "id": "ex-88",
+      "tema": "excepciones",
+      "conceptos": ["excepciones"],
+      "enunciado": "¿En qué orden deben colocarse los bloques `catch` cuando se capturan excepciones en jerarquía?",
+      "correcta": "De más específica a más general",
+      "distractores": [
+        "De más general a más específica",
+        "El orden no importa",
+        "Las más frecuentes primero"
+      ],
+      "explicacion": "Siempre de más específica a más general. Si pones `catch(Exception e)` primero, absorbe todo y los catch más específicos nunca se alcanzan, causando un error de compilación.",
+      "fuente": "java_learn (examen, 88)",
+      "verificada": false
+    },
+    {
+      "id": "ex-89",
+      "tema": "excepciones",
+      "conceptos": ["excepciones"],
+      "enunciado": "¿Qué permite el multi-catch `catch (IOException | SQLException e)` en Java 7+?",
+      "correcta": "Capturar cualquiera de los dos tipos en un solo bloque con una variable",
+      "distractores": [
+        "Capturar solo subclases comunes de ambas",
+        "Lanzar ambas excepciones simultáneamente",
+        "Capturar excepciones que extiendan ambas interfaces"
+      ],
+      "explicacion": "El multi-catch permite manejar varias excepciones sin relación de herencia en un solo bloque, evitando código duplicado. La variable `e` es implícitamente `final`.",
+      "fuente": "java_learn (examen, 89)",
+      "verificada": false
+    },
+    {
+      "id": "ex-90",
+      "tema": "excepciones",
+      "conceptos": ["excepciones"],
+      "enunciado": "¿Qué ocurre si se lanza una excepción dentro del bloque `finally`?",
+      "correcta": "La excepción del finally reemplaza cualquier excepción pendiente del try/catch",
+      "distractores": [
+        "Se ignora la excepción del finally",
+        "Java las lanza en secuencia",
+        "El programa continúa normalmente"
+      ],
+      "explicacion": "Si `finally` lanza una excepción, reemplaza la excepción original del `try` o `catch`, que se pierde. Esto es una trampa clásica. Java 7+ con try-with-resources maneja esto mejor mediante supressed exceptions.",
+      "fuente": "java_learn (examen, 90)",
+      "verificada": false
+    },
+    {
+      "id": "ex-91",
+      "tema": "lenguaje",
+      "conceptos": ["lenguaje"],
+      "enunciado": "¿Qué significa declarar un método como `static` en Java?",
+      "correcta": "El método pertenece a la clase, no a las instancias, y se llama sin crear objetos",
+      "distractores": [
+        "El método no puede ser sobreescrito",
+        "El método es más rápido que uno de instancia",
+        "El método tiene acceso a todos los atributos privados"
+      ],
+      "explicacion": "Los métodos `static` pertenecen a la clase (no a objetos individuales). Se invocan con `NombreClase.metodo()`. No pueden acceder directamente a atributos/métodos de instancia.",
+      "fuente": "java_learn (examen, 91)",
+      "verificada": false
+    },
+    {
+      "id": "ex-92",
+      "tema": "lenguaje",
+      "conceptos": ["lenguaje"],
+      "enunciado": "¿Qué efecto tiene declarar una clase como `final`?",
+      "correcta": "No puede ser heredada por ninguna subclase",
+      "distractores": [
+        "No puede tener campos",
+        "No puede instanciarse",
+        "Sus métodos no pueden ser sobreescritos, pero puede heredarse"
+      ],
+      "explicacion": "Una clase `final` no puede ser extendida (no puede tener subclases). Ejemplos de la API Java: `String`, `Integer`, `Math`. Si solo quieres impedir sobreescritura de métodos, usa `final` en los métodos.",
+      "fuente": "java_learn (examen, 92)",
+      "verificada": false
+    },
+    {
+      "id": "ex-93",
+      "tema": "lenguaje",
+      "conceptos": ["lenguaje"],
+      "enunciado": "¿Cuál es la declaración correcta de un `enum` en Java?",
+      "correcta": "`enum Color { ROJO, VERDE, AZUL }`",
+      "distractores": [
+        "`enum Color = { ROJO, VERDE, AZUL }`",
+        "`Enum Color { ROJO, VERDE, AZUL }`",
+        "`color enum { ROJO, VERDE, AZUL }`"
+      ],
+      "explicacion": "La sintaxis es `enum Nombre { CONSTANTE1, CONSTANTE2 }`. Las constantes son `public static final` y el tipo extiende `java.lang.Enum`.",
+      "fuente": "java_learn (examen, 93), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-94",
+      "tema": "lenguaje",
+      "conceptos": ["lenguaje"],
+      "enunciado": "¿Cuál es la firma correcta de un método Java con varargs?",
+      "correcta": "`void metodo(int... nums)`",
+      "distractores": [
+        "`void metodo(int[] nums...)`",
+        "`void metodo(...int nums)`",
+        "`void metodo(vararg int nums)`"
+      ],
+      "explicacion": "Los varargs se declaran con `tipo... nombre`. Son el último parámetro y el método los recibe como un array. Se pueden llamar con 0, 1 o más argumentos del tipo indicado.",
+      "fuente": "java_learn (examen, 94)",
+      "verificada": false
+    },
+    {
+      "id": "ex-95",
+      "tema": "lenguaje",
+      "conceptos": ["lenguaje"],
+      "enunciado": "¿Cuál es la diferencia entre `String` y `StringBuilder` en Java?",
+      "correcta": "`String` es inmutable; `StringBuilder` es mutable y más eficiente para concatenaciones repetidas",
+      "distractores": [
+        "`String` es mutable; `StringBuilder` es inmutable",
+        "Ambos son inmutables",
+        "`StringBuilder` es thread-safe; `String` no"
+      ],
+      "explicacion": "`String` es inmutable: cada concatenación crea un objeto nuevo. `StringBuilder` usa un buffer mutable, así que concatenaciones en bucle son mucho más eficientes. `StringBuffer` es la versión thread-safe.",
+      "fuente": "java_learn (examen, 95)",
+      "verificada": false
+    },
+    {
+      "id": "ex-96",
+      "tema": "lenguaje",
+      "conceptos": ["lenguaje"],
+      "enunciado": "¿Qué diferencia hay entre `==` y `.equals()` al comparar objetos `String`?",
+      "correcta": "`==` compara referencias de memoria; `.equals()` compara el contenido del texto",
+      "distractores": [
+        "Son equivalentes para String",
+        "`==` compara contenido; `.equals()` compara referencias",
+        "`.equals()` lanza excepción si alguno es null"
+      ],
+      "explicacion": "`==` en objetos compara si son el mismo objeto en memoria (misma referencia). `.equals()` compara el contenido. Dos `String` con el mismo texto pueden ser objetos distintos, así que `==` devuelve false.",
+      "fuente": "java_learn (examen, 96)",
+      "verificada": false
+    },
+    {
+      "id": "ex-97",
+      "tema": "lenguaje",
+      "conceptos": ["lenguaje"],
+      "enunciado": "¿Qué hace el operador ternario `condicion ? a : b`?",
+      "correcta": "Devuelve `a` si la condición es verdadera, `b` si es falsa",
+      "distractores": [
+        "Ejecuta `a` y `b` en paralelo",
+        "Asigna `a` a condicion y devuelve b",
+        "Solo funciona con tipos primitivos"
+      ],
+      "explicacion": "El operador ternario es un condicional en línea: evalúa la condición y devuelve el valor correspondiente. Es equivalente a un `if-else` pero en expresión.",
+      "fuente": "java_learn (examen, 97)",
+      "verificada": false
+    },
+    {
+      "id": "ex-98",
+      "tema": "lenguaje",
+      "conceptos": ["lenguaje"],
+      "enunciado": "¿Qué es el autoboxing en Java?",
+      "correcta": "Conversión automática entre un primitivo y su clase wrapper (ej: int ↔ Integer)",
+      "distractores": [
+        "Conversión automática entre tipos primitivos",
+        "Creación automática de getters y setters",
+        "Serialización automática de objetos"
+      ],
+      "explicacion": "Autoboxing convierte automáticamente `int` → `Integer` (boxing) o `Integer` → `int` (unboxing). Facilita usar primitivos en colecciones, pero puede causar `NullPointerException` o impacto de rendimiento si se abusa.",
+      "fuente": "java_learn (examen, 98)",
+      "verificada": false
+    },
+    {
+      "id": "ex-99",
+      "tema": "lenguaje",
+      "conceptos": ["lenguaje"],
+      "enunciado": "¿Cuál es el resultado de `\"Java\".substring(1, 3)`?",
+      "correcta": "\"av\"",
+      "distractores": [
+        "`\"Jav\"`",
+        "`\"ava\"`",
+        "`\"va\"`"
+      ],
+      "explicacion": "`substring(inicio, fin)` incluye el inicio y excluye el fin. Con J=0, a=1, v=2, a=3, entran las posiciones 1 y 2: `\"av\"`.",
+      "fuente": "java_learn (examen, 99), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-102",
+      "tema": "java-moderno",
+      "conceptos": ["java-moderno"],
+      "enunciado": "¿Qué ventaja ofrece `var` (Java 10+) en la declaración de variables locales?",
+      "correcta": "Permite inferencia de tipo local; el tipo se infiere del inicializador",
+      "distractores": [
+        "Hace la variable dinámica como en JavaScript",
+        "Crea una variable global",
+        "La variable puede cambiar de tipo en tiempo de ejecución"
+      ],
+      "explicacion": "`var` es inferencia de tipo local: `var lista = new ArrayList<String>()` es equivalente a `ArrayList<String> lista = ...`. El tipo es estático y se infiere en compilación. No es como `var` de JavaScript.",
+      "fuente": "java_learn (examen, 102)",
+      "verificada": false
+    },
+    {
+      "id": "ex-103",
+      "tema": "java-moderno",
+      "conceptos": ["java-moderno"],
+      "enunciado": "¿Para qué sirven las `sealed classes` en Java (Java 17+)?",
+      "correcta": "Para restringir qué clases pueden extender o implementar una clase/interfaz",
+      "distractores": [
+        "Para hacer que una clase no pueda instanciarse",
+        "Para encriptar el bytecode de la clase",
+        "Para marcar una clase como thread-safe"
+      ],
+      "explicacion": "`sealed class Forma permits Circulo, Rectangulo` limita la jerarquía a los tipos declarados en `permits`. Esto habilita un modelado de dominio cerrado y mejor soporte de pattern matching.",
+      "fuente": "java_learn (examen, 103)",
+      "verificada": false
+    },
+    {
+      "id": "ex-104",
+      "tema": "java-moderno",
+      "conceptos": ["java-moderno"],
+      "enunciado": "¿Qué hace esta condición?\n\n```java\nif (obj instanceof String s) { ... }\n```",
+      "correcta": "Verifica el tipo y automáticamente declara y castea `s` si es cierto",
+      "distractores": [
+        "Verifica si obj es String y lanza excepción si no",
+        "Crea una nueva instancia String de obj",
+        "Compara obj con la cadena \"s\""
+      ],
+      "explicacion": "Pattern matching para `instanceof` combina la verificación de tipo y el cast en una sola operación. Si `obj` es `String`, la variable `s` queda disponible en el bloque `if` sin cast manual.",
+      "fuente": "java_learn (examen, 104), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-105",
+      "tema": "java-moderno",
+      "conceptos": ["java-moderno"],
+      "enunciado": "¿Cómo se abre un text block en Java?",
+      "correcta": "Con `\"\"\"` y un salto de línea; el contenido empieza en la línea siguiente",
+      "distractores": [
+        "Con `\"\"\"` y el contenido en la misma línea",
+        "Con `@\"`",
+        "Con `<\"`"
+      ],
+      "explicacion": "Escribir texto justo después de `\"\"\"` no compila. El bloque conserva los saltos de línea y elimina la sangría común.",
+      "fuente": "java_learn (examen, 105), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-106",
+      "tema": "java-moderno",
+      "conceptos": ["java-moderno"],
+      "enunciado": "¿Cuál es la forma correcta de una switch expression (Java 14+) que devuelve un valor?",
+      "correcta": "`String r = switch (x) { case 1 -> \"uno\"; default -> \"otro\"; };`",
+      "distractores": [
+        "`switch (x) { case 1: return \"uno\"; }`",
+        "`switch (x) yields x + 1;`",
+        "`String r = x switch { 1: \"uno\" };`"
+      ],
+      "explicacion": "Las switch expressions usan `->` (arrow case) y pueden devolver un valor directamente. Con `yield` se puede devolver desde un bloque. No tienen fall-through por defecto.",
+      "fuente": "java_learn (examen, 106), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-107",
+      "tema": "java-moderno",
+      "conceptos": ["java-moderno"],
+      "enunciado": "¿Qué interfaces implementa automáticamente un `record` en Java?",
+      "correcta": "No implementa ninguna interfaz por defecto",
+      "distractores": [
+        "`Serializable` y `Comparable`",
+        "Solo `Cloneable`",
+        "`Iterable`"
+      ],
+      "explicacion": "Un record no implementa automáticamente ninguna interfaz. Genera `equals()`, `hashCode()` y `toString()` como métodos propios. Para Serializable debes declararlo explícitamente.",
+      "fuente": "java_learn (examen, 107), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-108",
+      "tema": "java-moderno",
+      "conceptos": ["java-moderno"],
+      "enunciado": "¿Qué es el \"pattern matching for switch\" (Java 21 final)?",
+      "correcta": "Usar switch para desestructurar objetos y hacer dispatch por tipo con guardas",
+      "distractores": [
+        "Usar switch solo con valores primitivos",
+        "Un switch que solo acepta enums",
+        "Una forma de hacer switch sin default"
+      ],
+      "explicacion": "Pattern matching for switch permite: `case String s -> ...`, `case Integer i when i > 0 -> ...`, etc. Permite dispatch polimórfico conciso sin cadenas de instanceof.",
+      "fuente": "java_learn (examen, 108)",
+      "verificada": false
+    },
+    {
+      "id": "ex-109",
+      "tema": "java-moderno",
+      "conceptos": ["java-moderno"],
+      "enunciado": "¿Qué subtipos pueden tener las subclases de una `sealed class`?",
+      "correcta": "`final`, `sealed` (para jerarquías más profundas) o `non-sealed` (para reabrir la jerarquía)",
+      "distractores": [
+        "Solo `final`",
+        "Solo `abstract`",
+        "Solo `non-sealed`"
+      ],
+      "explicacion": "Las subclases de una sealed class deben ser `final` (sin subclases), `sealed` (continuando la jerarquía sellada) o `non-sealed` (reabriendo la jerarquía, quitando la restricción).",
+      "fuente": "java_learn (examen, 109)",
+      "verificada": false
+    },
+    {
+      "id": "ex-110",
+      "tema": "java-moderno",
+      "conceptos": ["java-moderno"],
+      "enunciado": "¿Cuál es la forma idiomática Java 21+ de procesar un árbol sellado de formas geométricas con pattern matching?",
+      "correcta": "Usar switch expression con patrones de tipo sobre la sealed class, aprovechando exhaustividad del compilador",
+      "distractores": [
+        "Usar instanceof encadenados",
+        "Usar un `Map<Class, Function>`",
+        "Usar reflection con `getClass()`"
+      ],
+      "explicacion": "Con una jerarquía `sealed`, el compilador exige cubrir todos los subtipos permitidos: si falta uno, no compila. Al añadir una forma nueva te dice dónde falta tratarla.",
+      "fuente": "java_learn (examen, 110), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-111",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Qué método se usa para obtener el texto escrito en un JTextField?",
+      "correcta": "`getText()`",
+      "distractores": [
+        "`getValue()`",
+        "`getInput()`",
+        "`readText()`"
+      ],
+      "explicacion": "`getText()` devuelve el contenido actual de un JTextField (y de JTextArea). Usa `getText().trim()` para eliminar espacios al inicio y al final antes de validar.",
+      "fuente": "java_learn (examen, 111)",
+      "verificada": false
+    },
+    {
+      "id": "ex-112",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Qué clase debes usar para agrupar JRadioButtons y lograr selección mutuamente excluyente?",
+      "correcta": "`ButtonGroup`",
+      "distractores": [
+        "`RadioGroup`",
+        "`JButtonGroup`",
+        "`GroupLayout`"
+      ],
+      "explicacion": "`ButtonGroup` agrupa JRadioButtons (y JToggleButtons) de forma que solo uno puede estar seleccionado a la vez. Sin `ButtonGroup`, cada JRadioButton actúa de forma independiente.",
+      "fuente": "java_learn (examen, 112)",
+      "verificada": false
+    },
+    {
+      "id": "ex-113",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Cuál de las siguientes formas es correcta para añadir un listener a un JButton con lambda?",
+      "correcta": "`btn.addActionListener(e -> accion())`",
+      "distractores": [
+        "`btn.onClick(e -> accion())`",
+        "`btn.setListener(e -> accion())`",
+        "`btn.on(\"click\", e -> accion())`"
+      ],
+      "explicacion": "`addActionListener(ActionListener l)` es el método estándar. Como `ActionListener` es una interfaz funcional (tiene un solo método abstracto `actionPerformed`), puedes usar una lambda en Java 8+.",
+      "fuente": "java_learn (examen, 113)",
+      "verificada": false
+    },
+    {
+      "id": "ex-114",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Qué método de JLabel actualiza dinámicamente el texto que muestra?",
+      "correcta": "`setText()`",
+      "distractores": [
+        "`setTitle()`",
+        "`setValue()`",
+        "`setContent()`"
+      ],
+      "explicacion": "`setText(String text)` cambia el texto de un JLabel en tiempo de ejecución. El cambio se refleja en pantalla automáticamente si el componente ya es visible.",
+      "fuente": "java_learn (examen, 114)",
+      "verificada": false
+    },
+    {
+      "id": "ex-116",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Por qué debes envolver JTable, JList y JTextArea en un JScrollPane?",
+      "correcta": "Para que aparezcan las barras de desplazamiento cuando el contenido supera el área visible",
+      "distractores": [
+        "Para aplicarles un borde",
+        "Para mejorar el rendimiento",
+        "Para poder cambiar su tamaño"
+      ],
+      "explicacion": "Sin JScrollPane estos componentes simplemente cortan el contenido que no cabe. JScrollPane añade automáticamente barras de desplazamiento horizontal y vertical cuando son necesarias.",
+      "fuente": "java_learn (examen, 116)",
+      "verificada": false
+    },
+    {
+      "id": "ex-117",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Qué método de JComboBox devuelve el elemento actualmente seleccionado?",
+      "correcta": "`getSelectedItem()`",
+      "distractores": [
+        "`getItem()`",
+        "`getSelected()`",
+        "`getValue()`"
+      ],
+      "explicacion": "`getSelectedItem()` devuelve el elemento seleccionado como `Object`. Si el combo está tipado con genéricos, puedes hacer cast: `(String) combo.getSelectedItem()`. `getSelectedIndex()` devuelve el índice numérico.",
+      "fuente": "java_learn (examen, 117)",
+      "verificada": false
+    },
+    {
+      "id": "ex-119",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿En qué método de `SwingWorker` se ejecuta el código de larga duración (en el hilo de fondo)?",
+      "correcta": "`doInBackground()`",
+      "distractores": [
+        "`execute()`",
+        "`run()`",
+        "`process()`"
+      ],
+      "explicacion": "`doInBackground()` se ejecuta en un hilo separado del EDT. Aquí se realizan operaciones lentas. Para reportar progreso usa `publish()` y el resultado se recoge en `done()` con `get()`. Nunca modifiques la UI dentro de `doInBackground()`.",
+      "fuente": "java_learn (examen, 119)",
+      "verificada": false
+    },
+    {
+      "id": "ex-120",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Qué componente Swing organiza múltiples vistas en pestañas?",
+      "correcta": "`JTabbedPane`",
+      "distractores": [
+        "`JTabPanel`",
+        "`JCardLayout`",
+        "`JTabContainer`"
+      ],
+      "explicacion": "`JTabbedPane` permite añadir pestañas con `addTab(String title, Component comp)`. Se puede detectar el cambio de pestaña con `addChangeListener`. Es equivalente al sistema de pestañas en aplicaciones de escritorio.",
+      "fuente": "java_learn (examen, 120)",
+      "verificada": false
+    },
+    {
+      "id": "ex-121",
+      "tema": "encapsulacion",
+      "conceptos": ["encapsulacion"],
+      "enunciado": "¿Cuál es la razón PRINCIPAL para declarar los atributos de una clase como `private` en lugar de `public`?",
+      "correcta": "Para ocultar la implementación interna y controlar el acceso mediante métodos",
+      "distractores": [
+        "Para que la clase sea más rápida en ejecución",
+        "Para que los atributos no ocupen memoria en el heap",
+        "Para que los atributos sean constantes automáticamente"
+      ],
+      "explicacion": "Declarar atributos `private` aplica el principio de encapsulación: se oculta la implementación interna y se controla el acceso y la validación a través de métodos públicos (getters/setters). El modificador no afecta rendimiento ni uso de memoria.",
+      "fuente": "java_learn (examen, 121)",
+      "verificada": false
+    },
+    {
+      "id": "ex-124",
+      "tema": "requisitos",
+      "conceptos": ["requisitos"],
+      "enunciado": "Un analista entrevistó al administrador de una biblioteca y obtuvo este enunciado:\n\n\"Necesito registrar cada préstamo con: número de libro, nombre del lector, fecha de préstamo y fecha de devolución.\"\n\n¿Cuál de los siguientes fragmentos modela MEJOR la entidad descrita?",
+      "correcta": "`class Prestamo { int numLibro; String lector; LocalDate fechaPrestamo; LocalDate fechaDevolucion; }`",
+      "distractores": [
+        "`class Libro { String titulo; String autor; }`",
+        "`class Biblioteca { void prestarLibro() { } }`",
+        "`class Lector { String nombre; int idLibro; }`"
+      ],
+      "explicacion": "La entidad descrita por el administrador es el Préstamo: agrupa exactamente los datos que él mencionó. En elicitación, los sustantivos del enunciado del usuario suelen mapear a clases y sus atributos.",
+      "fuente": "java_learn (examen, 124), corregida",
+      "verificada": false
+    },
+    {
+      "id": "ex-125",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "En un diagrama de clases UML, los símbolos de visibilidad `+`, `-`, `#` y `~` corresponden respectivamente a:",
+      "correcta": "public, private, protected, package",
+      "distractores": [
+        "private, public, protected, static",
+        "public, protected, private, package",
+        "static, private, public, abstract"
+      ],
+      "explicacion": "`+` es público, `-` privado, `#` protegido y `~` de paquete. Para recordarlo: el `+` abre y el `-` cierra.",
+      "fuente": "java_learn (examen, 125)",
+      "verificada": false
+    },
+    {
+      "id": "lq-fundamentos0",
+      "tema": "clases",
+      "conceptos": ["clases"],
+      "enunciado": "¿Cuál de los siguientes NO es un pilar de la Programación Orientada a Objetos?",
+      "correcta": "Compilación",
+      "distractores": [
+        "Encapsulación",
+        "Herencia",
+        "Polimorfismo"
+      ],
+      "explicacion": "Los 4 pilares son **Encapsulación, Herencia, Polimorfismo y Abstracción**. La compilación es un proceso del lenguaje, no un principio de POO.",
+      "fuente": "java_learn (quiz, fundamentos0)",
+      "verificada": false
+    },
+    {
+      "id": "lq-fundamentos1",
+      "tema": "encapsulacion",
+      "conceptos": ["encapsulacion"],
+      "enunciado": "¿Qué pilar de la POO permite que una clase oculte sus datos internos y solo exponga lo necesario?",
+      "correcta": "Encapsulación",
+      "distractores": [
+        "Herencia",
+        "Polimorfismo",
+        "Abstracción"
+      ],
+      "explicacion": "**Encapsulación**: los atributos se declaran `private` y se accede a ellos mediante métodos públicos (getters/setters), protegiendo la integridad del objeto.",
+      "fuente": "java_learn (quiz, fundamentos1)",
+      "verificada": false
+    },
+    {
+      "id": "lq-fundamentos2",
+      "tema": "clases-abstractas",
+      "conceptos": ["clases-abstractas"],
+      "enunciado": "En POO, la **abstracción** consiste en…",
+      "correcta": "Modelar solo los aspectos relevantes de una entidad, ignorando los detalles irrelevantes",
+      "distractores": [
+        "Copiar el comportamiento de otra clase",
+        "Ocultar los atributos con el modificador private",
+        "Permitir que un método funcione de formas distintas"
+      ],
+      "explicacion": "La abstracción se queda con lo que importa: una clase Cuenta ofrece `depositar()` y `retirar()` sin contar cómo guarda el saldo por dentro.",
+      "fuente": "java_learn (quiz, fundamentos2), corregida",
+      "verificada": false
+    },
+    {
+      "id": "lq-constructores1",
+      "tema": "constructores",
+      "conceptos": ["constructores"],
+      "enunciado": "¿Qué permite la **sobrecarga de constructores**?",
+      "correcta": "Definir varios constructores con distintos parámetros para crear objetos de diferentes formas",
+      "distractores": [
+        "Llamar al constructor de la superclase",
+        "Heredar el constructor de otra clase automáticamente",
+        "Evitar que se creen instancias de la clase"
+      ],
+      "explicacion": "Puedes tener `Persona()`, `Persona(String nombre)` y `Persona(String nombre, int edad)` en la misma clase. Java elige el correcto según los argumentos pasados.",
+      "fuente": "java_learn (quiz, constructores1)",
+      "verificada": false
+    },
+    {
+      "id": "lq-constructores2",
+      "tema": "constructores",
+      "conceptos": ["constructores"],
+      "enunciado": "Dentro de un constructor, `this()` sirve para…",
+      "correcta": "Llamar a otro constructor de la misma clase, evitando código duplicado",
+      "distractores": [
+        "Referenciar el objeto actual",
+        "Llamar al constructor de la superclase",
+        "Crear una copia del objeto"
+      ],
+      "explicacion": "`this()` invoca otro constructor de la misma clase y evita repetir la inicialización. Como `super()`, hasta Java 24 tenía que ser la primera instrucción.",
+      "fuente": "java_learn (quiz, constructores2), corregida",
+      "verificada": false
+    },
+    {
+      "id": "lq-getset1",
+      "tema": "encapsulacion",
+      "conceptos": ["encapsulacion"],
+      "enunciado": "Según la convención JavaBeans, ¿cómo se llama el getter de un atributo booleano `activo`?",
+      "correcta": "`isActivo()`",
+      "distractores": [
+        "`getActivo()`",
+        "`returnActivo()`",
+        "`fetchActivo()`"
+      ],
+      "explicacion": "Para atributos `boolean` la convención JavaBeans usa el prefijo `is`: `isActivo()`. Esto es lo que usan frameworks como Spring y Hibernate para la introspección.",
+      "fuente": "java_learn (quiz, getset1)",
+      "verificada": false
+    },
+    {
+      "id": "lq-getset2",
+      "tema": "encapsulacion",
+      "conceptos": ["encapsulacion"],
+      "enunciado": "Un setter bien implementado puede…",
+      "correcta": "Lanzar una excepción o ignorar el cambio si el valor no cumple las reglas de negocio",
+      "distractores": [
+        "Devolver el nuevo valor del atributo",
+        "Crear una nueva instancia de la clase",
+        "Llamar al getter correspondiente automáticamente"
+      ],
+      "explicacion": "El setter es el guardián del estado: `if (saldo < 0) throw new IllegalArgumentException(...);`. Es imposible hacer esto con un atributo público directo.",
+      "fuente": "java_learn (quiz, getset2)",
+      "verificada": false
+    },
+    {
+      "id": "lq-analisis0",
+      "tema": "requisitos",
+      "conceptos": ["requisitos"],
+      "enunciado": "Al analizar un enunciado con el enfoque POO, los **sustantivos** son candidatos a…",
+      "correcta": "Clases y atributos",
+      "distractores": [
+        "Métodos",
+        "Interfaces",
+        "Excepciones"
+      ],
+      "explicacion": "Técnica clave: los sustantivos (personas, cosas, conceptos) → clases o atributos. Los verbos → métodos. Ej: \"el *cliente* *alquila* un *vehículo*\" → clases `Cliente` y `Vehiculo`, método `alquilar()`.",
+      "fuente": "java_learn (quiz, analisis0)",
+      "verificada": false
+    },
+    {
+      "id": "lq-analisis1",
+      "tema": "requisitos",
+      "conceptos": ["requisitos"],
+      "enunciado": "Los **requisitos funcionales** describen…",
+      "correcta": "Qué debe hacer el sistema: las funciones y comportamientos esperados",
+      "distractores": [
+        "El rendimiento y la seguridad del sistema",
+        "La arquitectura técnica y los frameworks a usar",
+        "Los tiempos de respuesta y la disponibilidad"
+      ],
+      "explicacion": "Funcionales = *qué hace* el sistema (\"el usuario puede registrarse\", \"el sistema genera facturas\"). Los no-funcionales = *cómo lo hace* (velocidad, seguridad, escalabilidad).",
+      "fuente": "java_learn (quiz, analisis1)",
+      "verificada": false
+    },
+    {
+      "id": "lq-analisis2",
+      "tema": "requisitos",
+      "conceptos": ["requisitos"],
+      "enunciado": "Un **caso de uso** en el análisis de requisitos describe…",
+      "correcta": "Cómo un actor externo interactúa con el sistema para lograr un objetivo concreto",
+      "distractores": [
+        "La estructura interna de una clase",
+        "Un diagrama de herencia entre clases",
+        "Los errores que puede lanzar el sistema"
+      ],
+      "explicacion": "Cada caso de uso es una funcionalidad completa desde la perspectiva del usuario. Tiene: actor, descripción, flujo principal y flujos alternativos. Ej: \"Alquilar Vehículo\" — Actor: Cliente.",
+      "fuente": "java_learn (quiz, analisis2)",
+      "verificada": false
+    },
+    {
+      "id": "lq-relaciones1",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "¿Qué diferencia a la **agregación** (◇ vacío) de la composición (◆ relleno)?",
+      "correcta": "En la agregación las partes pueden existir independientemente del todo",
+      "distractores": [
+        "La agregación implica herencia; la composición no",
+        "En la composición las partes son independientes; en la agregación no",
+        "Son idénticas, solo cambia la notación"
+      ],
+      "explicacion": "Agregación = ciclo de vida independiente. Ejemplo: `Curso` ◇ `Estudiante`. El estudiante sigue existiendo si el curso se elimina.",
+      "fuente": "java_learn (quiz, relaciones1)",
+      "verificada": false
+    },
+    {
+      "id": "lq-relaciones2",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "La cardinalidad `1..*` en un diagrama de clases UML significa…",
+      "correcta": "Uno o más",
+      "distractores": [
+        "Exactamente uno",
+        "Cero o uno",
+        "Cero o más"
+      ],
+      "explicacion": "`1..*` = \"uno o más\". Ejemplo: un `Pedido` tiene `1..*` `Productos` (mínimo uno). `0..*` sería cero o más, y `0..1` sería opcional.",
+      "fuente": "java_learn (quiz, relaciones2)",
+      "verificada": false
+    },
+    {
+      "id": "lq-polimorfismo1",
+      "tema": "polimorfismo",
+      "conceptos": ["polimorfismo"],
+      "enunciado": "¿Cuál es la diferencia clave entre sobreescritura y **sobrecarga**?",
+      "correcta": "La sobrecarga define varios métodos con el mismo nombre pero distintos parámetros en la misma clase; la sobreescritura redefine un método heredado en una subclase",
+      "distractores": [
+        "La sobrecarga ocurre entre clases distintas; la sobreescritura en la misma clase",
+        "La sobreescritura cambia la firma del método; la sobrecarga no",
+        "No hay diferencia, son sinónimos"
+      ],
+      "explicacion": "**Overloading** (misma clase, distinta firma): `calcular(int)` y `calcular(double)`. **Overriding** (distinta clase, misma firma): subclase redefine `calcular(int)` del padre.",
+      "fuente": "java_learn (quiz, polimorfismo1)",
+      "verificada": false
+    },
+    {
+      "id": "lq-polimorfismo2",
+      "tema": "polimorfismo",
+      "conceptos": ["polimorfismo"],
+      "enunciado": "El **despacho dinámico** en Java implica que…",
+      "correcta": "El método ejecutado se decide en tiempo de ejecución según el tipo real del objeto",
+      "distractores": [
+        "El método ejecutado se decide en tiempo de compilación según el tipo declarado",
+        "Solo los métodos estáticos pueden despacharse dinámicamente",
+        "El compilador genera una copia del método por cada subclase"
+      ],
+      "explicacion": "`Animal a = new Perro();` → `a.hablar()` ejecuta el método de `Perro`, no el de `Animal`. La JVM decide en runtime qué implementación usar según el objeto real.",
+      "fuente": "java_learn (quiz, polimorfismo2)",
+      "verificada": false
+    },
+    {
+      "id": "lq-basico0",
+      "tema": "clases",
+      "conceptos": ["clases"],
+      "enunciado": "¿Qué keyword se usa para crear una instancia de una clase en Java?",
+      "correcta": "`new`",
+      "distractores": [
+        "create",
+        "instance",
+        "make"
+      ],
+      "explicacion": "`new` reserva memoria en el heap y llama al constructor: `Coche c = new Coche();`",
+      "fuente": "java_learn (quiz, basico0)",
+      "verificada": false
+    },
+    {
+      "id": "lq-basico1",
+      "tema": "lenguaje",
+      "conceptos": ["lenguaje"],
+      "enunciado": "Un atributo declarado como `static` en una clase…",
+      "correcta": "Es compartido por todos los objetos de la clase; existe aunque no haya instancias",
+      "distractores": [
+        "Solo puede ser leído, nunca modificado",
+        "Pertenece a cada objeto por separado, igual que un atributo normal",
+        "Solo puede usarse dentro de constructores"
+      ],
+      "explicacion": "Un atributo `static` pertenece a la **clase**, no a cada objeto. Todos los objetos ven el mismo valor. Típico uso: contadores de instancias (`static int totalCreados`).",
+      "fuente": "java_learn (quiz, basico1)",
+      "verificada": false
+    },
+    {
+      "id": "lq-basico2",
+      "tema": "clases",
+      "conceptos": ["clases"],
+      "enunciado": "Cuando la variable que apuntaba al único objeto queda en `null`, ese objeto…",
+      "correcta": "Queda disponible para que el Garbage Collector lo elimine en algún momento",
+      "distractores": [
+        "Se elimina inmediatamente de la memoria",
+        "Sigue vivo indefinidamente en el heap",
+        "Lanza una `NullPointerException` automáticamente"
+      ],
+      "explicacion": "El **Garbage Collector** libera la memoria de objetos sin referencias activas, pero no en un momento exacto. No se puede forzar con código normal.",
+      "fuente": "java_learn (quiz, basico2)",
+      "verificada": false
+    },
+    {
+      "id": "lq-intermedio2",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "Toda clase en Java hereda implícitamente de `Object`. ¿Qué método de `Object` debes sobreescribir para que dos objetos con los mismos datos sean considerados iguales por `HashSet` o `HashMap`?",
+      "correcta": "`equals()` y también `hashCode()`",
+      "distractores": [
+        "Solo `toString()`",
+        "Solo `equals()`",
+        "`compareTo()`"
+      ],
+      "explicacion": "**Regla obligatoria:** si sobreescribes `equals()`, debes sobreescribir `hashCode()`. Las colecciones hash usan `hashCode()` para localizar el bucket y `equals()` para confirmar igualdad.",
+      "fuente": "java_learn (quiz, intermedio2)",
+      "verificada": false
+    },
+    {
+      "id": "lq-avanzado0",
+      "tema": "clases-abstractas",
+      "conceptos": ["clases-abstractas"],
+      "enunciado": "¿Cuál es la diferencia clave entre una clase abstracta y una interfaz en Java 8+?",
+      "correcta": "Una clase abstracta puede tener atributos de instancia; una interfaz solo constantes",
+      "distractores": [
+        "Una clase abstracta no puede tener constructores",
+        "Una interfaz no puede tener ningún método concreto",
+        "No hay diferencia real en Java moderno"
+      ],
+      "explicacion": "Las interfaces solo permiten constantes (`public static final`) y métodos. Las abstractas pueden tener atributos de instancia y constructores.",
+      "fuente": "java_learn (quiz, avanzado0)",
+      "verificada": false
+    },
+    {
+      "id": "lq-avanzado1",
+      "tema": "clases-abstractas",
+      "conceptos": ["clases-abstractas"],
+      "enunciado": "¿Qué significa que un método en una clase abstracta sea `abstract`?",
+      "correcta": "Que no tiene implementación y cada subclase concreta está obligada a proporcionarla",
+      "distractores": [
+        "Que tiene una implementación vacía por defecto",
+        "Que la clase no puede tener constructores",
+        "Que solo puede llamarse desde métodos estáticos"
+      ],
+      "explicacion": "Un método `abstract` declara la *firma* sin cuerpo: `abstract double calcularArea();`. Obliga a todas las subclases concretas a implementarlo. Si una subclase no lo hace, también debe ser abstracta.",
+      "fuente": "java_learn (quiz, avanzado1)",
+      "verificada": false
+    },
+    {
+      "id": "lq-colecciones0",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Qué estructura de Java garantiza elementos únicos sin un orden de iteración definido?",
+      "correcta": "`HashSet`",
+      "distractores": [
+        "`ArrayList`",
+        "`LinkedList`",
+        "`TreeMap`"
+      ],
+      "explicacion": "`HashSet` implementa `Set`: no permite duplicados y no garantiza orden.",
+      "fuente": "java_learn (quiz, colecciones0)",
+      "verificada": false
+    },
+    {
+      "id": "lq-colecciones1",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "Diferencia principal entre `ArrayList` y `LinkedList`:",
+      "correcta": "`ArrayList` usa array interno (acceso `O(1)` por índice); `LinkedList` usa nodos (inserción `O(1)` en extremos)",
+      "distractores": [
+        "`ArrayList permite duplicados; LinkedList no`",
+        "`LinkedList` es más lenta en todo",
+        "No hay diferencia de rendimiento"
+      ],
+      "explicacion": "`ArrayList` es mejor para acceso aleatorio. `LinkedList` para inserciones/eliminaciones frecuentes en extremos.",
+      "fuente": "java_learn (quiz, colecciones1)",
+      "verificada": false
+    },
+    {
+      "id": "lq-colecciones2",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "Para iterar un `Map` accediendo a clave y valor simultáneamente, lo más eficiente es usar…",
+      "correcta": "`entrySet()` con `Map.Entry`",
+      "distractores": [
+        "`keySet()` con `get()`",
+        "`values()` con índice",
+        "`Iterator.next()` directo"
+      ],
+      "explicacion": "`entrySet()` evita la doble búsqueda que implicaría `keySet()+get()`.",
+      "fuente": "java_learn (quiz, colecciones2)",
+      "verificada": false
+    },
+    {
+      "id": "lq-interfaces0",
+      "tema": "interfaces",
+      "conceptos": ["interfaces"],
+      "enunciado": "Una interfaz en Java 8+ puede contener…",
+      "correcta": "Métodos abstractos, métodos default y métodos estáticos",
+      "distractores": [
+        "Solo métodos abstractos",
+        "Atributos de instancia privados",
+        "Constructores"
+      ],
+      "explicacion": "Desde Java 8 las interfaces admiten `default` y `static` con implementación, manteniendo compatibilidad binaria.",
+      "fuente": "java_learn (quiz, interfaces0)",
+      "verificada": false
+    },
+    {
+      "id": "lq-interfaces1",
+      "tema": "interfaces",
+      "conceptos": ["interfaces"],
+      "enunciado": "¿Una clase puede implementar varias interfaces en Java?",
+      "correcta": "Sí, tantas como necesite, separadas por comas",
+      "distractores": [
+        "No, solo una interfaz por clase",
+        "Solo si las interfaces no tienen métodos en común",
+        "Solo en clases abstractas"
+      ],
+      "explicacion": "Java permite `implements A, B, C`. Es la forma de obtener herencia múltiple de tipo.",
+      "fuente": "java_learn (quiz, interfaces1)",
+      "verificada": false
+    },
+    {
+      "id": "lq-interfaces2",
+      "tema": "diseno",
+      "conceptos": ["diseno"],
+      "enunciado": "El patrón de diseño que más depende directamente de interfaces es…",
+      "correcta": "Strategy",
+      "distractores": [
+        "Singleton",
+        "Builder",
+        "Template Method"
+      ],
+      "explicacion": "Strategy define una familia de algoritmos intercambiables detrás de una interfaz común. Template Method, en cambio, se apoya en la herencia.",
+      "fuente": "java_learn (quiz, interfaces2), corregida",
+      "verificada": false
+    },
+    {
+      "id": "lq-uml1",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "¿Cómo se representa un método abstracto en un diagrama de clases UML?",
+      "correcta": "Con el nombre en cursiva",
+      "distractores": [
+        "Con el nombre en negrita",
+        "Con el nombre subrayado",
+        "Con el nombre entre corchetes [ ]"
+      ],
+      "explicacion": "UML usa *cursiva* para indicar abstracción, tanto en el nombre de la clase abstracta como en sus métodos abstractos.",
+      "fuente": "java_learn (quiz, uml1)",
+      "verificada": false
+    },
+    {
+      "id": "lq-uml2",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "En UML, la flecha con línea discontinua y punta abierta (---▷) representa…",
+      "correcta": "Realización de interfaz",
+      "distractores": [
+        "Composición",
+        "Herencia (generalización)",
+        "Dependencia de uso"
+      ],
+      "explicacion": "Discontinua es interfaz; continua, clase. La realización y la herencia comparten la punta triangular hueca.",
+      "fuente": "java_learn (quiz, uml2)",
+      "verificada": false
+    },
+    {
+      "id": "lq-interfaces-graficas1",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "En `new GridLayout(3, 2, 5, 5)`, ¿qué representa el primer parámetro \"3\"?",
+      "correcta": "El número de filas",
+      "distractores": [
+        "El número de columnas",
+        "El gap horizontal entre celdas",
+        "El número total de componentes"
+      ],
+      "explicacion": "`GridLayout(filas, columnas, hgap, vgap)`. Con 3 filas y 2 columnas los componentes se colocan de izquierda a derecha y de arriba a abajo, llenando fila por fila.",
+      "fuente": "java_learn (quiz, interfaces_graficas1)",
+      "verificada": false
+    },
+    {
+      "id": "lq-interfaces-graficas3",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Qué hace `setLocationRelativeTo(null)` en un JFrame?",
+      "correcta": "Centra la ventana en la pantalla",
+      "distractores": [
+        "Posiciona la ventana en (0, 0)",
+        "Oculta la ventana temporalmente",
+        "Elimina el contenedor padre"
+      ],
+      "explicacion": "Con `null` como argumento, `setLocationRelativeTo` calcula el centro de la pantalla y posiciona la ventana allí. Si se pasa otro componente, la centra respecto a ese componente.",
+      "fuente": "java_learn (quiz, interfaces_graficas3)",
+      "verificada": false
+    },
+    {
+      "id": "lq-mvc0",
+      "tema": "diseno",
+      "conceptos": ["diseno"],
+      "enunciado": "En el patrón MVC, ¿quién gestiona la lógica de negocio y el estado de los datos?",
+      "correcta": "`Modelo (Model)`",
+      "distractores": [
+        "`Vista (View)`",
+        "`Controlador (Controller)`",
+        "Router"
+      ],
+      "explicacion": "El Modelo contiene los datos y la lógica de negocio, independiente de Vista y Controlador.",
+      "fuente": "java_learn (quiz, mvc0)",
+      "verificada": false
+    },
+    {
+      "id": "lq-mvc1",
+      "tema": "diseno",
+      "conceptos": ["diseno"],
+      "enunciado": "¿Cuál es la responsabilidad del Controlador en MVC?",
+      "correcta": "Interceptar las acciones del usuario y coordinar Modelo y Vista",
+      "distractores": [
+        "Renderizar el HTML o la UI",
+        "Almacenar datos en base de datos",
+        "Definir las reglas de validación de los datos"
+      ],
+      "explicacion": "El Controlador actúa de intermediario: recibe eventos del usuario, actualiza el Modelo y decide qué Vista mostrar.",
+      "fuente": "java_learn (quiz, mvc1)",
+      "verificada": false
+    },
+    {
+      "id": "lq-mvc2",
+      "tema": "diseno",
+      "conceptos": ["diseno"],
+      "enunciado": "Una ventaja clave de separar la Vista del Modelo en MVC es…",
+      "correcta": "La misma lógica de negocio puede presentarse con distintas vistas sin duplicar código",
+      "distractores": [
+        "El Modelo puede renderizarse directamente en el DOM",
+        "Las vistas tienen acceso directo a la base de datos",
+        "Elimina la necesidad de un Controlador"
+      ],
+      "explicacion": "Con MVC puedes tener vista web, móvil y escritorio usando el mismo Modelo sin tocar la lógica de negocio.",
+      "fuente": "java_learn (quiz, mvc2)",
+      "verificada": false
+    },
+    {
+      "id": "g1-8",
+      "tema": "clases-abstractas",
+      "conceptos": ["clases-abstractas"],
+      "enunciado": "¿Se puede instanciar directamente una clase abstracta?",
+      "correcta": "No, nunca",
+      "distractores": [
+        "Sí, siempre",
+        "Solo si tiene constructor público",
+        "Depende del compilador"
+      ],
+      "explicacion": "Las clases abstractas NO se pueden instanciar. Solo sirven como plantilla para subclases concretas.",
+      "fuente": "java_learn (Java Dungeon, 8)",
+      "verificada": false
+    },
+    {
+      "id": "g1-9",
+      "tema": "interfaces",
+      "conceptos": ["interfaces"],
+      "enunciado": "¿Qué keyword se usa para declarar una interfaz en Java?",
+      "correcta": "`interface`",
+      "distractores": [
+        "`class`",
+        "`abstract`",
+        "`extends`"
+      ],
+      "explicacion": "\"interface\" declara un tipo abstracto que define un contrato: qué métodos deben implementar las clases que la usen.",
+      "fuente": "java_learn (Java Dungeon, 9)",
+      "verificada": false
+    },
+    {
+      "id": "g1-11",
+      "tema": "polimorfismo",
+      "conceptos": ["polimorfismo"],
+      "enunciado": "¿Qué es el polimorfismo en Java?",
+      "correcta": "El mismo método se comporta distinto según el objeto real",
+      "distractores": [
+        "Tener varios constructores",
+        "Una clase que hereda de múltiples padres",
+        "Convertir tipos primitivos"
+      ],
+      "explicacion": "Polimorfismo: un método invocado sobre una referencia padre ejecuta la implementación del objeto hijo real (binding dinámico).",
+      "fuente": "java_learn (Java Dungeon, 11)",
+      "verificada": false
+    },
+    {
+      "id": "g1-17",
+      "tema": "lambdas",
+      "conceptos": ["lambdas"],
+      "enunciado": "¿Qué es una referencia a método con `::`?",
+      "correcta": "Es una forma corta de lambda para un método existente",
+      "distractores": [
+        "Llama a un método sin ejecutarlo",
+        "Importa un método estático",
+        "Hereda un método del padre"
+      ],
+      "explicacion": "`Clase::metodo` es una forma corta de escribir una lambda que llama a ese método: `System.out::println` equivale a `x -> System.out.println(x)`.",
+      "fuente": "java_learn (Java Dungeon, 17)",
+      "verificada": false
+    },
+    {
+      "id": "g1-19",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Qué interfaz implementa `ArrayList` en Java?",
+      "correcta": "List",
+      "distractores": [
+        "`Set`",
+        "`Map`",
+        "`Queue`"
+      ],
+      "explicacion": "`ArrayList` implementa la interfaz List. Proporciona acceso por índice, permite duplicados y mantiene el orden de inserción.",
+      "fuente": "java_learn (Java Dungeon, 19), corregida",
+      "verificada": false
+    },
+    {
+      "id": "g1-22",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Para qué sirve un Iterator?",
+      "correcta": "Recorrer una colección elemento por elemento",
+      "distractores": [
+        "Ordenar colecciones",
+        "Buscar un elemento concreto",
+        "Eliminar la colección"
+      ],
+      "explicacion": "Iterator proporciona `hasNext()` y `next()` para recorrer colecciones. También permite `remove()` durante la iteración sin `ConcurrentModificationException`.",
+      "fuente": "java_learn (Java Dungeon, 22)",
+      "verificada": false
+    },
+    {
+      "id": "g1-23",
+      "tema": "ordenar",
+      "conceptos": ["ordenar"],
+      "enunciado": "¿Qué hace `Collections.sort(lista)`?",
+      "correcta": "Ordena la lista en su lugar (in-place)",
+      "distractores": [
+        "Devuelve una nueva lista ordenada",
+        "Solo ordena números",
+        "Lanza excepción si hay Strings"
+      ],
+      "explicacion": "`Collections.sort()` ordena la lista in-place (modifica la original). Requiere que los elementos implementen Comparable o pasar un Comparator.",
+      "fuente": "java_learn (Java Dungeon, 23)",
+      "verificada": false
+    },
+    {
+      "id": "g1-24",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Qué devuelve `map.getOrDefault(clave, valor)`?",
+      "correcta": "El valor asociado, o el default si no existe",
+      "distractores": [
+        "null si la clave no existe",
+        "Lanza excepción si no existe la clave",
+        "Inserta el valor default si no existe"
+      ],
+      "explicacion": "`getOrDefault()` devuelve el valor para la clave, o el segundo argumento si la clave no está. Más seguro que `get()` que puede devolver null.",
+      "fuente": "java_learn (Java Dungeon, 24)",
+      "verificada": false
+    },
+    {
+      "id": "g1-28",
+      "tema": "ficheros",
+      "conceptos": ["ficheros"],
+      "enunciado": "¿Qué excepción deben declarar los métodos que leen archivos?",
+      "correcta": "IOException",
+      "distractores": [
+        "`FileException`",
+        "`ReadException`",
+        "`StreamException`"
+      ],
+      "explicacion": "IOException es la excepción checked base para operaciones de entrada/salida. Los métodos deben declararla con throws o capturarla con catch.",
+      "fuente": "java_learn (Java Dungeon, 28)",
+      "verificada": false
+    },
+    {
+      "id": "g1-29",
+      "tema": "ficheros",
+      "conceptos": ["ficheros"],
+      "enunciado": "¿Qué hace `new FileWriter(archivo, true)`?",
+      "correcta": "Añade contenido al final del archivo existente",
+      "distractores": [
+        "Sobreescribe el archivo",
+        "Crea un archivo nuevo siempre",
+        "Lee y escribe al mismo tiempo"
+      ],
+      "explicacion": "El segundo argumento activa el modo *append*: escribe al final sin borrar lo anterior. Con `false`, o sin él, sobrescribe el archivo.",
+      "fuente": "java_learn (Java Dungeon, 29)",
+      "verificada": false
+    },
+    {
+      "id": "g1-30",
+      "tema": "ficheros",
+      "conceptos": ["ficheros"],
+      "enunciado": "¿Qué ventaja ofrece la API java.nio.file.Path?",
+      "correcta": "Operaciones de archivo modernas y multiplataforma",
+      "distractores": [
+        "Es más rápida que `FileReader`",
+        "Solo funciona en Linux",
+        "Reemplaza todas las excepciones por null"
+      ],
+      "explicacion": "La API NIO.2 (Path, Files) de Java 7 ofrece operaciones más limpias, manipulación de rutas multiplataforma y mejor gestión de errores.",
+      "fuente": "java_learn (Java Dungeon, 30)",
+      "verificada": false
+    },
+    {
+      "id": "g1-34",
+      "tema": "lambdas",
+      "conceptos": ["lambdas"],
+      "enunciado": "¿Qué interfaz funcional representa una tarea sin retorno ni parámetros?",
+      "correcta": "Runnable",
+      "distractores": [
+        "Callable",
+        "Supplier",
+        "Consumer"
+      ],
+      "explicacion": "Runnable define void `run()`. Es la interfaz funcional para tareas que no devuelven valor ni reciben parámetros. Usada en hilos y lambdas sin retorno.",
+      "fuente": "java_learn (Java Dungeon, 34)",
+      "verificada": false
+    },
+    {
+      "id": "g1-35",
+      "tema": "ordenar",
+      "conceptos": ["ordenar"],
+      "enunciado": "¿Qué devuelve `Comparator.comparing(Function)`?",
+      "correcta": "Un Comparator que ordena por el campo extraído",
+      "distractores": [
+        "Un int",
+        "Un boolean",
+        "El objeto comparado"
+      ],
+      "explicacion": "`Comparator.comparing(Alumno::getNombre)` crea un Comparator que ordena objetos por el campo extraído. Muy limpio con lambdas o referencias a método.",
+      "fuente": "java_learn (Java Dungeon, 35)",
+      "verificada": false
+    },
+    {
+      "id": "g1-41",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "¿Qué representa una línea discontinua con flecha abierta en UML?",
+      "correcta": "Dependencia",
+      "distractores": [
+        "Herencia",
+        "Composición",
+        "Asociación bidireccional"
+      ],
+      "explicacion": "Una línea discontinua con flecha abierta representa dependencia. Indica que una clase usa temporalmente a otra (ej: como parámetro de método).",
+      "fuente": "java_learn (Java Dungeon, 41)",
+      "verificada": false
+    },
+    {
+      "id": "g1-42",
+      "tema": "uml",
+      "conceptos": ["uml"],
+      "enunciado": "En un diagrama de secuencia UML, ¿qué son las \"líneas de vida\"?",
+      "correcta": "Las líneas verticales que representan objetos activos en el tiempo",
+      "distractores": [
+        "El tiempo de ejecución de un método",
+        "Los mensajes entre objetos",
+        "Los bucles del diagrama"
+      ],
+      "explicacion": "Las líneas de vida (lifelines) son líneas verticales descendentes que representan la existencia de un objeto durante la secuencia de interacciones.",
+      "fuente": "java_learn (Java Dungeon, 42)",
+      "verificada": false
+    },
+    {
+      "id": "g1-46",
+      "tema": "swing",
+      "conceptos": ["swing"],
+      "enunciado": "¿Qué hace `FlowLayout` en Swing?",
+      "correcta": "Coloca componentes en fila, pasando a la siguiente cuando no caben",
+      "distractores": [
+        "Organiza componentes en cuadrícula",
+        "Coloca componentes en las 4 esquinas y centro",
+        "Requiere posición exacta (x,y)"
+      ],
+      "explicacion": "`FlowLayout` (layout por defecto de JPanel) coloca componentes uno tras otro izquierda-derecha. Cuando no caben, pasa a la siguiente fila.",
+      "fuente": "java_learn (Java Dungeon, 46)",
+      "verificada": false
+    },
+    {
+      "id": "g1-49",
+      "tema": "excepciones",
+      "conceptos": ["excepciones"],
+      "enunciado": "¿Cuál es la diferencia entre Exception y Error en Java?",
+      "correcta": "Exception es recuperable; Error indica problemas graves de la JVM",
+      "distractores": [
+        "Son lo mismo",
+        "Error es para el programador; Exception para el usuario",
+        "Exception es más grave que Error"
+      ],
+      "explicacion": "Exception (y subclases) son condiciones que el programa puede manejar. Error (`StackOverflowError`, `OutOfMemoryError`) indica fallos graves de la JVM que generalmente no deben capturarse.",
+      "fuente": "java_learn (Java Dungeon, 49)",
+      "verificada": false
+    },
+    {
+      "id": "g1-53",
+      "tema": "excepciones",
+      "conceptos": ["excepciones"],
+      "enunciado": "¿Cuál es la diferencia entre excepciones checked y unchecked?",
+      "correcta": "Checked deben declararse/capturarse; unchecked son errores de programación",
+      "distractores": [
+        "Las checked son más graves",
+        "Las unchecked no se pueden capturar",
+        "Son sinónimos"
+      ],
+      "explicacion": "Checked (IOException, SQLException): deben manejarse obligatoriamente. Unchecked (`NullPointerException`, `ArrayIndexOutOfBounds`): son `RuntimeException`, suelen indicar bugs.",
+      "fuente": "java_learn (Java Dungeon, 53)",
+      "verificada": false
+    },
+    {
+      "id": "g1-56",
+      "tema": "lenguaje",
+      "conceptos": ["lenguaje"],
+      "enunciado": "¿Qué implica declarar una variable como final?",
+      "correcta": "Su valor no puede cambiarse después de asignarse",
+      "distractores": [
+        "Es estática automáticamente",
+        "Es privada automáticamente",
+        "Solo aplica a tipos primitivos"
+      ],
+      "explicacion": "Una variable `final` no se puede reasignar. En un objeto lo fijo es la referencia: su contenido sí puede cambiar.",
+      "fuente": "java_learn (Java Dungeon, 56)",
+      "verificada": false
+    },
+    {
+      "id": "g1-57",
+      "tema": "lenguaje",
+      "conceptos": ["lenguaje"],
+      "enunciado": "¿Qué ventaja ofrece enum sobre constantes int?",
+      "correcta": "Tipo seguro, autodocumentado y con métodos propios",
+      "distractores": [
+        "Es más rápido en tiempo de ejecución",
+        "Ocupa menos memoria",
+        "Solo aplica a constantes numéricas"
+      ],
+      "explicacion": "enum ofrece type safety (no puedes pasar un int por error), nombres descriptivos, posibilidad de añadir campos y métodos, y se integra perfectamente con switch.",
+      "fuente": "java_learn (Java Dungeon, 57)",
+      "verificada": false
+    },
+    {
+      "id": "g1-66",
+      "tema": "java-moderno",
+      "conceptos": ["java-moderno"],
+      "enunciado": "¿Qué mejora la expresión switch de Java 14+?",
+      "correcta": "Puede devolver un valor y usa `->`, sin *fall-through*",
+      "distractores": [
+        "Solo acepta int y String",
+        "Requiere default siempre",
+        "Solo funciona con enum"
+      ],
+      "explicacion": "Con `->` no hay *fall-through* accidental y el `switch` puede devolver un valor. Dentro de un bloque se devuelve con `yield`.",
+      "fuente": "java_learn (Java Dungeon, 66)",
+      "verificada": false
+    },
+    {
+      "id": "g1-67",
+      "tema": "requisitos",
+      "conceptos": ["requisitos"],
+      "enunciado": "¿Qué es la elicitación de requisitos en el desarrollo de software?",
+      "correcta": "El proceso de obtener información sobre las necesidades del sistema desde los stakeholders",
+      "distractores": [
+        "El proceso de codificar los requisitos en el sistema",
+        "La documentación técnica del proyecto",
+        "El testing de los requisitos implementados"
+      ],
+      "explicacion": "La elicitación es la primera etapa del análisis: descubrir qué debe hacer el sistema hablando con clientes, usuarios y demás partes interesadas.",
+      "fuente": "java_learn (Java Dungeon, 67)",
+      "verificada": false
+    },
+    {
+      "id": "g1-68",
+      "tema": "requisitos",
+      "conceptos": ["requisitos"],
+      "enunciado": "¿Cuál es la ventaja principal de la entrevista semi-estructurada frente a la estructurada?",
+      "correcta": "Combina una guía base con libertad para profundizar en respuestas inesperadas",
+      "distractores": [
+        "Es más rápida porque tiene menos preguntas",
+        "No requiere preparación previa",
+        "Solo admite preguntas cerradas"
+      ],
+      "explicacion": "La semi-estructurada equilibra lo mejor de ambos enfoques: tiene preguntas guía para no perder el foco, pero permite explorar temas emergentes imprevistos.",
+      "fuente": "java_learn (Java Dungeon, 68)",
+      "verificada": false
+    },
+    {
+      "id": "g1-69",
+      "tema": "requisitos",
+      "conceptos": ["requisitos"],
+      "enunciado": "¿Cuál es el formato correcto de una Historia de Usuario?",
+      "correcta": "\"Como cliente, quiero ver mi historial de pedidos, para rastrear mis compras\"",
+      "distractores": [
+        "\"El sistema debe permitir ver el historial de pedidos\"",
+        "`\"SELECT * FROM pedidos WHERE cliente_id = ?\"`",
+        "\"Requisito 3.2.1: módulo historial\""
+      ],
+      "explicacion": "Las historias de usuario siguen: \"Como [rol], quiero [funcionalidad], para [beneficio]\". Centran el requisito en el valor al usuario, no en la solución técnica.",
+      "fuente": "java_learn (Java Dungeon, 69)",
+      "verificada": false
+    },
+    {
+      "id": "g1-70",
+      "tema": "requisitos",
+      "conceptos": ["requisitos"],
+      "enunciado": "¿Qué ventaja tiene la observación directa sobre la entrevista?",
+      "correcta": "Revela requisitos implícitos: lo que el usuario hace pero no sabe describir",
+      "distractores": [
+        "Es más económica en tiempo y recursos",
+        "Permite recopilar datos de cientos de usuarios a la vez",
+        "Genera documentación automáticamente"
+      ],
+      "explicacion": "Los usuarios con frecuencia no pueden articular todos sus procesos. La observación directa captura esos procesos tácitos invisibles en entrevistas o cuestionarios.",
+      "fuente": "java_learn (Java Dungeon, 70)",
+      "verificada": false
+    },
+    {
+      "id": "g1-71",
+      "tema": "requisitos",
+      "conceptos": ["requisitos"],
+      "enunciado": "¿Qué es una sesión JAD (Joint Application Design)?",
+      "correcta": "Sesión estructurada donde stakeholders y equipo de desarrollo co-diseñan el sistema juntos",
+      "distractores": [
+        "Un algoritmo para priorizar requisitos automáticamente",
+        "Un formato estándar de documento de requisitos",
+        "Una herramienta de prototipado rápido"
+      ],
+      "explicacion": "JAD reúne a usuarios, directivos y desarrolladores en talleres con un moderador, para acordar los requisitos juntos. Cuesta reunir a todos a la vez.",
+      "fuente": "java_learn (Java Dungeon, 71), corregida",
+      "verificada": false
+    },
+    {
+      "id": "g1-72",
+      "tema": "requisitos",
+      "conceptos": ["requisitos"],
+      "enunciado": "¿Qué es el \"Efecto Hawthorne\" en la técnica de observación?",
+      "correcta": "Los usuarios modifican su comportamiento al saber que están siendo observados",
+      "distractores": [
+        "El analista documenta más requisitos de los necesarios",
+        "El sistema genera más errores durante el análisis",
+        "La observación solo revela requisitos funcionales"
+      ],
+      "explicacion": "El Efecto Hawthorne es el riesgo clave de la observación: el usuario actúa diferente (más cuidadoso o forzado) al ser consciente de que lo estudian, distorsionando los datos reales.",
+      "fuente": "java_learn (Java Dungeon, 72)",
+      "verificada": false
+    },
+    {
+      "id": "g2-b1-q3",
+      "tema": "encapsulacion",
+      "conceptos": ["encapsulacion"],
+      "enunciado": "¿Qué devuelve un getter típico en Java?",
+      "correcta": "Devuelve el valor del atributo privado",
+      "distractores": [
+        "Modifica el atributo privado",
+        "Crea una nueva instancia",
+        "Destruye el objeto"
+      ],
+      "explicacion": "Los getters exponen atributos private devolviendo su valor sin modificarlo.",
+      "fuente": "java_learn (Java Platform, b1_q3)",
+      "verificada": false
+    },
+    {
+      "id": "g2-b1-q4",
+      "tema": "constructores",
+      "conceptos": ["constructores"],
+      "enunciado": "¿Qué método especial tiene el mismo nombre que la clase y se llama automáticamente con \"new\"?",
+      "correcta": "El constructor",
+      "distractores": [
+        "`main()`",
+        "`init()`",
+        "`start()`"
+      ],
+      "explicacion": "El constructor inicializa el objeto al crearlo. Se invoca automáticamente con new.",
+      "fuente": "java_learn (Java Platform, b1_q4)",
+      "verificada": false
+    },
+    {
+      "id": "g2-b1-q5",
+      "tema": "clases",
+      "conceptos": ["clases"],
+      "enunciado": "¿Cuál es la sintaxis correcta para declarar una clase pública \"Coche\"?",
+      "correcta": "`public class Coche {}`",
+      "distractores": [
+        "`class public Coche {}`",
+        "`public Coche class {}`",
+        "`Coche public {}`"
+      ],
+      "explicacion": "La sintaxis es: [modificador] class `NombreClase` `{ }`",
+      "fuente": "java_learn (Java Platform, b1_q5)",
+      "verificada": false
+    },
+    {
+      "id": "g2-b4-q5",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "¿Qué método de List elimina el elemento en una posición dada?",
+      "correcta": "`remove(i)`",
+      "distractores": [
+        "`delete(i)`",
+        "`pop(i)`",
+        "`erase(i)`"
+      ],
+      "explicacion": "`remove(int index)` elimina el elemento de esa posición y desplaza los siguientes. Cuidado con una `List<Integer>`: `remove(1)` borra por posición, no por valor.",
+      "fuente": "java_learn (Java Platform, b4_q5)",
+      "verificada": false
+    },
+    {
+      "id": "g2-b5-q4",
+      "tema": "diseno",
+      "conceptos": ["diseno"],
+      "enunciado": "La inyección de dependencias reduce el acoplamiento porque…",
+      "correcta": "Las dependencias se pasan desde fuera en lugar de crearse dentro de la clase",
+      "distractores": [
+        "Aumenta el uso de herencia",
+        "Reemplaza interfaces por clases concretas",
+        "Simplifica el patrón Singleton"
+      ],
+      "explicacion": "DI invierte el control: la clase recibe sus dependencias en lugar de crearlas. Facilita el testing.",
+      "fuente": "java_learn (Java Platform, b5_q4)",
+      "verificada": false
+    },
+    {
+      "id": "g2-b5-q5",
+      "tema": "diseno",
+      "conceptos": ["diseno"],
+      "enunciado": "¿Qué principio SOLID establece que una clase debe tener una sola razón de cambio?",
+      "correcta": "Single Responsibility",
+      "distractores": [
+        "Open/Closed",
+        "Liskov Substitution",
+        "Dependency Inversion"
+      ],
+      "explicacion": "Single Responsibility Principle: cada clase debe tener una única responsabilidad bien definida.",
+      "fuente": "java_learn (Java Platform, b5_q5)",
+      "verificada": false
+    },
+    {
+      "id": "g2-b7-q1",
+      "tema": "lambdas",
+      "conceptos": ["lambdas"],
+      "enunciado": "¿Qué es una expresión lambda en Java 8?",
+      "correcta": "Implementación concisa de una interfaz funcional (un solo método abstracto)",
+      "distractores": [
+        "Una clase anónima con múltiples métodos",
+        "Un tipo especial de bucle",
+        "Una variable de tipo función no tipada"
+      ],
+      "explicacion": "Una lambda implementa el único método abstracto de una interfaz funcional. Por ejemplo, `x -> x * 2` puede ser una `Function<Integer,Integer>`.",
+      "fuente": "java_learn (Java Platform, b7_q1), corregida",
+      "verificada": false
+    },
+    {
+      "id": "g2-b7-q3",
+      "tema": "streams",
+      "conceptos": ["streams"],
+      "enunciado": "`Stream.map(Function)` sirve para…",
+      "correcta": "Transformar cada elemento y devolver un nuevo Stream",
+      "distractores": [
+        "Filtrar elementos nulos",
+        "Agrupar elementos por clave",
+        "Encontrar el máximo del Stream"
+      ],
+      "explicacion": "map es una operación intermedia que transforma cada elemento. Ej: `.map(String::toUpperCase)`.",
+      "fuente": "java_learn (Java Platform, b7_q3)",
+      "verificada": false
+    },
+    {
+      "id": "g2-b7-q4",
+      "tema": "optional",
+      "conceptos": ["optional"],
+      "enunciado": "¿Para qué sirve `Optional<T>` en Java 8?",
+      "correcta": "Representar un valor que puede estar ausente, evitando `NullPointerException`",
+      "distractores": [
+        "Mejorar el rendimiento de las colecciones",
+        "Declarar parámetros opcionales en métodos",
+        "Implementar el patrón Singleton"
+      ],
+      "explicacion": "`Optional<T>` es un contenedor que puede estar vacío. Usa `.isPresent()`, `.get()` o `.orElse()`.",
+      "fuente": "java_learn (Java Platform, b7_q4)",
+      "verificada": false
+    },
+    {
+      "id": "g2-b8-q1",
+      "tema": "genericos",
+      "conceptos": ["genericos"],
+      "enunciado": "¿Cuál es la principal ventaja de los genéricos en Java?",
+      "correcta": "Seguridad de tipos en tiempo de compilación sin necesidad de casts",
+      "distractores": [
+        "Mayor velocidad de ejecución",
+        "Permiten usar múltiples tipos primitivos",
+        "Reemplazan la herencia"
+      ],
+      "explicacion": "Con genéricos el compilador detecta errores de tipo. Sin ellos habría `ClassCastException` en runtime.",
+      "fuente": "java_learn (Java Platform, b8_q1)",
+      "verificada": false
+    },
+    {
+      "id": "g2-b8-q2",
+      "tema": "genericos",
+      "conceptos": ["genericos"],
+      "enunciado": "¿Qué significa `<T extends Comparable<T>>` en una declaración genérica?",
+      "correcta": "T debe implementar Comparable — es un bounded type parameter",
+      "distractores": [
+        "T debe ser una interfaz",
+        "T puede ser cualquier tipo",
+        "T extiende la clase Comparable directamente"
+      ],
+      "explicacion": "Es un tipo acotado: solo acepta tipos que sepan compararse consigo mismos, y por eso dentro puedes llamar a `compareTo()`.",
+      "fuente": "java_learn (Java Platform, b8_q2), corregida",
+      "verificada": false
+    },
+    {
+      "id": "g2-b8-q3",
+      "tema": "genericos",
+      "conceptos": ["genericos"],
+      "enunciado": "¿Qué es el \"type erasure\" en genéricos Java?",
+      "correcta": "Los parámetros de tipo se borran al compilar: al ejecutar, `List<String>` y `List<Integer>` son la misma clase",
+      "distractores": [
+        "Los tipos genéricos se comprueban al ejecutar",
+        "Java crea una clase distinta por cada tipo que uses",
+        "Solo afecta a los primitivos"
+      ],
+      "explicacion": "El compilador comprueba los tipos y los sustituye por su límite (`Object` si no hay). Por eso no puedes escribir `new T()` ni `T.class`.",
+      "fuente": "java_learn (Java Platform, b8_q3), corregida",
+      "verificada": false
+    },
+    {
+      "id": "g2-b8-q4",
+      "tema": "genericos",
+      "conceptos": ["genericos"],
+      "enunciado": "¿Qué representa el wildcard `<?>` en un tipo genérico como `List<?>`?",
+      "correcta": "Tipo completamente desconocido: acepta List de cualquier tipo",
+      "distractores": [
+        "La lista solo acepta null",
+        "La lista es mutable",
+        "El tipo se infiere en tiempo de ejecución"
+      ],
+      "explicacion": "`List<?>` acepta `List<String>`, `List<Integer>`, etc. Solo puedes leer Object, no añadir elementos.",
+      "fuente": "java_learn (Java Platform, b8_q4)",
+      "verificada": false
+    },
+    {
+      "id": "g2-b8-q5",
+      "tema": "genericos",
+      "conceptos": ["genericos"],
+      "enunciado": "El principio PECS (Producer Extends, Consumer Super) indica que…",
+      "correcta": "`? extends T` para leer del genérico y `? super T` para escribir en él",
+      "distractores": [
+        "`extends` para escribir y `super` para leer",
+        "Solo se aplica a los arrays",
+        "Todo genérico necesita un límite"
+      ],
+      "explicacion": "Producer Extends, Consumer Super: si la lista te da elementos, `List<? extends T>`; si los recibe, `List<? super T>`.",
+      "fuente": "java_learn (Java Platform, b8_q5), corregida",
+      "verificada": false
+    },
+    {
+      "id": "g2-b9-q3",
+      "tema": "requisitos",
+      "conceptos": ["requisitos"],
+      "enunciado": "¿Qué técnica permite recopilar información de cientos de stakeholders simultáneamente a bajo costo?",
+      "correcta": "Cuestionario / Encuesta",
+      "distractores": [
+        "Entrevista semi-estructurada",
+        "Sesión JAD",
+        "Observación participante"
+      ],
+      "explicacion": "El cuestionario es escalable: alcanza a muchos usuarios a la vez, es anónimo y de bajo costo, aunque no profundiza en respuestas individuales.",
+      "fuente": "java_learn (Java Platform, b9_q3)",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-2",
+      "tema": "interfaces",
+      "conceptos": ["interfaces"],
+      "enunciado": "Una interfaz en Java define…",
+      "correcta": "un contrato de métodos",
+      "distractores": [
+        "implementación completa",
+        "solo variables",
+        "una clase final"
+      ],
+      "explicacion": "Dice qué se puede pedir, no cómo se hace. Cada clase que la implementa pone el cómo.",
+      "fuente": "Spring_learn (14-2), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-5",
+      "tema": "streams",
+      "conceptos": ["streams"],
+      "enunciado": "¿Qué devuelve este código?\n\n```java\nList<Integer> nums = List.of(1, 2, 3, 4);\nnums.stream().filter(n -> n % 2 == 0).toList();\n```",
+      "correcta": "[2, 4]",
+      "distractores": [
+        "[1, 3]",
+        "[1, 2, 3, 4]",
+        "una lista vacía"
+      ],
+      "explicacion": "`filter` conserva los elementos que cumplen la condición, y `n % 2 == 0` la cumplen los pares.",
+      "fuente": "Spring_learn (14-5), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sp-14-7",
+      "tema": "colecciones",
+      "conceptos": ["colecciones"],
+      "enunciado": "Un `Map<String, Integer>` sirve para…",
+      "correcta": "Asociar claves con valores (clave → valor)",
+      "distractores": [
+        "Listas ordenadas",
+        "Eliminar duplicados",
+        "Ejecutar hilos"
+      ],
+      "explicacion": "Cada clave aparece una sola vez: si vuelves a guardar con ella, el valor anterior se sustituye.",
+      "fuente": "Spring_learn (14-7), explicación añadida",
+      "verificada": false
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "titulo": "El cuarto de guardia",
+  "pasos": [
+    {
+      "titulo": "La frontera",
+      "texto": "Una línea separa lo que controlas de lo que no. **Cada flecha que la cruza** se enciende: ahí hace falta un control.",
+      "rotulos": { "r-fuera": "Todo puede ser mentira", "r-frontera": "Frontera de confianza", "r-dentro": "Lo tuyo" }
+    },
+    {
+      "titulo": "Seis preguntas",
+      "texto": "Sobre una misma flecha se pasan las seis letras de STRIDE. Cinco ya tienen defensa. **Una se queda en rojo**: eso es lo que buscabas.",
+      "rotulos": { "r-letras": "S · T · R · I · D · E" }
+    },
+    {
+      "titulo": "Cambiar la cerradura",
+      "texto": "La llave vieja está en manos de otro. Se pone una nueva, los programas pasan a ella y **se apaga la vieja**. Quien la tenía ya no abre nada.",
+      "rotulos": { "r-llaves": "Durante un rato valen las dos", "r-fuera": "La llave filtrada" }
+    },
+    {
+      "titulo": "De un cuarto a otro",
+      "texto": "Entra por el cuarto menos vigilado. Sin puertas dentro, **llega hasta la base**. Con ellas, se queda donde entró.",
+      "rotulos": { "r-correo": "Correos", "r-api": "API", "r-base": "Base de datos" }
+    },
+    {
+      "titulo": "El rastro",
+      "texto": "Cada intento deja una línea en un registro que solo admite añadir. Al juntarse muchas iguales, **suena el aviso**.",
+      "rotulos": { "r-registro": "Solo añadir", "r-aviso": "Muchos fallos en un minuto" }
+    }
+  ],
+  "cede": "Cada defensa cuesta dinero, tiempo o comodidad, y no se ponen todas. Se elige qué riesgos se aceptan y se deja escrito por qué, y qué haría cambiar de idea.",
+  "documentacion": [
+    { "titulo": "Modelar amenazas, en OWASP (en inglés)", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html" },
+    { "titulo": "Guardar secretos, en OWASP (en inglés)", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" },
+    { "titulo": "Confianza cero, NIST SP 800-207 (en inglés)", "url": "https://csrc.nist.gov/pubs/sp/800/207/final" }
+  ]
+}

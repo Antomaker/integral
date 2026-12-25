@@ -1,0 +1,36 @@
+{
+  "titulo": "La garita",
+  "pasos": [
+    {
+      "titulo": "Todo pasa por aquí",
+      "texto": "Llegan tres peticiones para tres controladores. Las tres cruzan **el mismo filtro**. A la segunda no la deja seguir, y su controlador no se entera.",
+      "rotulos": { "r-filtro": "Filtro", "r-controladores": "Controladores" }
+    },
+    {
+      "titulo": "Una vez la contraseña, después el token",
+      "texto": "Ana enseña su contraseña en la ventanilla y recibe un token. Desde ahí entra **con el token**, y la contraseña no vuelve a viajar.",
+      "rotulos": { "r-login": "POST /login", "r-filtro": "Authorization: Bearer" }
+    },
+    {
+      "titulo": "La firma",
+      "texto": "El servidor vuelve a sellar lo que ha llegado y **compara los sellos**. El de Ana coincide. El que alguien ha retocado, no.",
+      "rotulos": { "r-sello": "La clave", "r-datos": "Los datos", "r-firma": "La firma" }
+    },
+    {
+      "titulo": "401 y 403",
+      "texto": "El primero no trae token: **401**, no sé quién eres. La segunda sí, pero esta puerta no es para ella: **403**. La tercera tiene el rol, y pasa.",
+      "rotulos": { "r-filtro": "/admin", "r-no-sabe": "401", "r-no-puede": "403" }
+    },
+    {
+      "titulo": "Lo que dura un robo",
+      "texto": "Han copiado el token de Ana, y **entra** como si fuera ella. Cuando se acaba el tiempo deja de valer, sin que nadie haya hecho nada.",
+      "rotulos": { "r-reloj": "exp", "r-filtro": "La firma es buena" }
+    }
+  ],
+  "cede": "No hace falta buscar quién es cada uno en cada petición, a cambio de no poder echar a alguien al instante. Un token corto acorta el problema; no lo quita.",
+  "documentacion": [
+    { "titulo": "Arquitectura de Spring Security (en inglés)", "url": "https://docs.spring.io/spring-security/reference/servlet/architecture.html" },
+    { "titulo": "JSON Web Token, RFC 7519 (en inglés)", "url": "https://datatracker.ietf.org/doc/html/rfc7519" },
+    { "titulo": "Autorización, en OWASP (en inglés)", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" }
+  ]
+}

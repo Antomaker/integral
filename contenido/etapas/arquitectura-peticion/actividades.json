@@ -1,0 +1,6 @@
+[
+  {"tipo": "leccion", "id": "leccion", "titulo": "HTTP: pedir y responder", "roadmap": "Spring · 0.4 HTTP, APIs y el protocolo web"},
+  {"tipo": "pregunta", "id": "arquitectura-codigo", "titulo": "¿De quién es el fallo?", "conceptos": ["http"], "enunciado": "Pides `GET /productos/999` y ese producto no existe. La tienda funciona bien. ¿Qué código debe devolver?", "correcta": "`404 Not Found`", "distractores": ["`500 Internal Server Error`", "`201 Created`", "`400 Bad Request`"], "explicacion": "La petición está bien escrita y el servidor ha funcionado: simplemente no hay nada en esa ruta.", "trampa": "`500` dice que se ha roto el servidor. Devolverlo aquí haría buscar un fallo que no existe.", "fuente": "RFC 9110, apartados 15.5.5 y 15.6.1", "verificada": true},
+  {"tipo": "leccion", "id": "arquitectura-leccion-viaje", "titulo": "El viaje hasta el producto"},
+  {"tipo": "atlas", "id": "atlas-peticion", "titulo": "Cómo viaja una petición", "conceptos": ["latencia", "red"], "leccion": "peticion"}
+]

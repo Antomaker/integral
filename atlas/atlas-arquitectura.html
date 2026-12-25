@@ -1,0 +1,126 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Atlas de Arquitectura 3D</title>
+<meta name="claude:search" content="Atlas interactivo en 3D para aprender arquitectura de software: lecciones paso a paso, estilos y patrones con lo que ganas y lo que cedes, y un laboratorio donde cada decisión levanta un edificio que luego se pone a prueba. Maqueta isométrica con piezas doradas sobre pergamino, con tema oscuro. También: simulador de diseño de sistemas, juego de arquitectura, curso de system design.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/atlas.css">
+
+<div class="app">
+  <header class="top">
+    <h1>Atlas de Arquitectura 3D</h1>
+    <p>Recorre estilos y patrones, fija tus requisitos y mira qué cedes con cada decisión.</p>
+    <div class="tools">
+      <button class="hud" id="t-hud"></button>
+      <button class="tool" id="t-tema" aria-label="Tema oscuro" aria-pressed="false">Oscuro</button>
+      <button class="tool" id="t-labo" aria-pressed="false">Laboratorio · la obra</button>
+    </div>
+  </header>
+
+  <aside class="panel" aria-label="Catálogo"><div class="pad">
+    <div class="seg-ctl tri" role="tablist">
+      <button role="tab" id="tab-lec" aria-selected="false">Lecciones</button>
+      <button role="tab" id="tab-est" aria-selected="true">Estilos</button>
+      <button role="tab" id="tab-pat" aria-selected="false">Patrones</button>
+    </div>
+    <div id="cat" class="stack"></div>
+  </div></aside>
+
+  <section class="stage" aria-label="Maqueta 3D">
+    <div class="view" id="view">
+      <canvas id="gl"></canvas>
+      <div id="labels"></div>
+      <div class="hint" id="hint">Arrastra · acerca · clic en una pieza</div>
+      <div class="legend" id="legend"></div>
+      <div class="vtools" id="vtools" aria-label="Opciones de la vista">
+        <button class="tool" id="t-flow" aria-pressed="false">Flujo de datos</button>
+        <button class="tool" id="t-lab" aria-pressed="true">Etiquetas</button>
+        <button class="tool" id="t-spin" aria-pressed="true">Giro</button>
+        <button class="tool" id="t-fit">Centrar</button>
+        <button class="tool" id="t-snd" aria-pressed="true">Sonido</button>
+      </div>
+      <div class="rqtop" id="rqtop" hidden></div>
+      <div class="rqbot" id="rqbot" hidden></div>
+      <div class="toast" id="toast" role="status" hidden></div>
+    </div>
+    <article class="ficha" id="ficha" aria-live="polite"></article>
+  </section>
+
+  <aside class="panel" id="rpanel" aria-label="Fases del diseño"><div class="pad">
+    <div class="rnav" id="rnav">
+      <div class="seg-ctl five" role="tablist" aria-label="Fases del trabajo">
+        <button role="tab" id="rg-mis" aria-selected="false">Misiones</button>
+        <button role="tab" id="rg-def" aria-selected="true">1 Definir</button>
+        <button role="tab" id="rg-dis" aria-selected="false">2 Diseñar</button>
+        <button role="tab" id="rg-pro" aria-selected="false">3 Probar</button>
+        <button role="tab" id="rg-dec" aria-selected="false">4 Decidir</button>
+      </div>
+      <div class="subtabs" role="tablist" id="subtabs" aria-label="Apartados de la fase">
+        <button role="tab" id="rt-mis" aria-selected="false">Misiones</button>
+        <button role="tab" id="rt-nec" aria-selected="true">Necesidad</button>
+        <button role="tab" id="rt-req" aria-selected="false">Requisitos</button>
+        <button role="tab" id="rt-tec" aria-selected="false">Tecnología</button>
+        <button role="tab" id="rt-arc" aria-selected="false">Archivos</button>
+        <button role="tab" id="rt-met" aria-selected="false">Método</button>
+        <button role="tab" id="rt-ia" aria-selected="false">IA</button>
+        <button role="tab" id="rt-leg" aria-selected="false">Heredado</button>
+        <button role="tab" id="rt-scn" aria-selected="false">Escenarios</button>
+        <button role="tab" id="rt-atq" aria-selected="false">Ataques</button>
+        <button role="tab" id="rt-dat" aria-selected="false">Datos</button>
+        <button role="tab" id="rt-num" aria-selected="false">Números</button>
+        <button role="tab" id="rt-adr" aria-selected="false">Decisión</button>
+      </div>
+    </div>
+    <div class="pane" id="pane-mis" hidden></div>
+    <div class="pane" id="pane-num" hidden></div>
+    <div class="pane" id="pane-dat" hidden></div>
+    <div class="pane" id="pane-atq" hidden></div>
+    <div class="pane" id="pane-leg" hidden></div>
+    <div class="pane" id="pane-ruta" hidden></div>
+    <div class="pane" id="pane-obra" hidden></div>
+    <div class="pane" id="pane-scn" hidden></div>
+    <div class="pane" id="pane-adr" hidden></div>
+    <div class="pane" id="pane-nec"></div>
+    <div class="pane" id="pane-met" hidden></div>
+    <div class="pane" id="pane-ia" hidden></div>
+    <div class="pane" id="pane-tec" hidden></div>
+    <div class="pane" id="pane-arc" hidden></div>
+    <div class="pane" id="pane-req" hidden>
+    <div>
+      <h2 class="sec-t">Requisitos</h2>
+      <p class="sub">Cada nivel activa las opciones que suelen hacer falta para cumplirlo.</p>
+    </div>
+    <div id="reqs" class="stack"></div>
+    <div class="mkey"><span>▮ alcanzado</span><span>| objetivo</span><span>▨ fuera del alcance del estilo</span></div>
+
+    <div>
+      <h2 class="sec-t">Lo que sacrificas</h2>
+      <p class="sub">Cuanto más llena la barra, más cedes. Gris: lo trae el estilo. Naranja: lo añaden tus opciones.</p>
+    </div>
+    <div id="burden" class="stack"></div>
+
+    <div>
+      <h2 class="sec-t">Estilos que mejor encajan</h2>
+      <p class="sub">Ordenados por requisitos cumplidos, menor sacrificio y encaje con tu análisis de necesidades.</p>
+    </div>
+    <div id="rank" class="rank"></div>
+
+    <div>
+      <h2 class="sec-t" id="opt-t">Opciones activas</h2>
+      <p class="sub">Desmarca una para ver cómo cambian el sistema y sus costes.</p>
+    </div>
+    <div id="opts"></div>
+    <p class="note">Modelo heurístico para comparar decisiones. No sustituye mediciones, pruebas de carga ni un análisis de riesgos.</p>
+    </div>
+    <div id="rnext"></div>
+  </div></aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" integrity="sha384-fljlqkjWlmSFjkESkQvm77heIZpoWmXEOzlCA7kOpGUH+95Zk0yGfQieWM2q136E" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="js/01-datos.js"></script>
+<script src="js/02-interfaz.js"></script>
+<script src="js/03-analisis.js"></script>
+<script src="js/04-leccion.js"></script>
+<script src="js/05-misiones.js"></script>
+<script src="js/06-escena3d.js"></script>
+<script src="js/07-obra.js"></script>
+<script src="js/08-app.js"></script>

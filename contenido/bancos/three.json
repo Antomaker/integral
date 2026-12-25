@@ -1,0 +1,1613 @@
+{
+  "titulo": "Three.js",
+  "ruta": "arquitectura",
+  "simulacro": {
+    "preguntas": 20,
+    "minutos": 25
+  },
+  "temas": {
+    "escena": {
+      "titulo": "Escena, cámara y pintor",
+      "doc": "https://threejs.org/manual/#en/fundamentals"
+    },
+    "objetos": {
+      "titulo": "Mallas y grupos",
+      "doc": "https://threejs.org/manual/#en/scenegraph"
+    },
+    "camara": {
+      "titulo": "La cámara y el tamaño",
+      "doc": "https://threejs.org/manual/#en/responsive"
+    },
+    "animacion": {
+      "titulo": "Animar con el tiempo",
+      "doc": "https://threejs.org/manual/#en/rendering-on-demand"
+    },
+    "materiales": {
+      "titulo": "Luz, materiales y color",
+      "doc": "https://threejs.org/manual/#en/materials"
+    },
+    "sombras": {
+      "titulo": "Sombras",
+      "doc": "https://threejs.org/manual/#en/shadows"
+    },
+    "modelos": {
+      "titulo": "Modelos de Blender",
+      "doc": "https://threejs.org/manual/#en/load-gltf"
+    },
+    "raton": {
+      "titulo": "Pulsar y girar",
+      "doc": "https://threejs.org/manual/#en/picking"
+    },
+    "rendimiento": {
+      "titulo": "Que vaya fluido",
+      "doc": "https://threejs.org/manual/#en/optimize-lots-of-objects"
+    },
+    "limpiar": {
+      "titulo": "Liberar la memoria",
+      "doc": "https://threejs.org/manual/#en/how-to-dispose-of-objects"
+    },
+    "accesible": {
+      "titulo": "Para todo el mundo",
+      "doc": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"
+    },
+    "r3f": {
+      "titulo": "La escena como componentes",
+      "doc": "https://r3f.docs.pmnd.rs/getting-started/your-first-scene"
+    },
+    "fotogramas": {
+      "titulo": "Animar sin repintar",
+      "doc": "https://r3f.docs.pmnd.rs/advanced/pitfalls"
+    },
+    "cargar-r3f": {
+      "titulo": "Modelos en React",
+      "doc": "https://r3f.docs.pmnd.rs/tutorials/loading-models"
+    },
+    "datos-3d": {
+      "titulo": "Productos de la API en 3D",
+      "doc": "https://r3f.docs.pmnd.rs/api/events"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "three-escena-01",
+      "tema": "escena",
+      "conceptos": [
+        "three-piezas"
+      ],
+      "enunciado": "¿Qué hace falta como mínimo para ver un cubo?",
+      "correcta": "Escena, cámara y renderer",
+      "distractores": [
+        "Escena, luz y sombra",
+        "Cámara, textura y luz ambiente",
+        "Un modelo `.glb` y un renderer"
+      ],
+      "explicacion": "Con `MeshBasicMaterial` ni siquiera hace falta luz.",
+      "fuente": "https://threejs.org/manual/#en/fundamentals",
+      "verificada": true
+    },
+    {
+      "id": "three-escena-02",
+      "tema": "escena",
+      "conceptos": [
+        "three-camara-dentro"
+      ],
+      "enunciado": "El cubo y la cámara están en `(0, 0, 0)`. ¿Qué se ve?",
+      "correcta": "Nada: la cámara está dentro",
+      "distractores": [
+        "El cubo ocupa toda la pantalla de rojo",
+        "Un cubo muy pequeño",
+        "Un error en la consola"
+      ],
+      "explicacion": "Las caras se dibujan solo por fuera. Hay que alejar la cámara.",
+      "trampa": "Parece que no se dibuja, pero no hay ningún error.",
+      "fuente": "https://threejs.org/manual/#en/fundamentals",
+      "verificada": true
+    },
+    {
+      "id": "three-escena-03",
+      "tema": "escena",
+      "conceptos": [
+        "three-ejes"
+      ],
+      "enunciado": "¿Hacia dónde crece `z` en Three.js?",
+      "correcta": "Hacia quien mira",
+      "distractores": [
+        "Hacia el fondo de la pantalla",
+        "Hacia arriba",
+        "Hacia la izquierda"
+      ],
+      "explicacion": "Por eso la cámara se separa con `z` positivo.",
+      "fuente": "https://threejs.org/manual/#en/fundamentals",
+      "verificada": true
+    },
+    {
+      "id": "three-escena-04",
+      "tema": "escena",
+      "conceptos": [
+        "three-render"
+      ],
+      "enunciado": "Cambias `cubo.position.x` después de `render()`. ¿Qué pasa en la pantalla?",
+      "correcta": "Nada hasta otro `render()`",
+      "distractores": [
+        "El cubo se mueve al momento",
+        "El cubo desaparece hasta recargar",
+        "Three.js lanza un aviso"
+      ],
+      "explicacion": "`render` hace una sola imagen.",
+      "fuente": "https://threejs.org/manual/#en/fundamentals",
+      "verificada": true
+    },
+    {
+      "id": "three-escena-05",
+      "tema": "escena",
+      "conceptos": [
+        "three-anadir"
+      ],
+      "enunciado": "Creas una malla y no sale, sin errores. ¿Qué compruebas primero?",
+      "correcta": "Que hiciste `escena.add`",
+      "distractores": [
+        "Que el archivo se llama `index.js`",
+        "Que hay sombras activas",
+        "Que tiene textura"
+      ],
+      "explicacion": "Crear un objeto no lo mete en la escena.",
+      "fuente": "https://threejs.org/manual/#en/fundamentals",
+      "verificada": true
+    },
+    {
+      "id": "three-escena-06",
+      "tema": "escena",
+      "conceptos": [
+        "three-peso"
+      ],
+      "enunciado": "Solo quieres que un icono gire al pasar el ratón. ¿Qué eliges?",
+      "correcta": "Una animación de CSS",
+      "distractores": [
+        "Three.js con una escena mínima",
+        "React Three Fiber",
+        "Un vídeo en bucle"
+      ],
+      "explicacion": "Three.js añade cientos de kB para algo que CSS ya hace.",
+      "fuente": "https://threejs.org/manual/#en/fundamentals",
+      "verificada": true
+    },
+    {
+      "id": "three-objetos-01",
+      "tema": "objetos",
+      "conceptos": [
+        "three-malla"
+      ],
+      "enunciado": "¿Qué une una `Mesh`?",
+      "correcta": "Geometría y material",
+      "distractores": [
+        "Cámara y luz",
+        "Escena y cámara, para poder dibujar",
+        "Textura y sombra"
+      ],
+      "explicacion": "La geometría es la forma; el material, cómo se ve.",
+      "fuente": "https://threejs.org/manual/#en/scenegraph",
+      "verificada": true
+    },
+    {
+      "id": "three-objetos-02",
+      "tema": "objetos",
+      "conceptos": [
+        "three-radianes"
+      ],
+      "enunciado": "¿Cómo giras un objeto 90 grados en `y`?",
+      "correcta": "`rotation.y = Math.PI / 2`",
+      "distractores": [
+        "`rotation.y = 90`",
+        "`rotation.y = Math.PI`",
+        "`rotateDegrees('y', 90)`"
+      ],
+      "explicacion": "Los ángulos van en radianes. Media vuelta es `Math.PI`.",
+      "trampa": "`90` no falla: son 90 radianes, unas catorce vueltas.",
+      "fuente": "https://threejs.org/manual/#en/scenegraph",
+      "verificada": true
+    },
+    {
+      "id": "three-objetos-03",
+      "tema": "objetos",
+      "conceptos": [
+        "three-jerarquia"
+      ],
+      "enunciado": "Un grupo está en `x = 2` y su hijo en `x = 1`. ¿Dónde está el hijo en la escena?",
+      "correcta": "En `x = 3`",
+      "distractores": [
+        "En `x = 1`",
+        "En `x = 2`",
+        "En `x = 1.5`"
+      ],
+      "explicacion": "La posición de un hijo es respecto a su padre.",
+      "fuente": "https://threejs.org/manual/#en/scenegraph",
+      "verificada": true
+    },
+    {
+      "id": "three-objetos-04",
+      "tema": "objetos",
+      "conceptos": [
+        "three-mundo"
+      ],
+      "enunciado": "¿Cómo sabes la posición real de un objeto dentro de varios grupos?",
+      "correcta": "Con `getWorldPosition`",
+      "distractores": [
+        "Leyendo `position` directamente",
+        "Sumando a mano sus escalas",
+        "Con `camera.position`"
+      ],
+      "explicacion": "`position` solo cuenta desde su padre.",
+      "fuente": "https://threejs.org/manual/#en/scenegraph",
+      "verificada": true
+    },
+    {
+      "id": "three-objetos-05",
+      "tema": "objetos",
+      "conceptos": [
+        "three-compartir"
+      ],
+      "enunciado": "Cien cubos iguales de tamaño, con colores distintos. ¿Qué pueden compartir?",
+      "correcta": "La geometría",
+      "distractores": [
+        "El material",
+        "Nada: cada malla necesita la suya",
+        "La posición"
+      ],
+      "explicacion": "Una misma geometría sirve para muchas mallas y ahorra memoria.",
+      "fuente": "https://threejs.org/manual/#en/scenegraph",
+      "verificada": true
+    },
+    {
+      "id": "three-objetos-06",
+      "tema": "objetos",
+      "conceptos": [
+        "three-grupo"
+      ],
+      "enunciado": "Quieres mover un coche con sus cuatro ruedas. ¿Qué haces?",
+      "correcta": "Meterlo todo en un `Group`",
+      "distractores": [
+        "Mover cinco objetos con la misma cuenta",
+        "Mover la cámara al revés",
+        "Unir sus materiales"
+      ],
+      "explicacion": "Los hijos siguen al padre.",
+      "fuente": "https://threejs.org/manual/#en/scenegraph",
+      "verificada": true
+    },
+    {
+      "id": "three-camara-01",
+      "tema": "camara",
+      "conceptos": [
+        "three-fov"
+      ],
+      "enunciado": "En `PerspectiveCamera(75, …)`, ¿qué es 75?",
+      "correcta": "El ángulo de visión vertical",
+      "distractores": [
+        "La distancia al objeto",
+        "El ángulo de visión horizontal",
+        "Los fotogramas por segundo"
+      ],
+      "explicacion": "Va en grados, al contrario que los giros.",
+      "fuente": "https://threejs.org/manual/#en/responsive",
+      "verificada": true
+    },
+    {
+      "id": "three-camara-02",
+      "tema": "camara",
+      "conceptos": [
+        "three-proyeccion"
+      ],
+      "enunciado": "Al ensanchar la ventana, el cubo sale aplastado. Ya cambiaste `aspect`. ¿Qué falta?",
+      "correcta": "`updateProjectionMatrix()`",
+      "distractores": [
+        "`camara.lookAt(0, 0, 0)`",
+        "Crear otra escena",
+        "`cubo.scale.set(1, 1, 1)`"
+      ],
+      "explicacion": "La cámara no rehace su proyección hasta que se lo pides.",
+      "trampa": "Cambiar `aspect` solo no tiene ningún efecto.",
+      "fuente": "https://threejs.org/manual/#en/responsive",
+      "verificada": true
+    },
+    {
+      "id": "three-camara-03",
+      "tema": "camara",
+      "conceptos": [
+        "three-limites"
+      ],
+      "enunciado": "El límite lejano (`far`) es 2 y el cubo está a 3. ¿Qué se ve?",
+      "correcta": "Nada",
+      "distractores": [
+        "El cubo, borroso",
+        "El cubo, más pequeño de lo normal",
+        "La mitad del cubo"
+      ],
+      "explicacion": "Solo se dibuja lo que hay entre `near` y `far`.",
+      "fuente": "https://threejs.org/manual/#en/responsive",
+      "verificada": true
+    },
+    {
+      "id": "three-camara-04",
+      "tema": "camara",
+      "conceptos": [
+        "three-densidad"
+      ],
+      "enunciado": "¿Por qué `Math.min(window.devicePixelRatio, 2)`?",
+      "correcta": "Para no dibujar píxeles de más",
+      "distractores": [
+        "Para que se vea en blanco y negro",
+        "Porque Three.js no admite más de 2",
+        "Para que el cubo no se deforme"
+      ],
+      "explicacion": "Con densidad 3 se dibujan nueve píxeles por cada uno, y apenas se nota.",
+      "fuente": "https://threejs.org/manual/#en/responsive",
+      "verificada": true
+    },
+    {
+      "id": "three-camara-05",
+      "tema": "camara",
+      "conceptos": [
+        "three-coste-densidad"
+      ],
+      "enunciado": "Pasas la densidad de 1 a 2. ¿Cuántos píxeles más se dibujan?",
+      "correcta": "Cuatro veces más",
+      "distractores": [
+        "El doble",
+        "Los mismos, más nítidos",
+        "Ocho veces más"
+      ],
+      "explicacion": "Se dobla el ancho y también el alto.",
+      "fuente": "https://threejs.org/manual/#en/responsive",
+      "verificada": true
+    },
+    {
+      "id": "three-camara-06",
+      "tema": "camara",
+      "conceptos": [
+        "three-estilo"
+      ],
+      "enunciado": "En `setSize(ancho, alto, false)`, ¿para qué sirve el `false`?",
+      "correcta": "Deja el tamaño visible a tu CSS",
+      "distractores": [
+        "Apaga la nitidez en pantallas densas",
+        "Evita que se dibuje",
+        "Quita el fondo"
+      ],
+      "explicacion": "Sin él, Three.js escribe el ancho y el alto en el estilo del lienzo.",
+      "fuente": "https://threejs.org/manual/#en/responsive",
+      "verificada": true
+    },
+    {
+      "id": "three-animacion-01",
+      "tema": "animacion",
+      "conceptos": [
+        "three-delta"
+      ],
+      "enunciado": "`cubo.rotation.y += 0.01` en cada fotograma. ¿Qué pasa en una pantalla de 144 Hz?",
+      "correcta": "Gira más rápido que en una de 60",
+      "distractores": [
+        "Gira igual que en una de 60 Hz",
+        "Gira más lento que en una de 60",
+        "No gira"
+      ],
+      "explicacion": "Suma lo mismo más veces por segundo.",
+      "trampa": "En tu pantalla se ve bien, y por eso cuesta descubrirlo.",
+      "fuente": "https://threejs.org/manual/#en/rendering-on-demand",
+      "verificada": true
+    },
+    {
+      "id": "three-animacion-02",
+      "tema": "animacion",
+      "conceptos": [
+        "three-delta"
+      ],
+      "enunciado": "¿Qué devuelve `getDelta()`?",
+      "correcta": "Segundos desde el fotograma anterior",
+      "distractores": [
+        "Los fotogramas por segundo de la pantalla",
+        "Milisegundos desde que se abrió la página",
+        "El ángulo girado"
+      ],
+      "explicacion": "Multiplicado por la velocidad, da el avance de ese fotograma.",
+      "fuente": "https://threejs.org/manual/#en/rendering-on-demand",
+      "verificada": true
+    },
+    {
+      "id": "three-animacion-03",
+      "tema": "animacion",
+      "conceptos": [
+        "three-timer"
+      ],
+      "enunciado": "Un tutorial usa `THREE.Clock` y la consola avisa. ¿Qué pones?",
+      "correcta": "`THREE.Timer`",
+      "distractores": [
+        "`setInterval`",
+        "`Date.now()` en cada malla",
+        "Una versión antigua de Three.js"
+      ],
+      "explicacion": "`Clock` está retirado desde la versión 183.",
+      "fuente": "https://threejs.org/manual/#en/rendering-on-demand",
+      "verificada": true
+    },
+    {
+      "id": "three-animacion-04",
+      "tema": "animacion",
+      "conceptos": [
+        "three-timer"
+      ],
+      "enunciado": "Con `Timer`, `getDelta()` siempre da 0. ¿Qué olvidaste?",
+      "correcta": "Llamar a `reloj.update()`",
+      "distractores": [
+        "Llamar a `reloj.start()`",
+        "Poner una luz",
+        "Convertir a radianes"
+      ],
+      "explicacion": "`Timer` se actualiza una vez por fotograma, y tú decides cuándo.",
+      "fuente": "https://threejs.org/manual/#en/rendering-on-demand",
+      "verificada": true
+    },
+    {
+      "id": "three-animacion-05",
+      "tema": "animacion",
+      "conceptos": [
+        "three-bucle"
+      ],
+      "enunciado": "¿Qué ventaja tiene `setAnimationLoop` frente a `setInterval`?",
+      "correcta": "Va al ritmo de la pantalla",
+      "distractores": [
+        "Funciona sin renderer",
+        "Permite fotogramas más largos y precisos",
+        "Se ejecuta en otro hilo"
+      ],
+      "explicacion": "Con la pestaña oculta, además, se frena.",
+      "fuente": "https://threejs.org/manual/#en/rendering-on-demand",
+      "verificada": true
+    },
+    {
+      "id": "three-animacion-06",
+      "tema": "animacion",
+      "conceptos": [
+        "three-demanda"
+      ],
+      "enunciado": "Un producto en 3D solo cambia cuando alguien lo gira. ¿Cómo lo dibujas?",
+      "correcta": "Solo cuando cambia",
+      "distractores": [
+        "A 60 por segundo, siempre",
+        "Una sola vez, al cargar",
+        "Con `setInterval` cada segundo"
+      ],
+      "explicacion": "Dibujar una escena quieta gasta batería para nada.",
+      "fuente": "https://threejs.org/manual/#en/rendering-on-demand",
+      "verificada": true
+    },
+    {
+      "id": "three-materiales-01",
+      "tema": "materiales",
+      "conceptos": [
+        "three-sin-luz"
+      ],
+      "enunciado": "Cambias a `MeshStandardMaterial` y el cubo sale negro. ¿Por qué?",
+      "correcta": "No hay ninguna luz",
+      "distractores": [
+        "El color no es válido",
+        "Falta una textura",
+        "Falta activar las sombras del renderer"
+      ],
+      "explicacion": "El material estándar responde a la luz. El básico, no.",
+      "fuente": "https://threejs.org/manual/#en/materials",
+      "verificada": true
+    },
+    {
+      "id": "three-materiales-02",
+      "tema": "materiales",
+      "conceptos": [
+        "three-basico"
+      ],
+      "enunciado": "¿Qué material se ve igual con luces y sin ellas?",
+      "correcta": "`MeshBasicMaterial`",
+      "distractores": [
+        "`MeshStandardMaterial`",
+        "`MeshLambertMaterial`",
+        "Todos, si tienen color"
+      ],
+      "explicacion": "Pinta un color plano. Es útil para comprobar si el fallo es la luz.",
+      "fuente": "https://threejs.org/manual/#en/materials",
+      "verificada": true
+    },
+    {
+      "id": "three-materiales-03",
+      "tema": "materiales",
+      "conceptos": [
+        "three-ambiente"
+      ],
+      "enunciado": "Solo tienes `AmbientLight` y todo parece plano. ¿Qué añades?",
+      "correcta": "Una luz con dirección",
+      "distractores": [
+        "Otra luz ambiente más fuerte",
+        "Más triángulos",
+        "Más densidad de píxeles"
+      ],
+      "explicacion": "La luz ambiente llega igual a todas las caras y no da volumen.",
+      "fuente": "https://threejs.org/manual/#en/materials",
+      "verificada": true
+    },
+    {
+      "id": "three-materiales-04",
+      "tema": "materiales",
+      "conceptos": [
+        "three-metal"
+      ],
+      "enunciado": "Un material con `metalness: 1` se ve casi negro aunque hay luz. ¿Qué falta?",
+      "correcta": "Un entorno que reflejar",
+      "distractores": [
+        "Otra luz ambiente",
+        "Un color más claro en la textura",
+        "`castShadow`"
+      ],
+      "explicacion": "Un metal casi solo enseña reflejos. Se le da `escena.environment`.",
+      "fuente": "https://threejs.org/manual/#en/materials",
+      "verificada": true
+    },
+    {
+      "id": "three-materiales-05",
+      "tema": "materiales",
+      "conceptos": [
+        "three-color"
+      ],
+      "enunciado": "Cargas la foto de una madera y sale lavada. ¿Qué olvidaste?",
+      "correcta": "`colorSpace = SRGBColorSpace`",
+      "distractores": [
+        "`needsUpdate = false`",
+        "Guardarla en formato `.glb` antes de cargarla",
+        "`metalness = 1`"
+      ],
+      "explicacion": "Sin decir el espacio de color, los tonos salen más claros.",
+      "fuente": "https://threejs.org/manual/#en/materials",
+      "verificada": true
+    },
+    {
+      "id": "three-materiales-06",
+      "tema": "materiales",
+      "conceptos": [
+        "three-rugosidad"
+      ],
+      "enunciado": "¿Qué da `roughness: 0`?",
+      "correcta": "Una superficie de espejo",
+      "distractores": [
+        "Una superficie mate",
+        "Un objeto transparente",
+        "Un objeto sin color ni sombra"
+      ],
+      "explicacion": "De 0, espejo, a 1, mate.",
+      "fuente": "https://threejs.org/manual/#en/materials",
+      "verificada": true
+    },
+    {
+      "id": "three-sombras-01",
+      "tema": "sombras",
+      "conceptos": [
+        "three-cuatro"
+      ],
+      "enunciado": "¿Qué **no** hace falta para que un cubo dé sombra en el suelo?",
+      "correcta": "Una textura en el suelo",
+      "distractores": [
+        "`castShadow` en la luz",
+        "`receiveShadow` en el suelo",
+        "`shadowMap.enabled` en el renderer"
+      ],
+      "explicacion": "Hacen falta renderer, luz, quien proyecta y quien recibe.",
+      "fuente": "https://threejs.org/manual/#en/shadows",
+      "verificada": true
+    },
+    {
+      "id": "three-sombras-02",
+      "tema": "sombras",
+      "conceptos": [
+        "three-cuatro"
+      ],
+      "enunciado": "Falta `receiveShadow` en el suelo. ¿Qué ocurre?",
+      "correcta": "No hay sombra ni aviso",
+      "distractores": [
+        "Error al dibujar",
+        "La sombra sale más clara",
+        "La sombra sale sobre el propio cubo"
+      ],
+      "explicacion": "Si falta cualquiera de las cuatro, no se ve y nadie lo dice.",
+      "fuente": "https://threejs.org/manual/#en/shadows",
+      "verificada": true
+    },
+    {
+      "id": "three-sombras-03",
+      "tema": "sombras",
+      "conceptos": [
+        "three-mapa"
+      ],
+      "enunciado": "La sombra se ve a cuadros. ¿Qué pruebas primero?",
+      "correcta": "Reducir la zona que cubre la luz",
+      "distractores": [
+        "Añadir más luces con sombra",
+        "Quitar `castShadow` del cubo",
+        "Subir la luz ambiente de la escena"
+      ],
+      "explicacion": "El mismo mapa repartido en menos espacio da más detalle y no cuesta más.",
+      "fuente": "https://threejs.org/manual/#en/shadows",
+      "verificada": true
+    },
+    {
+      "id": "three-sombras-04",
+      "tema": "sombras",
+      "conceptos": [
+        "three-bias"
+      ],
+      "enunciado": "Una cara iluminada sale con rayas. ¿Qué ajustas?",
+      "correcta": "`shadow.bias`",
+      "distractores": [
+        "`camera.fov`",
+        "`roughness`",
+        "`shadowMap.enabled`"
+      ],
+      "explicacion": "Se da sombra a sí misma por falta de precisión.",
+      "fuente": "https://threejs.org/manual/#en/shadows",
+      "verificada": true
+    },
+    {
+      "id": "three-sombras-05",
+      "tema": "sombras",
+      "conceptos": [
+        "three-coste"
+      ],
+      "enunciado": "¿Por qué una `PointLight` con sombra es cara?",
+      "correcta": "Dibuja la escena seis veces",
+      "distractores": [
+        "Porque usa un material distinto",
+        "Porque necesita seis luces más",
+        "Porque triplica los triángulos del modelo"
+      ],
+      "explicacion": "Mira en todas direcciones, y necesita un mapa por cada una.",
+      "fuente": "https://threejs.org/manual/#en/shadows",
+      "verificada": true
+    },
+    {
+      "id": "three-sombras-06",
+      "tema": "sombras",
+      "conceptos": [
+        "three-alternativa"
+      ],
+      "enunciado": "El objeto no se mueve y la web va justa. ¿Qué haces con su sombra?",
+      "correcta": "Pintarla en la textura",
+      "distractores": [
+        "Usar dos luces más pequeñas",
+        "Subir el mapa a 8192 para compensar",
+        "Quitar la luz principal"
+      ],
+      "explicacion": "Una sombra ya dibujada no se calcula en cada fotograma.",
+      "fuente": "https://threejs.org/manual/#en/shadows",
+      "verificada": true
+    },
+    {
+      "id": "three-modelos-01",
+      "tema": "modelos",
+      "conceptos": [
+        "three-formato"
+      ],
+      "enunciado": "¿Qué formato exportas desde Blender para la web?",
+      "correcta": "glTF (`.glb`)",
+      "distractores": [
+        "`.blend`",
+        "`.psd`",
+        "`.mp4` con el modelo girando"
+      ],
+      "explicacion": "Lleva geometría, materiales y animaciones, y está pensado para transmitirse.",
+      "fuente": "https://threejs.org/manual/#en/load-gltf",
+      "verificada": true
+    },
+    {
+      "id": "three-modelos-02",
+      "tema": "modelos",
+      "conceptos": [
+        "three-error"
+      ],
+      "enunciado": "`Unexpected token '<', \"<!doctype \"…` al cargar un `.glb`. ¿Qué pasa?",
+      "correcta": "La dirección es incorrecta",
+      "distractores": [
+        "El modelo tiene demasiados triángulos",
+        "El archivo está comprimido con Draco",
+        "Falta una luz"
+      ],
+      "explicacion": "El servidor contestó con una página HTML en lugar del modelo.",
+      "trampa": "El mensaje habla de JSON y despista: mira la pestaña Red.",
+      "fuente": "https://threejs.org/manual/#en/load-gltf",
+      "verificada": true
+    },
+    {
+      "id": "three-modelos-03",
+      "tema": "modelos",
+      "conceptos": [
+        "three-mezclador"
+      ],
+      "enunciado": "`accion.play()` no mueve nada. ¿Qué falta en el bucle?",
+      "correcta": "`mezclador.update(delta)`",
+      "distractores": [
+        "`accion.play()` otra vez en cada fotograma",
+        "`escena.add(accion)`",
+        "`clip.start()`"
+      ],
+      "explicacion": "El mezclador avanza solo si le dices cuánto tiempo pasó.",
+      "fuente": "https://threejs.org/manual/#en/load-gltf",
+      "verificada": true
+    },
+    {
+      "id": "three-modelos-04",
+      "tema": "modelos",
+      "conceptos": [
+        "three-final"
+      ],
+      "enunciado": "Quieres que el gesto ocurra una vez y se quede al final. ¿Qué usas?",
+      "correcta": "`LoopOnce` y `clampWhenFinished`",
+      "distractores": [
+        "`LoopRepeat` y luego `stop()`",
+        "Una animación muy larga en Blender",
+        "`setTimeout` con `escena.remove`"
+      ],
+      "explicacion": "Sin `clampWhenFinished` vuelve a la postura inicial.",
+      "fuente": "https://threejs.org/manual/#en/load-gltf",
+      "verificada": true
+    },
+    {
+      "id": "three-modelos-05",
+      "tema": "modelos",
+      "conceptos": [
+        "three-invisible"
+      ],
+      "enunciado": "El modelo carga sin errores y no se ve. ¿Qué sospechas?",
+      "correcta": "Escala o posición de cámara",
+      "distractores": [
+        "La versión de Vite",
+        "Que falta `npm install`",
+        "Que glTF no admite materiales con color"
+      ],
+      "explicacion": "Puede medir 100 unidades, o 0,01. Mide su caja con `Box3`.",
+      "fuente": "https://threejs.org/manual/#en/load-gltf",
+      "verificada": true
+    },
+    {
+      "id": "three-modelos-06",
+      "tema": "modelos",
+      "conceptos": [
+        "three-compresion"
+      ],
+      "enunciado": "Tu modelo pesa 200 kB. ¿Usas Draco?",
+      "correcta": "No compensa",
+      "distractores": [
+        "Sí, siempre es más rápido",
+        "Sí, porque sin él no carga",
+        "No, porque borra las animaciones"
+      ],
+      "explicacion": "Hay que descargar y ejecutar el descompresor.",
+      "fuente": "https://threejs.org/manual/#en/load-gltf",
+      "verificada": true
+    },
+    {
+      "id": "three-raton-01",
+      "tema": "raton",
+      "conceptos": [
+        "three-rayo"
+      ],
+      "enunciado": "¿Cómo sabes qué cubo se ha pulsado?",
+      "correcta": "Con un `Raycaster`",
+      "distractores": [
+        "Con `cubo.addEventListener`",
+        "Con el `id` del cubo en el HTML",
+        "Con `document.elementFromPoint`"
+      ],
+      "explicacion": "Para el navegador solo existe el `<canvas>`.",
+      "fuente": "https://threejs.org/manual/#en/picking",
+      "verificada": true
+    },
+    {
+      "id": "three-raton-02",
+      "tema": "raton",
+      "conceptos": [
+        "three-coordenadas"
+      ],
+      "enunciado": "¿En qué coordenadas espera el ratón `setFromCamera`?",
+      "correcta": "De −1 a 1, con el centro en 0",
+      "distractores": [
+        "En píxeles de la ventana",
+        "De 0 a 1, desde la esquina superior izquierda",
+        "En metros"
+      ],
+      "explicacion": "Hay que convertir los píxeles antes.",
+      "fuente": "https://threejs.org/manual/#en/picking",
+      "verificada": true
+    },
+    {
+      "id": "three-raton-03",
+      "tema": "raton",
+      "conceptos": [
+        "three-signo"
+      ],
+      "enunciado": "¿Por qué la `y` lleva el signo cambiado?",
+      "correcta": "En la página crece hacia abajo",
+      "distractores": [
+        "Porque la cámara mira al revés",
+        "Porque el ratón mide en radianes",
+        "Porque `clientY` siempre llega en negativo"
+      ],
+      "explicacion": "En 3D crece hacia arriba.",
+      "fuente": "https://threejs.org/manual/#en/picking",
+      "verificada": true
+    },
+    {
+      "id": "three-raton-04",
+      "tema": "raton",
+      "conceptos": [
+        "three-lienzo"
+      ],
+      "enunciado": "El clic falla solo cuando el lienzo no ocupa toda la ventana. ¿Por qué?",
+      "correcta": "Usas `window.innerWidth`",
+      "distractores": [
+        "El rayo no llega tan lejos",
+        "El lienzo pierde el contexto",
+        "Falta `camara.lookAt`"
+      ],
+      "explicacion": "Mide el lienzo con `getBoundingClientRect()`.",
+      "trampa": "En una demo a pantalla completa funciona.",
+      "fuente": "https://threejs.org/manual/#en/picking",
+      "verificada": true
+    },
+    {
+      "id": "three-raton-05",
+      "tema": "raton",
+      "conceptos": [
+        "three-orden"
+      ],
+      "enunciado": "`intersectObjects` devuelve tres objetos. ¿Cuál está más cerca?",
+      "correcta": "El primero",
+      "distractores": [
+        "El último",
+        "El del medio",
+        "No se sabe: hay que ordenarlos a mano"
+      ],
+      "explicacion": "La lista viene ordenada por distancia.",
+      "fuente": "https://threejs.org/manual/#en/picking",
+      "verificada": true
+    },
+    {
+      "id": "three-raton-06",
+      "tema": "raton",
+      "conceptos": [
+        "three-piezas"
+      ],
+      "enunciado": "Pulsas el robot y `object` es «tornillo 3». ¿Qué haces?",
+      "correcta": "Subir por `parent`",
+      "distractores": [
+        "Borrar los tornillos",
+        "Lanzar tres rayos desde la cámara",
+        "Cambiar el nombre al tornillo"
+      ],
+      "explicacion": "Un modelo son muchas mallas. Subes hasta el grupo que te interesa.",
+      "fuente": "https://threejs.org/manual/#en/picking",
+      "verificada": true
+    },
+    {
+      "id": "three-rendimiento-01",
+      "tema": "rendimiento",
+      "conceptos": [
+        "three-medir"
+      ],
+      "enunciado": "Una escena va lenta. ¿Qué miras primero?",
+      "correcta": "`renderer.info.render`",
+      "distractores": [
+        "El número de líneas de código",
+        "La versión del navegador",
+        "El color de fondo de la escena"
+      ],
+      "explicacion": "Dice cuántas llamadas y triángulos hay. Sin medir, se adivina.",
+      "fuente": "https://threejs.org/manual/#en/optimize-lots-of-objects",
+      "verificada": true
+    },
+    {
+      "id": "three-rendimiento-02",
+      "tema": "rendimiento",
+      "conceptos": [
+        "three-instancias"
+      ],
+      "enunciado": "1.000 árboles iguales. ¿Qué usas?",
+      "correcta": "Un `InstancedMesh`",
+      "distractores": [
+        "1.000 `Mesh` con la misma geometría",
+        "1.000 materiales",
+        "1.000 grupos con un árbol cada uno"
+      ],
+      "explicacion": "Pasas de 1.000 llamadas a una.",
+      "fuente": "https://threejs.org/manual/#en/optimize-lots-of-objects",
+      "verificada": true
+    },
+    {
+      "id": "three-rendimiento-03",
+      "tema": "rendimiento",
+      "conceptos": [
+        "three-compartir"
+      ],
+      "enunciado": "1.000 `Mesh` comparten geometría y material. ¿Cuántas llamadas de dibujo hay?",
+      "correcta": "1.000",
+      "distractores": [
+        "1",
+        "2",
+        "12.000"
+      ],
+      "explicacion": "Compartir ahorra memoria, no llamadas. Para eso están las instancias.",
+      "trampa": "Compartir e instanciar suenan igual y no lo son.",
+      "fuente": "https://threejs.org/manual/#en/optimize-lots-of-objects",
+      "verificada": true
+    },
+    {
+      "id": "three-rendimiento-04",
+      "tema": "rendimiento",
+      "conceptos": [
+        "three-presupuesto"
+      ],
+      "enunciado": "A 60 fotogramas por segundo, ¿cuánto tiempo hay para cada uno?",
+      "correcta": "Unos 16,7 ms",
+      "distractores": [
+        "60 ms",
+        "1 ms",
+        "Unos 160 ms, repartidos"
+      ],
+      "explicacion": "1.000 dividido entre 60.",
+      "fuente": "https://threejs.org/manual/#en/optimize-lots-of-objects",
+      "verificada": true
+    },
+    {
+      "id": "three-rendimiento-05",
+      "tema": "rendimiento",
+      "conceptos": [
+        "three-texturas"
+      ],
+      "enunciado": "Una textura de 4096 × 4096 pesa 1 MB en disco. ¿Y en la tarjeta gráfica?",
+      "correcta": "Unos 64 MB",
+      "distractores": [
+        "1 MB",
+        "4 MB",
+        "Medio MB, porque se comprime otra vez"
+      ],
+      "explicacion": "Se descomprime: cuatro bytes por píxel. Un JPG pequeño puede ocupar mucho.",
+      "fuente": "https://threejs.org/manual/#en/optimize-lots-of-objects",
+      "verificada": true
+    },
+    {
+      "id": "three-rendimiento-06",
+      "tema": "rendimiento",
+      "conceptos": [
+        "three-coste"
+      ],
+      "enunciado": "¿Qué pierdes al unir muchos objetos en una geometría?",
+      "correcta": "Tratarlos por separado",
+      "distractores": [
+        "El color de todos ellos",
+        "La posibilidad de girar la cámara",
+        "Las luces"
+      ],
+      "explicacion": "Ocultar o mover uno solo se vuelve difícil.",
+      "fuente": "https://threejs.org/manual/#en/optimize-lots-of-objects",
+      "verificada": true
+    },
+    {
+      "id": "three-limpiar-01",
+      "tema": "limpiar",
+      "conceptos": [
+        "three-dispose"
+      ],
+      "enunciado": "Haces `escena.remove(cubo)`. ¿Qué pasa con su geometría?",
+      "correcta": "Sigue en la tarjeta gráfica",
+      "distractores": [
+        "Se libera al momento",
+        "Se libera en el siguiente fotograma",
+        "Se guarda en el disco del navegador"
+      ],
+      "explicacion": "Hay que llamar a `geometry.dispose()`.",
+      "trampa": "JavaScript limpia su memoria, y esta es otra.",
+      "fuente": "https://threejs.org/manual/#en/how-to-dispose-of-objects",
+      "verificada": true
+    },
+    {
+      "id": "three-limpiar-02",
+      "tema": "limpiar",
+      "conceptos": [
+        "three-texturas"
+      ],
+      "enunciado": "`material.dispose()`: ¿libera también su textura?",
+      "correcta": "No",
+      "distractores": [
+        "Sí",
+        "Solo si es `.png`",
+        "Solo si la malla ya no está en la escena"
+      ],
+      "explicacion": "Otro material puede estar usándola.",
+      "fuente": "https://threejs.org/manual/#en/how-to-dispose-of-objects",
+      "verificada": true
+    },
+    {
+      "id": "three-limpiar-03",
+      "tema": "limpiar",
+      "conceptos": [
+        "three-contextos"
+      ],
+      "enunciado": "Una lista con 30 lienzos 3D: algunos se quedan en blanco. ¿Por qué?",
+      "correcta": "Hay demasiados contextos WebGL",
+      "distractores": [
+        "Falta memoria en el servidor",
+        "Cada lienzo necesita su propio dominio",
+        "React limita los componentes"
+      ],
+      "explicacion": "El navegador cierra los más antiguos.",
+      "fuente": "https://threejs.org/manual/#en/how-to-dispose-of-objects",
+      "verificada": true
+    },
+    {
+      "id": "three-limpiar-04",
+      "tema": "limpiar",
+      "conceptos": [
+        "three-comprobar"
+      ],
+      "enunciado": "¿Cómo compruebas si pierdes geometrías?",
+      "correcta": "`renderer.info.memory`",
+      "distractores": [
+        "`localStorage.length`",
+        "Contando los hijos que tiene la escena",
+        "`renderer.info.render`"
+      ],
+      "explicacion": "Si sube cada vez que entras y sales de la pantalla, algo no se libera.",
+      "fuente": "https://threejs.org/manual/#en/how-to-dispose-of-objects",
+      "verificada": true
+    },
+    {
+      "id": "three-limpiar-05",
+      "tema": "limpiar",
+      "conceptos": [
+        "three-escuchas"
+      ],
+      "enunciado": "Cierras la escena y el `resize` de `window` sigue llamando. ¿Qué faltó?",
+      "correcta": "Quitar el `addEventListener`",
+      "distractores": [
+        "Llamar a `dispose` en la cámara",
+        "Recargar la página",
+        "Poner `window` a `null`"
+      ],
+      "explicacion": "Lo que se enciende, se apaga.",
+      "fuente": "https://threejs.org/manual/#en/how-to-dispose-of-objects",
+      "verificada": true
+    },
+    {
+      "id": "three-limpiar-06",
+      "tema": "limpiar",
+      "conceptos": [
+        "three-uso"
+      ],
+      "enunciado": "Liberas una geometría que otra malla sigue usando. ¿Qué pasa?",
+      "correcta": "Se vuelve a subir a la tarjeta",
+      "distractores": [
+        "La otra malla desaparece",
+        "Error al dibujar la otra malla",
+        "Se borra el archivo `.glb`"
+      ],
+      "explicacion": "Funciona, con un trabajo de más.",
+      "fuente": "https://threejs.org/manual/#en/how-to-dispose-of-objects",
+      "verificada": true
+    },
+    {
+      "id": "three-accesible-01",
+      "tema": "accesible",
+      "conceptos": [
+        "three-alternativa"
+      ],
+      "enunciado": "Los productos solo se eligen pulsando cubos. ¿Qué añades?",
+      "correcta": "Botones HTML que hagan lo mismo",
+      "distractores": [
+        "Cubos más grandes",
+        "Un aviso de que hace falta ratón",
+        "Un sonido al pasar por encima de cada cubo"
+      ],
+      "explicacion": "El teclado y el lector de pantalla no entran en un `<canvas>`.",
+      "fuente": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "verificada": true
+    },
+    {
+      "id": "three-accesible-02",
+      "tema": "accesible",
+      "conceptos": [
+        "three-movimiento"
+      ],
+      "enunciado": "¿Qué indica `prefers-reduced-motion: reduce`?",
+      "correcta": "Que la persona pide menos movimiento",
+      "distractores": [
+        "Que el equipo es lento",
+        "Que no hay tarjeta gráfica o está apagada",
+        "Que la batería está baja"
+      ],
+      "explicacion": "Es una preferencia del sistema. El movimiento puede marear.",
+      "fuente": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "verificada": true
+    },
+    {
+      "id": "three-accesible-03",
+      "tema": "accesible",
+      "conceptos": [
+        "three-movimiento"
+      ],
+      "enunciado": "Con movimiento reducido, ¿qué puede quedarse?",
+      "correcta": "Girar el modelo con la mano",
+      "distractores": [
+        "El giro automático, más lento",
+        "El vuelo de cámara al entrar en la página",
+        "Las partículas de fondo"
+      ],
+      "explicacion": "El problema es lo que se mueve sin que la persona lo pida.",
+      "fuente": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "verificada": true
+    },
+    {
+      "id": "three-accesible-04",
+      "tema": "accesible",
+      "conceptos": [
+        "three-oculto"
+      ],
+      "enunciado": "La lista de al lado ya cuenta lo mismo que el lienzo. ¿Qué lleva el lienzo?",
+      "correcta": "`aria-hidden`",
+      "distractores": [
+        "`role=\"button\"`",
+        "`tabindex=\"0\"`",
+        "Un `alt` con todos los precios de la lista"
+      ],
+      "explicacion": "Así no se lee dos veces.",
+      "fuente": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "verificada": true
+    },
+    {
+      "id": "three-accesible-05",
+      "tema": "accesible",
+      "conceptos": [
+        "three-sin-webgl"
+      ],
+      "enunciado": "El equipo no tiene WebGL. ¿Qué hace `new WebGLRenderer()`?",
+      "correcta": "Lanza un error",
+      "distractores": [
+        "Dibuja en 2D",
+        "Devuelve `null`",
+        "Pide permiso para instalar WebGL en el equipo"
+      ],
+      "explicacion": "Captúralo y enseña una imagen.",
+      "fuente": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "verificada": true
+    },
+    {
+      "id": "three-accesible-06",
+      "tema": "accesible",
+      "conceptos": [
+        "three-carga"
+      ],
+      "enunciado": "El modelo tarda ocho segundos. ¿Qué ve la persona entre tanto?",
+      "correcta": "El nombre y el precio",
+      "distractores": [
+        "Una pantalla en blanco",
+        "Un lienzo negro",
+        "Una barra que tapa la página hasta terminar"
+      ],
+      "explicacion": "El 3D llega después del contenido, no antes.",
+      "fuente": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "verificada": true
+    },
+    {
+      "id": "three-r3f-01",
+      "tema": "r3f",
+      "conceptos": [
+        "three-traduccion"
+      ],
+      "enunciado": "¿Cómo se escribe `new THREE.BoxGeometry(1, 2, 1)` en R3F?",
+      "correcta": "`<boxGeometry args={[1, 2, 1]} />`",
+      "distractores": [
+        "`<BoxGeometry x={1} y={2} z={1} />`",
+        "`<boxGeometry size=\"1 2 1\" />`",
+        "`<mesh geometry=\"box\" args={[1, 2, 1]} />`"
+      ],
+      "explicacion": "Minúscula inicial, y los argumentos del constructor en `args`.",
+      "fuente": "https://r3f.docs.pmnd.rs/getting-started/your-first-scene",
+      "verificada": true
+    },
+    {
+      "id": "three-r3f-02",
+      "tema": "r3f",
+      "conceptos": [
+        "three-relacion"
+      ],
+      "enunciado": "¿Qué relación tiene R3F con Three.js?",
+      "correcta": "Crea los mismos objetos",
+      "distractores": [
+        "Es otro motor más rápido",
+        "Es una copia reducida para móviles",
+        "Traduce la escena a HTML y CSS en 3D"
+      ],
+      "explicacion": "Todo lo que sabes de Three.js sirve.",
+      "fuente": "https://r3f.docs.pmnd.rs/getting-started/your-first-scene",
+      "verificada": true
+    },
+    {
+      "id": "three-r3f-03",
+      "tema": "r3f",
+      "conceptos": [
+        "three-altura"
+      ],
+      "enunciado": "`<Canvas>` está puesto y no se ve nada, sin errores. ¿Qué miras?",
+      "correcta": "La altura de su contenedor",
+      "distractores": [
+        "Que haya un solo componente",
+        "Que React esté en modo estricto",
+        "Que el archivo termine en `.jsx`"
+      ],
+      "explicacion": "El lienzo ocupa lo que mide su padre. Si mide 0, no se ve.",
+      "fuente": "https://r3f.docs.pmnd.rs/getting-started/your-first-scene",
+      "verificada": true
+    },
+    {
+      "id": "three-r3f-04",
+      "tema": "r3f",
+      "conceptos": [
+        "three-dispose"
+      ],
+      "enunciado": "Un `<mesh>` se desmonta. ¿Quién libera su geometría?",
+      "correcta": "R3F",
+      "distractores": [
+        "Nadie: hay que llamar a `dispose`",
+        "El navegador, al cerrar la pestaña",
+        "`useState`"
+      ],
+      "explicacion": "Lo hace al desmontar, para lo que se declaró en JSX.",
+      "fuente": "https://r3f.docs.pmnd.rs/getting-started/your-first-scene",
+      "verificada": true
+    },
+    {
+      "id": "three-r3f-05",
+      "tema": "r3f",
+      "conceptos": [
+        "three-args"
+      ],
+      "enunciado": "Una caja debe crecer al pulsarla. ¿Qué cambias?",
+      "correcta": "`scale`",
+      "distractores": [
+        "`args` de la geometría",
+        "`key` de la malla",
+        "La cámara, acercándola un poco"
+      ],
+      "explicacion": "Cambiar `args` construye la geometría de nuevo.",
+      "fuente": "https://r3f.docs.pmnd.rs/getting-started/your-first-scene",
+      "verificada": true
+    },
+    {
+      "id": "three-r3f-06",
+      "tema": "r3f",
+      "conceptos": [
+        "three-cuando"
+      ],
+      "enunciado": "Una página sin React necesita un modelo que gire. ¿Qué usas?",
+      "correcta": "Three.js, sin más",
+      "distractores": [
+        "R3F, porque es obligatorio desde la versión 9",
+        "R3F con Drei",
+        "React, solo para ese modelo"
+      ],
+      "explicacion": "Añadir React para una escena es peso de más.",
+      "fuente": "https://r3f.docs.pmnd.rs/getting-started/your-first-scene",
+      "verificada": true
+    },
+    {
+      "id": "three-fotogramas-01",
+      "tema": "fotogramas",
+      "conceptos": [
+        "three-estado"
+      ],
+      "enunciado": "`useFrame(() => setGiro((g) => g + 0.01))`. ¿Qué problema tiene?",
+      "correcta": "El componente se ejecuta en cada fotograma",
+      "distractores": [
+        "No gira, porque `setGiro` solo funciona dentro de un evento",
+        "Da error",
+        "Gira una sola vez"
+      ],
+      "explicacion": "Cambia el objeto con una referencia.",
+      "trampa": "Se ve bien con una caja. Con cien, no.",
+      "fuente": "https://r3f.docs.pmnd.rs/advanced/pitfalls",
+      "verificada": true
+    },
+    {
+      "id": "three-fotogramas-02",
+      "tema": "fotogramas",
+      "conceptos": [
+        "three-referencia"
+      ],
+      "enunciado": "¿Dónde va el giro continuo de una malla?",
+      "correcta": "En `ref.current.rotation`",
+      "distractores": [
+        "En `useState`",
+        "En `localStorage`",
+        "En una prop que cambia el componente padre"
+      ],
+      "explicacion": "Se cambia el objeto directamente, sin pasar por React.",
+      "fuente": "https://r3f.docs.pmnd.rs/advanced/pitfalls",
+      "verificada": true
+    },
+    {
+      "id": "three-fotogramas-03",
+      "tema": "fotogramas",
+      "conceptos": [
+        "three-estado"
+      ],
+      "enunciado": "¿Dónde va qué producto está elegido?",
+      "correcta": "En `useState`",
+      "distractores": [
+        "En `useFrame`",
+        "En `rotation`",
+        "En una variable global del archivo"
+      ],
+      "explicacion": "Cambia cuando alguien pulsa, y la pantalla debe reflejarlo.",
+      "fuente": "https://r3f.docs.pmnd.rs/advanced/pitfalls",
+      "verificada": true
+    },
+    {
+      "id": "three-fotogramas-04",
+      "tema": "fotogramas",
+      "conceptos": [
+        "three-lugar"
+      ],
+      "enunciado": "`useFrame` da error en el componente que contiene `<Canvas>`. ¿Por qué?",
+      "correcta": "Solo funciona dentro del lienzo",
+      "distractores": [
+        "Falta importar React",
+        "Necesita `async`",
+        "Solo admite componentes de clase"
+      ],
+      "explicacion": "Pásalo a un componente que esté dentro de `<Canvas>`.",
+      "fuente": "https://r3f.docs.pmnd.rs/advanced/pitfalls",
+      "verificada": true
+    },
+    {
+      "id": "three-fotogramas-05",
+      "tema": "fotogramas",
+      "conceptos": [
+        "three-memoria"
+      ],
+      "enunciado": "`new THREE.Vector3()` dentro de `useFrame`. ¿Qué provoca?",
+      "correcta": "Basura que recoger y tirones",
+      "distractores": [
+        "Un error de tipos",
+        "Que el vector se comparta entre todos",
+        "Nada: Three.js lo detecta y lo reutiliza solo"
+      ],
+      "explicacion": "Crea uno fuera y reutilízalo.",
+      "fuente": "https://r3f.docs.pmnd.rs/advanced/pitfalls",
+      "verificada": true
+    },
+    {
+      "id": "three-fotogramas-06",
+      "tema": "fotogramas",
+      "conceptos": [
+        "three-demanda"
+      ],
+      "enunciado": "Con `frameloop=\"demand\"` cambias un objeto con su `ref` y no se ve. ¿Qué falta?",
+      "correcta": "Llamar a `invalidate()`",
+      "distractores": [
+        "Recargar la página",
+        "Una luz",
+        "`useFrame` en otro componente vacío"
+      ],
+      "explicacion": "Con `demand`, R3F solo se entera de los cambios de props.",
+      "fuente": "https://r3f.docs.pmnd.rs/advanced/pitfalls",
+      "verificada": true
+    },
+    {
+      "id": "three-cargar-r3f-01",
+      "tema": "cargar-r3f",
+      "conceptos": [
+        "three-suspense"
+      ],
+      "enunciado": "¿Qué hace `useGLTF` mientras se descarga el modelo?",
+      "correcta": "Suspende el componente",
+      "distractores": [
+        "Devuelve `null`",
+        "Bloquea la página",
+        "Devuelve un cubo provisional que luego cambia"
+      ],
+      "explicacion": "`Suspense` decide qué se ve entre tanto.",
+      "fuente": "https://r3f.docs.pmnd.rs/tutorials/loading-models",
+      "verificada": true
+    },
+    {
+      "id": "three-cargar-r3f-02",
+      "tema": "cargar-r3f",
+      "conceptos": [
+        "three-clonar"
+      ],
+      "enunciado": "Dos `<primitive object={scene} />` del mismo modelo. ¿Cuántos se ven?",
+      "correcta": "Uno",
+      "distractores": [
+        "Dos",
+        "Ninguno",
+        "Dos, en el mismo sitio uno sobre otro"
+      ],
+      "explicacion": "Es el mismo objeto y solo puede tener un padre. Usa `<Clone>`.",
+      "trampa": "No hay error: el primero simplemente desaparece.",
+      "fuente": "https://r3f.docs.pmnd.rs/tutorials/loading-models",
+      "verificada": true
+    },
+    {
+      "id": "three-cargar-r3f-03",
+      "tema": "cargar-r3f",
+      "conceptos": [
+        "three-clonar"
+      ],
+      "enunciado": "¿Qué comparten las copias de `<Clone>`?",
+      "correcta": "Geometrías y materiales",
+      "distractores": [
+        "Nada",
+        "La posición",
+        "La posición y el giro, pero no la escala"
+      ],
+      "explicacion": "Por eso la segunda copia gasta poco.",
+      "fuente": "https://r3f.docs.pmnd.rs/tutorials/loading-models",
+      "verificada": true
+    },
+    {
+      "id": "three-cargar-r3f-04",
+      "tema": "cargar-r3f",
+      "conceptos": [
+        "three-error"
+      ],
+      "enunciado": "El `.glb` no existe. ¿Qué evita que se caiga todo?",
+      "correcta": "Un límite de error",
+      "distractores": [
+        "`Suspense` con `fallback={null}`",
+        "`try` alrededor del JSX",
+        "`useState` con el valor `null`"
+      ],
+      "explicacion": "`Suspense` cubre la espera, no el fallo.",
+      "trampa": "Es fácil creer que `Suspense` cubre las dos cosas.",
+      "fuente": "https://r3f.docs.pmnd.rs/tutorials/loading-models",
+      "verificada": true
+    },
+    {
+      "id": "three-cargar-r3f-05",
+      "tema": "cargar-r3f",
+      "conceptos": [
+        "three-frontera"
+      ],
+      "enunciado": "Un modelo tarda y desaparece la escena entera. ¿Qué cambias?",
+      "correcta": "Rodear solo el modelo con `Suspense`",
+      "distractores": [
+        "Quitar `Suspense`",
+        "Poner más luz",
+        "Cargar el modelo dentro de `useFrame`"
+      ],
+      "explicacion": "Se oculta todo lo que está dentro del `Suspense`.",
+      "fuente": "https://r3f.docs.pmnd.rs/tutorials/loading-models",
+      "verificada": true
+    },
+    {
+      "id": "three-cargar-r3f-06",
+      "tema": "cargar-r3f",
+      "conceptos": [
+        "three-precarga"
+      ],
+      "enunciado": "¿Para qué sirve `useGLTF.preload`?",
+      "correcta": "Empezar a bajarlo antes",
+      "distractores": [
+        "Comprimirlo",
+        "Comprobar que no tenga errores de Blender",
+        "Reproducir su animación"
+      ],
+      "explicacion": "Por ejemplo, mientras la persona lee la página anterior.",
+      "fuente": "https://r3f.docs.pmnd.rs/tutorials/loading-models",
+      "verificada": true
+    },
+    {
+      "id": "three-datos-3d-01",
+      "tema": "datos-3d",
+      "conceptos": [
+        "three-propagacion"
+      ],
+      "enunciado": "Dos cubos, uno delante de otro. Pulsas y responden los dos. ¿Qué falta?",
+      "correcta": "`e.stopPropagation()`",
+      "distractores": [
+        "`e.preventDefault()`",
+        "Un `Raycaster` propio",
+        "Separar los cubos en dos lienzos"
+      ],
+      "explicacion": "El evento llega a todo lo que atraviesa el rayo.",
+      "fuente": "https://r3f.docs.pmnd.rs/api/events",
+      "verificada": true
+    },
+    {
+      "id": "three-datos-3d-02",
+      "tema": "datos-3d",
+      "conceptos": [
+        "three-peticion"
+      ],
+      "enunciado": "¿Dónde se piden los productos a Spring Boot?",
+      "correcta": "Fuera del lienzo",
+      "distractores": [
+        "En `useFrame`",
+        "En cada `Producto3D`",
+        "En el `onClick` de cada malla"
+      ],
+      "explicacion": "Así la espera y el error se enseñan en HTML normal.",
+      "fuente": "https://r3f.docs.pmnd.rs/api/events",
+      "verificada": true
+    },
+    {
+      "id": "three-datos-3d-03",
+      "tema": "datos-3d",
+      "conceptos": [
+        "three-clave"
+      ],
+      "enunciado": "En `productos.map(…)` dentro del lienzo, ¿hace falta `key`?",
+      "correcta": "Sí, el id del producto",
+      "distractores": [
+        "No, en 3D no se usa",
+        "Sí, un número al azar",
+        "Solo si hay más de cien productos"
+      ],
+      "explicacion": "Son componentes de React como los demás.",
+      "fuente": "https://r3f.docs.pmnd.rs/api/events",
+      "verificada": true
+    },
+    {
+      "id": "three-datos-3d-04",
+      "tema": "datos-3d",
+      "conceptos": [
+        "three-estado"
+      ],
+      "enunciado": "El cubo y el botón deben marcar el mismo producto. ¿Dónde está el elegido?",
+      "correcta": "En su padre común",
+      "distractores": [
+        "En el cubo",
+        "Uno en cada uno, y se copian al cambiar",
+        "En la API"
+      ],
+      "explicacion": "Un solo dato y dos formas de cambiarlo.",
+      "fuente": "https://r3f.docs.pmnd.rs/api/events",
+      "verificada": true
+    },
+    {
+      "id": "three-datos-3d-05",
+      "tema": "datos-3d",
+      "conceptos": [
+        "three-pruebas"
+      ],
+      "enunciado": "¿Qué comprueba `@react-three/test-renderer`?",
+      "correcta": "Que el clic avisa con el id",
+      "distractores": [
+        "Que los colores se ven bien",
+        "Que la tarjeta gráfica es rápida",
+        "Que las sombras caen en su sitio"
+      ],
+      "explicacion": "No dibuja. El aspecto se mira en el navegador.",
+      "fuente": "https://r3f.docs.pmnd.rs/api/events",
+      "verificada": true
+    },
+    {
+      "id": "three-datos-3d-06",
+      "tema": "datos-3d",
+      "conceptos": [
+        "three-criterio"
+      ],
+      "enunciado": "¿Cuándo aporta el 3D en una tienda?",
+      "correcta": "Al examinar un producto",
+      "distractores": [
+        "En cada fila de la lista",
+        "En el formulario de pago",
+        "Siempre: cuanto más 3D, más se vende"
+      ],
+      "explicacion": "Tarda más y gasta batería. Tiene que ayudar a decidir.",
+      "fuente": "https://r3f.docs.pmnd.rs/api/events",
+      "verificada": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "titulo": "El pedido en Spring, todo o nada",
+  "resumen": "Une pedidos, clientes y productos con objetos en vez de ids, y confirma cada compra dentro de una transacción que se deshace sola si algo falla.",
+  "ruta": "spring",
+  "capitulo": 2,
+  "requiere": ["spring-entidad", "datos-pedido"],
+  "escudos": ["spring-datos"]
+}

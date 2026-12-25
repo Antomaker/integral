@@ -1,0 +1,11 @@
+[
+  { "caso": "Puede ana@tienda.example", "resultado": "existencias:cambiar, pedidos:devolver, pedidos:ver" },
+  { "caso": "Puede luis@tienda.example", "resultado": "existencias:cambiar, pedidos:ver" },
+  { "caso": "Puede eva@tienda.example", "resultado": "nada" },
+  { "caso": "Puede nuevo@tienda.example", "resultado": "nada" },
+  { "caso": "El mismo rol dos veces", "resultado": "rechazado" },
+  { "caso": "Un rol que no existe", "resultado": "rechazado" },
+  { "caso": "El mismo permiso dos veces", "resultado": "rechazado" },
+  { "caso": "Permiso para un rol que no existe", "resultado": "rechazado" },
+  { "caso": "Borrar a Luis deja", "resultado": "0 de sus roles" }
+]

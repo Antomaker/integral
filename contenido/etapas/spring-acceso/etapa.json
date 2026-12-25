@@ -1,0 +1,8 @@
+{
+  "titulo": "El portero",
+  "resumen": "La base ya sabe quién puede qué. Falta alguien en la puerta que reconozca a cada uno, en cada petición, y que no deje pasar a quien no debe.",
+  "ruta": "spring",
+  "capitulo": 4,
+  "requiere": ["spring-api", "datos-permisos"],
+  "escudos": ["spring-seguridad"]
+}

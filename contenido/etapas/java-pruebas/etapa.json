@@ -1,0 +1,7 @@
+{
+  "titulo": "Cambiar sin miedo",
+  "resumen": "La tienda funciona hoy. Mañana alguien tocará una línea. Escribe las pruebas que lo avisen a él, y no a un cliente el sábado.",
+  "ruta": "java",
+  "capitulo": 5,
+  "requiere": ["java-contrato", "spring-api"]
+}
