@@ -1,0 +1,20 @@
+# Una propuesta al mes por carpeta con lo compatible. Los cambios de versión mayor llegan aparte, porque pueden romper algo.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /web
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 2
+    groups:
+      compatibles: { update-types: [minor, patch] }
+  - package-ecosystem: maven
+    directories: [/taller, /taller/java]
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 2
+    groups:
+      compatibles: { update-types: [minor, patch] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      acciones: { patterns: ['*'] }

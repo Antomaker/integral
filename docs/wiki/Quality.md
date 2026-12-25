@@ -8,7 +8,7 @@ One command runs every check and stops at the first failure:
 npm run calidad
 ```
 
-GitHub Actions runs the same thing in two parallel jobs, `calidad.mjs web` and `calidad.mjs taller`.
+GitHub Actions runs the same thing in two parallel jobs, `calidad.mjs web` and `calidad.mjs taller`. The `main` branch is protected: it only changes through a pull request with both of them green.
 
 | Check | Web | Server | Fails if |
 |---|---|---|---|
