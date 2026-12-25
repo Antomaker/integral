@@ -59,6 +59,8 @@ ub-mode nombra *crapper*, *dryer* y *mutator*, que no están instaladas en este 
 | Duplicación | jscpd, 50 tokens | CPD, 60 tokens | hay un bloque repetido |
 | Mutación | Stryker en `src/dominio` | PIT en `veredicto` | sobrevive un mutante |
 
+- **GitHub Actions** (`.github/workflows/calidad.yml`) pasa los mismos controles en cada cambio, en dos trabajos: `calidad.mjs web` y `calidad.mjs taller`. Un control nuevo se añade en `calidad.mjs`, no en el flujo.
+- Las cifras de `README.md` se cuentan a mano: actualízalas al añadir caminos, preguntas o pruebas.
 - jscpd y CPD buscan bloques copiados; no calculan la similitud de 0,8 que pide *dryer*. El parecido sin copia literal se revisa a mano.
 - Una excepción se escribe junto al código, con su motivo. Hoy hay tres: en `atlas.ts` y `calzada.ts` (mutantes equivalentes) y en `personaje.ts` (una rama que no se alcanza).
 - Los controles no cubren el aspecto ni el dibujo 3D (en las pruebas el pintor es falso): ancho de 375 px, claro y oscuro se miran en el navegador.
@@ -83,7 +85,9 @@ ub-mode nombra *crapper*, *dryer* y *mutator*, que no están instaladas en este 
 | `web/src/dominio/` | Reglas puras: contenido, formación, progreso, repaso, simulacro, ciudad, respaldo, direcciones |
 | `web/src/borde/` | Archivos, modelos, `localStorage`, el atlas, la llamada al taller y la escena 3D (`escena.ts`, lo único que conoce Three.js) |
 | `web/src/vista/` | Componentes |
-| `web/atlas.plugin.ts`, `atlas.vestido.html` | Sirve `../../atlas` en `/atlas/` sin modificar su carpeta; el segundo le pone la letra y los colores de Integral y quita su XP. Una actividad `atlas` lo abre en su lección llamando a su función `lesOpen` (`borde/atlas.ts`) |
+| `web/atlas.plugin.ts`, `atlas.vestido.html` | Sirve `atlas/` en `/atlas/`; el segundo le pone la letra y los colores de Integral y quita su XP. Una actividad `atlas` lo abre en su lección llamando a su función `lesOpen` (`borde/atlas.ts`) |
+| `atlas/` | Copia del proyecto `Desktop/atlas`, que `herramientas/atlas.mjs` renueva al arrancar y al pasar los controles: **se edita el original**, no la copia. Está aquí para que el repositorio funcione solo |
+| `docs/wiki/`, `docs/capturas/` | La documentación para quien llega de fuera, enlazada desde `README.md`. **Todo va en español y en inglés** (lo pidió el usuario): cada página tiene su pareja, y se cambian las dos |
 | `taller/java/` | La imagen donde corren los retos de Java, con las bibliotecas que pueden usar |
 | `taller/…/veredicto/`, `ejecucion/`, `api/` | Reglas puras, contenedores y bases, y HTTP |
 
