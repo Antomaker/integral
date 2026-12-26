@@ -5,7 +5,7 @@ import { javascript } from '@codemirror/lang-javascript';
 import { PostgreSQL, sql } from '@codemirror/lang-sql';
 import CodeMirror, { EditorView } from '@uiw/react-codemirror';
 import { useEffect, useRef, useState } from 'react';
-import { evaluar, type Respuesta } from '../borde/taller';
+import { evaluar, hayTaller, type Respuesta } from '../borde/taller';
 import type { Reto } from '../dominio/contenido';
 import { Texto } from './Texto';
 import { useBorrador } from './useBorrador';
@@ -47,15 +47,21 @@ export function VistaReto({ reto, terminar }: { reto: Reto; terminar: (acierto: 
         <CodeMirror value={codigo} onChange={setCodigo} extensions={EXTENSIONES[reto.tipo]} theme={oscuro ? 'dark' : 'light'}
           indentWithTab={false} minHeight="220px" />
         <div className="confirmar">
-          <button type="button" className="boton" aria-disabled={probando} onClick={() => void probar()}>
-            {probando ? 'Probando…' : 'Probar mi código'}
-          </button>
+          {hayTaller(window.location.hostname) ? (
+            <button type="button" className="boton" aria-disabled={probando} onClick={() => void probar()}>
+              {probando ? 'Probando…' : 'Probar mi código'}
+            </button>
+          ) : <SinTaller />}
           {codigo !== reto.inicial && <button type="button" className="boton suave" onClick={() => setCodigo(reto.inicial)}>Empezar de nuevo</button>}
         </div>
         {respuesta && <Veredicto respuesta={respuesta} />}
       </div>
     </div>
   );
+}
+
+function SinTaller() {
+  return <p>Esta demo no ejecuta código. <a href="https://github.com/Antomaker/integral#probarlo">Descarga Integral</a> para probarlo en tu equipo.</p>;
 }
 
 function Pistas({ pistas }: { pistas: readonly string[] }) {

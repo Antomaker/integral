@@ -7,6 +7,9 @@ const Problema = z.object({ detail: z.string() });
 /** Si el taller no está, no hay veredicto: nunca se confunde con un fallo de quien aprende. */
 export type Respuesta = z.infer<typeof Veredicto> | { resultado: 'sin-taller'; detalle: string };
 
+/** El taller solo escucha en el propio equipo: la demo publicada no puede ejecutar código. */
+export const hayTaller = (equipo: string): boolean => ['localhost', '127.0.0.1'].includes(equipo);
+
 function cuerpo(reto: Reto, codigo: string): object {
   return reto.tipo === 'java'
     ? { clase: reto.clase, codigo, pruebas: reto.pruebas }
