@@ -8,7 +8,7 @@ Un solo comando pasa todos los controles y se detiene en el primero que falla:
 npm run calidad
 ```
 
-GitHub Actions ejecuta lo mismo en dos trabajos paralelos, `calidad.mjs web` y `calidad.mjs taller`.
+GitHub Actions ejecuta lo mismo en dos trabajos paralelos, `calidad.mjs web` y `calidad.mjs taller`. La rama `main` está protegida: solo cambia con un pull request que tenga los dos en verde.
 
 | Control | Web | Taller | Falla si |
 |---|---|---|---|
