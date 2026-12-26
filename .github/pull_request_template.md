@@ -1,6 +1,6 @@
 ## Qué cambia y por qué · What changes and why
 
-Cierra #
+Closes #
 
 ## Cómo se comprobó · How it was checked
 
