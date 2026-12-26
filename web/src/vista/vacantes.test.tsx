@@ -27,7 +27,7 @@ it('solo consulta al pulsar, y cada vacante dice en qué dominio se aplica', asy
   const enlace = await java.findByRole('link', { name: 'Ver y aplicar en www.getonbrd.com: Java 1' });
   expect(enlace.getAttribute('href')).toBe('https://www.getonbrd.com/jobs/v1');
   expect(java.getByRole('link', { name: 'acme.com' }).getAttribute('href')).toBe('http://acme.com/');
-  expect(java.getByText(/Junior · Remoto · US\$ 2000 a 3000 al mes · publicada el 21 de diciembre de 2026/)).toBeTruthy();
+  expect(java.getByText(/Junior · Remoto · US\$ 2000 a 3000 al mes · publicada el 21 de diciembre de 2026 · Fuente: Get on Board/)).toBeTruthy();
   expect(java.getByRole('status').textContent).toBe('1 vacante con «Java».');
 });
 

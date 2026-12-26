@@ -54,7 +54,7 @@ function Lista({ vacantes }: { vacantes: readonly Vacante[] }) {
 }
 
 function Ficha({ vacante: { titulo, empresa, web, nivel, lugar, sueldo, publicada, aplicar } }: { vacante: Vacante }) {
-  const datos = [nivel, lugar, sueldo && `US$ ${sueldo.minimo} a ${sueldo.maximo} al mes`, `publicada el ${fechaLarga.format(new Date(publicada))}`];
+  const datos = [nivel, lugar, sueldo && `US$ ${sueldo.minimo} a ${sueldo.maximo} al mes`, `publicada el ${fechaLarga.format(new Date(publicada))}`, 'Fuente: Get on Board'];
   return (
     <li>
       <strong>{titulo}</strong>
