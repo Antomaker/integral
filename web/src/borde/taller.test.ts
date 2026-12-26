@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import type { Reto } from '../dominio/contenido';
-import { evaluar } from './taller';
+import { evaluar, hayTaller } from './taller';
 
 const comun = { id: 'r', titulo: 'R', conceptos: ['c'], enunciado: 'e', pistas: [], inicial: 'i' };
 const deJava: Reto = { ...comun, tipo: 'java', clase: 'Producto', pruebas: 'p' };
@@ -29,6 +29,10 @@ it.each([
 ])('un %i no es un fallo de quien aprende', async (estado, cuerpo, detalle) => {
   responder(estado, cuerpo);
   expect(await evaluar(deJava, 'x')).toEqual({ resultado: 'sin-taller', detalle });
+});
+
+it.each([['localhost', true], ['127.0.0.1', true], ['antomaker.github.io', false], ['localhost.ejemplo.com', false]])('en %s, ¿hay taller? %s', (equipo, hay) => {
+  expect(hayTaller(equipo)).toBe(hay);
 });
 
 it('sin conexión tampoco', async () => {
