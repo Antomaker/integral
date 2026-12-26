@@ -6,6 +6,8 @@
 
 An app to prepare for software development interviews. You read a short lesson, practise, and solve Java, SQL and MongoDB challenges **that are compiled and run for real**. Every technology you master raises a building in your city. The app itself is in Spanish.
 
+**[Try it in your browser](https://antomaker.github.io/integral/)**, nothing to install. The demo does not run the coding challenges: for that, [download it](#try-it).
+
 ![The city: one tower per technology and one floor per part mastered](docs/capturas/ciudad.png)
 
 | A challenge runs in a container | The route comes from real job ads |
@@ -52,7 +54,7 @@ On every change, GitHub Actions runs the same checks as `npm run calidad`:
 
 | Check | Limit |
 |---|---|
-| Tests | 460 for the web and 98 for the server, the latter against real containers |
+| Tests | 465 for the web and 98 for the server, the latter against real containers |
 | Mutation testing (Stryker and PIT) | 100%: no change to the rules may go unnoticed |
 | Complexity per function | 9 at most |
 | CRAP score | below 10 |

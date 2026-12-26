@@ -6,6 +6,8 @@
 
 Aplicación para preparar entrevistas técnicas de desarrollo. Lees una lección corta, practicas y resuelves retos de Java, SQL y MongoDB **que se compilan y se ejecutan de verdad**. Cada tecnología que dominas levanta un edificio en tu ciudad.
 
+**[Pruébala en el navegador](https://antomaker.github.io/integral/)**, sin instalar nada. La demo no ejecuta los retos de código: para eso, [descárgala](#probarlo).
+
 ![La ciudad: una torre por tecnología y una planta por cada parte dominada](docs/capturas/ciudad.png)
 
 | Un reto se ejecuta en un contenedor | La ruta sale de ofertas de empleo reales |
@@ -52,7 +54,7 @@ En cada cambio, GitHub Actions pasa los mismos controles que `npm run calidad`:
 
 | Control | Límite |
 |---|---|
-| Pruebas | 460 en la web y 98 en el taller, estas contra contenedores reales |
+| Pruebas | 465 en la web y 98 en el taller, estas contra contenedores reales |
 | Mutación (Stryker y PIT) | 100 %: ningún cambio en las reglas puede pasar inadvertido |
 | Complejidad por función | 9 como máximo |
 | CRAP | menor que 10 |

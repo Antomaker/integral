@@ -51,4 +51,6 @@ If the server does not answer, the web says so and stores no attempt: an outage 
 
 **SQL and MongoDB challenges compare data, not queries.** The learner's code runs first, then a check looks at how the data ended up. Many queries are correct for the same task.
 
+**The public demo has no challenge server.** It is the same web app on GitHub Pages, published on every merge to `main`. The server runs untrusted code and is not meant for the internet. *Trade-off:* in the demo, challenges can be read and written, but not checked.
+
 **No accounts and no remote server.** Progress lives in the browser and can be exported to a file. *Trade-off:* it does not sync between machines.

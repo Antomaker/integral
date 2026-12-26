@@ -51,4 +51,6 @@ Si el taller no responde, la web lo dice y no guarda ningún intento: una averí
 
 **En SQL y MongoDB se comparan los datos, no la consulta.** El código del alumno corre primero, y después una comprobación mira cómo quedaron los datos. Hay muchas consultas correctas para un mismo encargo.
 
+**La demo pública no lleva taller.** Es la misma web en GitHub Pages, publicada al unir a `main`. El taller ejecuta código ajeno y no está pensado para internet. *Se cede:* en la demo los retos se leen y se escriben, pero no se comprueban.
+
 **Sin cuentas ni servidor.** El progreso vive en el navegador y se exporta en un archivo. *Se cede:* no se sincroniza entre equipos.
