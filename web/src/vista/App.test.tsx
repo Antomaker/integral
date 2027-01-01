@@ -7,6 +7,7 @@ import type { Etapa } from '../dominio/contenido';
 import { ANIMO, FIN } from '../dominio/personaje';
 import { superadas } from '../dominio/progreso';
 import { App } from './App';
+import './Editor'; // ya cargado: lo que tarde en compilarse no es lo que se prueba
 import { contenido, prepararNavegador } from './entorno.test.util';
 
 const etapa = (id: string) => contenido.etapas.find((e) => e.id === id) as Etapa;
@@ -112,9 +113,9 @@ it('la lección que sale de un roadmap dice de cuál, y no cuenta como actividad
   expect(document.title).toBe('Constructores · Integral');
 });
 
-it('el editor se anuncia con su nombre', () => {
+it('el editor se anuncia con su nombre', async () => {
   abrir('#/etapa/java-producto/java-reto-producto');
-  expect(screen.getByRole('textbox', { name: 'Tu código' })).toBeTruthy();
+  expect(await screen.findByRole('textbox', { name: 'Tu código' })).toBeTruthy();
 });
 
 it('probar el código conserva el foco y enseña el resultado', async () => {
@@ -161,7 +162,7 @@ it('si el taller no está, no se guarda ningún intento', async () => {
 it('el código a medias se recupera y se puede descartar', async () => {
   localStorage.setItem('integral:borrador:java-reto-producto', '// a medias');
   const usuario = abrir('#/etapa/java-producto/java-reto-producto');
-  expect(screen.getByText('// a medias')).toBeTruthy();
+  expect(await screen.findByText('// a medias')).toBeTruthy();
   await usuario.click(screen.getByRole('button', { name: 'Empezar de nuevo' }));
   expect(screen.queryByText('// a medias')).toBeNull();
   expect(localStorage.getItem('integral:borrador:java-reto-producto')).toBeNull();
