@@ -5,8 +5,18 @@ export type Archivos = Readonly<Record<string, string>>;
 
 export function leer(archivos: Archivos, ruta: string): string {
   const contenido = archivos[ruta];
-  if (contenido === undefined) throw new Error(`Falta el archivo ${ruta}`);
+  if (contenido === undefined) falta(ruta);
   return contenido;
+}
+
+function falta(ruta: string): never {
+  throw new Error(`Falta el archivo ${ruta}`);
+}
+
+/** Devuelve la misma ruta si está entre las que hay. */
+export function exigirArchivo(rutas: readonly string[], ruta: string): string {
+  if (!rutas.includes(ruta)) falta(ruta);
+  return ruta;
 }
 
 export function leerJson<T>(archivos: Archivos, ruta: string, esquema: z.ZodType<T>): T {

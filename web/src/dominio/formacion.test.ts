@@ -28,10 +28,10 @@ const hechas = (clases: number, sueltas: number, ...mas: string[]) =>
   new Set([...varias('clases', clases), ...varias('sueltas', sueltas)].map((p) => p.id).concat(mas));
 
 describe('montar la formación', () => {
-  it('cada tema trae su lección y las preguntas de su banco', () => {
+  it('cada tema sabe dónde está su lección y trae las preguntas de su banco', () => {
     const tramo = uno();
-    expect(tramo.temas.map((t) => [t.id, t.titulo, t.doc, t.lectura, t.preguntas.length])).toEqual([
-      ['clases', 'Clases', 'https://dev.java/', 'Lee esto', 8], ['sueltas', 'Sueltas', undefined, 'Y esto', 3],
+    expect(tramo.temas.map((t) => [t.id, t.titulo, t.doc, t.archivo, t.preguntas.length])).toEqual([
+      ['clases', 'Clases', 'https://dev.java/', 'formacion/java/clases.md', 8], ['sueltas', 'Sueltas', undefined, 'formacion/java/sueltas.md', 3],
     ]);
   });
   it('la etapa que pide un escudo sabe cómo se llama', () => {
@@ -48,9 +48,9 @@ describe('montar la formación', () => {
     const unaSola = { ...formacion, tramos: [{ ...formacion.tramos[0], temas: ['clases'] }] };
     const extra = banco({ sueltas: { titulo: 'Sueltas' }, mas: { titulo: 'Más' } }, [...varias('sueltas', 3), ...varias('mas', 2)]);
     const { formaciones } = montarContenido({ ...archivos, 'bancos/extra.json': extra, 'formacion.json': JSON.stringify([unaSola, dos]), 'formacion/otra/sueltas.md': 'Otra' });
-    expect(formaciones.map((f) => f.tramos.map((t) => [t.id, t.pedidoPor, t.libre, t.temas.map((x) => [x.lectura, x.preguntas.map((p) => p.id).join()])]))).toEqual([
-      [['java-uno', ['E'], false, [['Lee esto', varias('clases', 8).map((p) => p.id).join()]]]],
-      [['otra-dos', [], false, [['Otra', 'sueltas1,sueltas2,sueltas3']]]],
+    expect(formaciones.map((f) => f.tramos.map((t) => [t.id, t.pedidoPor, t.libre, t.temas.map((x) => [x.archivo, x.preguntas.map((p) => p.id).join()])]))).toEqual([
+      [['java-uno', ['E'], false, [['formacion/java/clases.md', varias('clases', 8).map((p) => p.id).join()]]]],
+      [['otra-dos', [], false, [['formacion/otra/sueltas.md', 'sueltas1,sueltas2,sueltas3']]]],
     ]);
     expect(() => montarContenido({ ...archivos, 'formacion.json': JSON.stringify([unaSola, { ...dos, tramos: [{ ...dos.tramos[0], id: 'java-uno' }] }]), 'formacion/otra/sueltas.md': 'Otra' })).toThrow(/Tramos: está repetido «java-uno»/);
     expect(() => montarContenido({ ...archivos, 'formacion.json': JSON.stringify([{ ...unaSola, bancos: ['extra', 'otro'] }]) })).toThrow('java-uno usa el tema «clases», que no está en extra, otro');
@@ -71,8 +71,7 @@ describe('montar la formación', () => {
     ['un tema que ningún banco suyo tiene', () => con({ bancos: ['java'] }), /java-uno usa el tema «sueltas», que no está en java/],
     ['un tramo repetido', () => con({ tramos: [formacion.tramos[0], formacion.tramos[0]] }), /Tramos: está repetido «java-uno»/],
     ['un tema en dos tramos', () => con({ tramos: [formacion.tramos[0], { ...formacion.tramos[0], id: 'otro' }] }), /java: está repetido «clases»/],
-    ['una lección sin escribir', () => montarContenido({ ...archivos, 'formacion/java/clases.md': '' }), /formacion\/java\/clases\.md está vacío/],
-    ['una lección con solo espacios', () => montarContenido({ ...archivos, 'formacion/java/clases.md': ' \n ' }), /formacion\/java\/clases\.md está vacío/],
+    ['una lección que no está', () => montarContenido(archivos, ['etapas/e/leccion.md', 'formacion/java/clases.md']), 'Falta el archivo formacion/java/sueltas.md'],
     ['una etapa con un escudo que no existe', () => con({ tramos: [{ ...formacion.tramos[0], id: 'otro' }] }), /e pide el escudo «java-uno», que no existe/],
   ])('rechaza %s', (_, montar, motivo) => {
     expect(montar).toThrow(motivo);

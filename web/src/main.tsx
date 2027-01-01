@@ -1,13 +1,13 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { crearAlmacen } from './borde/almacen';
-import { archivos } from './borde/archivos';
+import { archivos, lecciones } from './borde/archivos';
 import { seguirAtlas } from './borde/atlas';
 import { montarContenido } from './dominio/contenido';
 import { App } from './vista/App';
 import './estilo.css';
 
-const contenido = montarContenido(archivos);
+const contenido = montarContenido(archivos, lecciones);
 const almacen = crearAlmacen(localStorage);
 seguirAtlas(localStorage, almacen, contenido.etapas.flatMap((e) => e.actividades));
 

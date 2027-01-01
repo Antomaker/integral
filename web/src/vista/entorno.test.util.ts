@@ -1,11 +1,11 @@
 import { cleanup } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { crearAlmacen, type Almacen } from '../borde/almacen';
-import { archivos } from '../borde/archivos';
+import { archivos, lecciones } from '../borde/archivos';
 import { montarContenido } from '../dominio/contenido';
 
 /** El contenido real: si un archivo está mal, las pruebas de pantalla no arrancan. */
-export const contenidoReal = montarContenido(archivos);
+export const contenidoReal = montarContenido(archivos, lecciones);
 /** El mismo, sin que las etapas pidan escudos: la mayoría de pruebas miran la tienda, no la puerta. */
 export const contenido = { ...contenidoReal, etapas: contenidoReal.etapas.map((e) => ({ ...e, escudos: [] })) };
 

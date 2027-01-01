@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { z } from 'zod';
 import { montarContenido } from '../dominio/contenido';
-import { archivos } from './archivos';
+import { archivos, lecciones } from './archivos';
 import { DURACION } from '../dominio/personaje';
 import { modeloComun, modeloDeEscudo, modeloDeTorre, modelos } from './modelos';
 
@@ -14,7 +14,7 @@ function cabecera(ruta: string) {
   const { nodes, animations } = Glb.parse(JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString()));
   return { nodos: nodes.map((n) => n.name), pasos: animations.map((a) => a.name) };
 }
-const { etapas, formaciones } = montarContenido(archivos);
+const { etapas, formaciones } = montarContenido(archivos, lecciones);
 const conPieza = etapas.flatMap(({ id, pieza }) => (pieza ? [{ id, pieza }] : []));
 
 it('la app conoce los modelos comunes', () => {
@@ -44,7 +44,7 @@ it.each(formaciones)('la torre de $titulo tiene una planta por tramo', ({ id, tr
 });
 it('no queda ningún tema de los bancos de tecnología sin enseñar', () => {
   const enseñados = formaciones.flatMap((f) => f.tramos.flatMap((t) => t.temas.map((x) => x.id)));
-  const declarados = montarContenido(archivos).bancos.filter((b) => ['java', 'sql', 'spring', 'mongodb', 'git', 'algoritmos'].includes(b.id)).flatMap((b) => Object.keys(b.temas));
+  const declarados = montarContenido(archivos, lecciones).bancos.filter((b) => ['java', 'sql', 'spring', 'mongodb', 'git', 'algoritmos'].includes(b.id)).flatMap((b) => Object.keys(b.temas));
   expect(declarados.filter((t) => !enseñados.includes(t))).toEqual([]);
 });
 it('el cartel de la portada trae su invitación', () => {

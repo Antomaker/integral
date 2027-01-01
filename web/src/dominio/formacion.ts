@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import { barajar } from './barajar';
 import type { Banco, Etapa, PreguntaDeBanco, Tema } from './contenido';
-import { exigirUnicos, leer, leerJson, type Archivos } from './leer';
+import { exigirArchivo, exigirUnicos, leerJson, type Archivos } from './leer';
 
-export type TemaDeFormacion = Tema & { id: string; lectura: string; preguntas: PreguntaDeBanco[] };
+export type TemaDeFormacion = Tema & { id: string; archivo: string; preguntas: PreguntaDeBanco[] };
 /**
  * Un tramo del camino da un escudo. `pedidoPor` son los títulos de las etapas de la tienda que lo exigen.
  * `libre` deja hacer el examen sin practicar: solo con el acceso para revisar.
@@ -22,7 +22,7 @@ const Ficha = z.object({
 });
 
 /** Las lecciones son de la formación; las preguntas se toman de los bancos, sin copiarlas. */
-export function leerFormaciones(archivos: Archivos, bancos: readonly Banco[]): FormacionLeida[] {
+export function leerFormaciones(archivos: Archivos, bancos: readonly Banco[], lecciones: readonly string[]): FormacionLeida[] {
   if (!('formacion.json' in archivos)) return [];
   const formaciones = leerJson(archivos, 'formacion.json', z.array(Ficha)).map(({ bancos: usa, ...ficha }) => {
     exigirUnicos(ficha.tramos.map((t) => t.id), 'Tramos');
@@ -31,11 +31,9 @@ export function leerFormaciones(archivos: Archivos, bancos: readonly Banco[]): F
     const montarTema = (tramo: string) => (tema: string): TemaDeFormacion => {
       const encontrado = suyos.flatMap((banco) => { const datos = banco.temas[tema]; return datos ? [{ banco, datos }] : []; })[0];
       if (!encontrado) throw new Error(`${tramo} usa el tema «${tema}», que no está en ${usa.join(', ')}`);
-      const ruta = `formacion/${ficha.id}/${tema}.md`;
-      const lectura = leer(archivos, ruta);
-      if (lectura.trim() === '') throw new Error(`${ruta} está vacío`);
+      const archivo = exigirArchivo(lecciones, `formacion/${ficha.id}/${tema}.md`);
       const { banco, datos } = encontrado;
-      return { id: tema, ...datos, lectura, preguntas: banco.preguntas.filter((p) => p.tema === tema) };
+      return { id: tema, ...datos, archivo, preguntas: banco.preguntas.filter((p) => p.tema === tema) };
     };
     return { ...ficha, tramos: ficha.tramos.map((t) => ({ ...t, temas: t.temas.map(montarTema(t.id)), libre: false })) };
   });

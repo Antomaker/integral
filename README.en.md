@@ -54,7 +54,7 @@ On every change, GitHub Actions runs the same checks as `npm run calidad`:
 
 | Check | Limit |
 |---|---|
-| Tests | 465 for the web and 98 for the server, the latter against real containers |
+| Tests | 472 for the web and 98 for the server, the latter against real containers |
 | Mutation testing (Stryker and PIT) | 100%: no change to the rules may go unnoticed |
 | Complexity per function | 9 at most |
 | CRAP score | below 10 |

@@ -4,7 +4,7 @@ import type { Actividad, Etapa, Leccion } from './contenido';
 
 const intento = (datos: Partial<Intento>): Intento => ({ id: 'i', actividad: 'a', fecha: '2026-12-10T10:00:00.000Z', acierto: true, ...datos });
 const actividad = (id: string): Actividad => ({ tipo: 'atlas', id, titulo: id, conceptos: ['c'], leccion: 'x' });
-const leccion = (id: string): Leccion => ({ tipo: 'leccion', id, titulo: id, trozos: [] });
+const leccion = (id: string): Leccion => ({ tipo: 'leccion', id, titulo: id, archivo: `${id}.md`, animaciones: [] });
 const etapa = (id: string, actividades: string[], requiere: string[] = []): Etapa => ({
   id, titulo: id.toUpperCase(), resumen: 'r', ruta: 'java', capitulo: 1, requiere, escudos: [],
   pasos: [leccion('leccion'), ...actividades.map(actividad)], actividades: actividades.map(actividad),
