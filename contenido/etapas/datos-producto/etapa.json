@@ -4,5 +4,5 @@
   "ruta": "datos",
   "capitulo": 1,
   "requiere": ["java-producto"],
-  "escudos": ["mongodb-documentos", "spring-cimientos"]
+  "escudos": ["mongodb-documentos", "sql-tablas"]
 }

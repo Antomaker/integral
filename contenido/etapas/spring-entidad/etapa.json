@@ -4,5 +4,5 @@
   "ruta": "spring",
   "capitulo": 1,
   "requiere": ["datos-producto"],
-  "escudos": ["spring-contenedor"]
+  "escudos": ["spring-cimientos", "spring-contenedor"]
 }

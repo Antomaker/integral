@@ -2,7 +2,7 @@
   "pasos": [
     { "titulo": "Git", "tecnologias": ["Git"], "tramos": ["git-guardar", "git-ramas", "git-equipo"] },
     { "titulo": "Java", "tecnologias": ["Java"], "tramos": ["java-objetos", "java-familias", "java-colecciones", "java-solidez"] },
-    { "titulo": "SQL y PostgreSQL", "tecnologias": ["SQL", "PostgreSQL"], "etapas": ["datos-producto", "datos-pedido", "datos-indices"] },
+    { "titulo": "SQL y PostgreSQL", "tecnologias": ["SQL", "PostgreSQL"], "tramos": ["sql-consultas", "sql-tablas", "sql-entrevista", "sql-rapidez", "sql-concurrencia"] },
     { "titulo": "Cómo viaja una petición a una API", "tecnologias": ["REST"], "etapas": ["arquitectura-peticion"] },
     { "titulo": "Spring Boot", "tecnologias": ["Spring Boot"], "tramos": ["spring-cimientos", "spring-contenedor", "spring-web", "spring-datos", "spring-seguridad"] },
     { "titulo": "React", "tecnologias": ["React"], "tramos": ["react-pantallas", "react-datos", "react-formularios", "react-spring"] },

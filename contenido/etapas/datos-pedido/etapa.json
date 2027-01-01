@@ -4,5 +4,5 @@
   "ruta": "datos",
   "capitulo": 2,
   "requiere": ["datos-producto", "java-pedido"],
-  "escudos": ["mongodb-consultas"]
+  "escudos": ["sql-consultas", "mongodb-consultas"]
 }
