@@ -2,7 +2,7 @@
 
 **Español** · [English](Adding-content.md)
 
-Una lección, una pregunta o un reto nuevos son archivos en `contenido/`. La app valida todo al abrir y dice qué archivo falta o está mal.
+Una lección, una pregunta o un reto nuevos son archivos en `contenido/`. La app valida las fichas al abrir y dice qué archivo falta o está mal. El texto de cada lección se descarga al abrirla; las pruebas (`npm test` en `web/`) comprueban que ninguno esté vacío y que los pasos de la animación vayan en orden.
 
 ## Una lección de un camino
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { montarContenido, type Etapa } from './contenido';
+import { montarContenido } from './contenido';
 
 const pregunta = {
   tipo: 'pregunta', id: 'p1', titulo: 'P', conceptos: ['c'], enunciado: '¿?', correcta: 'sí',
@@ -33,7 +33,13 @@ describe('montarContenido', () => {
   it('une la etapa, su lección y sus actividades', () => {
     const { etapas, capitulos } = montarContenido(base());
     expect(capitulos).toEqual([{ titulo: 'Uno', previsto: {} }]);
-    expect(etapas).toEqual([expect.objectContaining({ id: 'e1', pasos: [{ ...apertura, trozos: [{ tipo: 'texto', texto: '# hola' }] }, pregunta], actividades: [pregunta] })]);
+    expect(etapas).toEqual([expect.objectContaining({ id: 'e1', pasos: [{ ...apertura, archivo: 'etapas/e1/leccion.md', animaciones: [] }, pregunta], actividades: [pregunta] })]);
+  });
+
+  it('basta con saber qué lecciones hay: su texto llega después', () => {
+    const sinTexto = Object.fromEntries(Object.entries(base()).filter(([ruta]) => ruta !== 'etapas/e1/leccion.md'));
+    expect(() => montarContenido(sinTexto)).toThrow('Falta el archivo etapas/e1/leccion.md');
+    expect(montarContenido(sinTexto, ['etapas/e1/leccion.md']).etapas[0]?.pasos[0]).toMatchObject({ archivo: 'etapas/e1/leccion.md' });
   });
 
   it('la pieza de la fábrica es opcional, y se valida', () => {
@@ -46,46 +52,24 @@ describe('montarContenido', () => {
   });
 
   describe('la animación acompaña al aprendizaje', () => {
-    const montar = (leccion: string, actividades = [pregunta]) => montarContenido(base({
-      actividades, mas: { 'etapas/e1/leccion.md': leccion, 'etapas/e1/pieza.json': JSON.stringify(pieza) },
-    })).etapas[0];
-    const trozosDe = (etapa: Etapa | undefined) => etapa?.pasos.flatMap((p) => (p.tipo === 'leccion' ? p.trozos : [])) ?? [];
+    const montar = (actividades = [pregunta]) => montarContenido(base({ actividades, mas: { 'etapas/e1/pieza.json': JSON.stringify(pieza) } })).etapas[0];
     const animacion = (numero: number) => ({ etapa: 'e1', numero, paso: pieza.pasos[numero - 1] });
 
-    it('la lección intercala los pasos de su pieza donde dice el texto', () => {
-      expect(trozosDe(montar('# uno\r\n\r\n{{paso 1}}\r\n{{paso 2}}\r\n\r\n# dos\r\n'))).toEqual([
-        { tipo: 'texto', texto: '# uno' }, { tipo: 'paso', animacion: animacion(1) }, { tipo: 'paso', animacion: animacion(2) }, { tipo: 'texto', texto: '# dos' },
-      ]);
-    });
-
-    it.each([['# sin pasos', /^e1: .*piden nada y la pieza tiene 1, 2$/], ['{{paso 1}}', /piden 1 y/], ['{{paso 2}}\n{{paso 1}}', /piden 2, 1 y/], ['{{paso 1}}\n{{paso 2}}\n{{paso 3}}', /piden 1, 2, 3 y/]])('«%s» no abre: faltan, sobran o no van en orden', (leccion, fallo) => {
-      expect(() => montar(leccion)).toThrow(fallo);
-    });
-
-    it.each(['Usa {{paso 1}} así', 'Mira {{paso 1}}', '{{paso 1}} es el primero'])('la marca dentro de una frase es texto: %s', (frase) => {
-      expect(trozosDe(montar(`${frase}\n{{paso 1}}\n{{paso 2}}`)).map((t) => t.tipo)).toEqual(['texto', 'paso', 'paso']);
-    });
-
-    it('sin pieza, la lección no puede pedir pasos', () => {
-      expect(() => montarContenido(base({ mas: { 'etapas/e1/leccion.md': '{{paso 1}}' } }))).toThrow(/piden 1 y la pieza tiene nada$/);
-    });
-
-    it('los pasos se reparten entre las lecciones de la etapa', () => {
+    it('cada lección sabe dónde está su texto y qué pasos puede enseñar', () => {
       const otra = { tipo: 'leccion', id: 'otra', titulo: 'Otra', roadmap: 'Java · Constructores' };
       const { pasos, actividades } = montarContenido(base({
         actividades: [pregunta, otra],
-        mas: { 'etapas/e1/pieza.json': JSON.stringify(pieza), 'etapas/e1/leccion.md': '{{paso 1}}', 'etapas/e1/otra.md': 'sigue\n{{paso 2}}' },
+        mas: { 'etapas/e1/pieza.json': JSON.stringify(pieza), 'etapas/e1/otra.md': 'sigue' },
       })).etapas[0] ?? { pasos: [], actividades: [] };
       expect(pasos.map((p) => p.id)).toEqual(['leccion', 'p1', 'otra']);
-      expect(pasos[2]).toEqual({ ...otra, trozos: [{ tipo: 'texto', texto: 'sigue' }, { tipo: 'paso', animacion: animacion(2) }] });
+      expect(pasos[2]).toEqual({ ...otra, archivo: 'etapas/e1/otra.md', animaciones: [animacion(1), animacion(2)] });
       expect(actividades.map((a) => a.id)).toEqual(['p1']);
     });
 
     it('una pregunta puede enseñar el paso que la explica', () => {
-      const leccion = '{{paso 1}}\n{{paso 2}}';
-      expect(montar(leccion, [{ ...pregunta, paso: 2 } as typeof pregunta])?.actividades[0]).toMatchObject({ id: 'p1', animacion: animacion(2) });
-      expect(montar(leccion)?.actividades[0]).not.toHaveProperty('animacion');
-      expect(() => montar(leccion, [{ ...pregunta, paso: 3 } as typeof pregunta])).toThrow(/p1 pide el paso 3, que la pieza de e1 no tiene/);
+      expect(montar([{ ...pregunta, paso: 2 } as typeof pregunta])?.actividades[0]).toMatchObject({ id: 'p1', animacion: animacion(2) });
+      expect(montar()?.actividades[0]).not.toHaveProperty('animacion');
+      expect(() => montar([{ ...pregunta, paso: 3 } as typeof pregunta])).toThrow(/p1 pide el paso 3, que la pieza de e1 no tiene/);
       expect(() => montarContenido(base({ actividades: [{ ...pregunta, paso: 1 }] }))).toThrow(/p1 pide el paso 1, que la pieza de e1 no tiene/);
     });
   });

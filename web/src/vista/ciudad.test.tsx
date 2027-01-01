@@ -107,7 +107,7 @@ it.each([['arquitectura-peticion', 'Este edificio sigue cerrado'], ['otra', 'Ese
 
 it('la lección anima un paso, junto a su texto, solo cuando se pulsa su botón', async () => {
   const { maqueta, usuario } = abrir('#/etapa/java-producto/java-leccion-getset');
-  const tercero = within(screen.getByRole('region', { name: 'Paso 3 de 4' }));
+  const tercero = within(await screen.findByRole('region', { name: 'Paso 3 de 4' }));
   expect(escena.abrirMaqueta).not.toHaveBeenCalled();
   await usuario.click(tercero.getByRole('button', { name: 'Ver este paso' }));
   await waitFor(() => { expect(maqueta.mostrar).toHaveBeenCalledExactlyOnceWith('paso-3', expect.anything()); });

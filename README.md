@@ -54,7 +54,7 @@ En cada cambio, GitHub Actions pasa los mismos controles que `npm run calidad`:
 
 | Control | Límite |
 |---|---|
-| Pruebas | 465 en la web y 98 en el taller, estas contra contenedores reales |
+| Pruebas | 472 en la web y 98 en el taller, estas contra contenedores reales |
 | Mutación (Stryker y PIT) | 100 %: ningún cambio en las reglas puede pasar inadvertido |
 | Complejidad por función | 9 como máximo |
 | CRAP | menor que 10 |

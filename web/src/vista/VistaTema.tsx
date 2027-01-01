@@ -2,6 +2,7 @@ import { direccion } from '../dominio/direccion';
 import { practicaDe, type Formacion, type TemaDeFormacion } from '../dominio/formacion';
 import { siguienteNueva, siguientePendiente, type Ficha } from '../dominio/repaso';
 import type { Intento } from '../dominio/progreso';
+import { Lectura } from './Lectura';
 import { Sesion } from './Sesion';
 import { Texto } from './Texto';
 import type { Registrar } from './VistaEtapa';
@@ -15,7 +16,7 @@ export function VistaTema({ formacion, tema, hechas }: Props) {
     <main className="sesion">
       <a href={direccion({ tipo: 'formacion', formacion: formacion.id })}>← {formacion.titulo}</a>
       <h1>{tema.titulo}</h1>
-      <Texto>{tema.lectura}</Texto>
+      <Lectura archivo={tema.archivo}>{(lectura) => <Texto>{lectura}</Texto>}</Lectura>
       <Documentacion tema={tema} />
       {aciertos < meta
         ? <p><a className="boton" href={direccion({ tipo: 'practicar', formacion: formacion.id, tema: tema.id })}>Practicar: {aciertos} de {meta}</a></p>

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { leerEmpleo, type Empleo } from './empleo';
 import { anotarQuienLoPide, leerFormaciones, type Formacion } from './formacion';
-import { exigirUnicos, leer, leerJson, type Archivos } from './leer';
+import { exigirArchivo, exigirUnicos, leer, leerJson, type Archivos } from './leer';
 
 export const RUTAS = ['java', 'datos', 'spring', 'arquitectura'] as const;
 const Ruta = z.enum(RUTAS);
@@ -49,12 +49,11 @@ const Pieza = z.object({
   documentacion: z.array(z.object({ titulo: texto, url: z.url() })).min(1),
 });
 export type Pieza = z.infer<typeof Pieza>;
-const PasoLeido = z.discriminatedUnion('tipo', [z.object({ tipo: z.literal('leccion'), id, titulo: texto, roadmap: texto.exactOptional(), lectura: texto }), ...Actividad.options]);
+const PasoLeido = z.discriminatedUnion('tipo', [z.object({ tipo: z.literal('leccion'), id, titulo: texto, roadmap: texto.exactOptional(), archivo: texto }), ...Actividad.options]);
 type PasoLeido = z.infer<typeof PasoLeido>;
 
-/** La lección se lee de arriba abajo, y cada paso de la pieza se ve donde se explica. */
-export type Trozo = { tipo: 'texto'; texto: string } | { tipo: 'paso'; animacion: Animacion };
-export type Leccion = { tipo: 'leccion'; id: string; titulo: string; roadmap?: string; trozos: Trozo[] };
+/** El texto se descarga al abrirla: aquí solo está su archivo, y los pasos de la pieza que puede enseñar. */
+export type Leccion = { tipo: 'leccion'; id: string; titulo: string; roadmap?: string; archivo: string; animaciones: readonly Animacion[] };
 /** Lo que acredita un tramo de la formación, y lo que una etapa puede pedir para abrirse. */
 export type Escudo = { id: string; titulo: string };
 /** Los pasos son el camino completo; las actividades, los que se resuelven. */
@@ -77,11 +76,13 @@ const FichaDeBanco = z.object({
 export type Banco = z.infer<typeof FichaDeBanco> & { id: string };
 export type Contenido = { capitulos: Capitulo[]; etapas: Etapa[]; bancos: Banco[]; formaciones: Formacion[]; empleo?: Empleo | undefined };
 
+type Fuente = { archivos: Archivos; lecciones: readonly string[] };
+
 const EXTENSION = new Map([['java', 'java'], ['sql', 'sql'], ['mongo', 'js']]);
 
 /** Lecciones y retos viven en archivos con su extensión real, para poder editarlos y ejecutarlos. */
-function archivosDelPaso(archivos: Archivos, carpeta: string, tipo: string, id: string): object {
-  if (tipo === 'leccion') return { lectura: leer(archivos, `${carpeta}/${id}.md`) };
+function archivosDelPaso({ archivos, lecciones }: Fuente, carpeta: string, tipo: string, id: string): object {
+  if (tipo === 'leccion') return { archivo: exigirArchivo(lecciones, `${carpeta}/${id}.md`) };
   const extension = EXTENSION.get(tipo);
   if (extension === undefined) return {}; // las preguntas y el atlas no traen código
   const parte = (nombre: string) => leer(archivos, `${carpeta}/${id}.${nombre}`);
@@ -90,55 +91,33 @@ function archivosDelPaso(archivos: Archivos, carpeta: string, tipo: string, id: 
   return { ...codigo, comprobacion: parte(`comprobacion.${extension}`), esperado: JSON.parse(parte('esperado.json')) as unknown };
 }
 
-/** Una marca como `{{paso 2}}`, sola en su línea. */
-const PASO = /^\{\{paso (\d)\}\}$/m;
-
-const listar = (numeros: readonly number[]) => numeros.join(', ') || 'nada';
-
-function trocear(lectura: string, animaciones: readonly Animacion[]): Trozo[] {
-  return lectura.split(PASO).flatMap((parte, i): Trozo[] => { // texto, número, texto, número…
-    if (i % 2 === 0) return parte.trim() ? [{ tipo: 'texto', texto: parte.trim() }] : [];
-    return animaciones.filter((a) => a.numero === Number(parte)).map((animacion) => ({ tipo: 'paso', animacion }));
-  });
-}
-
-/** La pieza se cuenta entera y en orden a lo largo de las lecciones de su etapa. */
-function exigirPasosDeLaPieza(etapa: string, pasos: readonly PasoLeido[], animaciones: readonly Animacion[]): void {
-  const piden = pasos.flatMap((p) => (p.tipo === 'leccion' ? p.lectura.split(PASO).filter((_, i) => i % 2 === 1).map(Number) : []));
-  const tiene = animaciones.map((a) => a.numero);
-  if (listar(piden) !== listar(tiene)) throw new Error(`${etapa}: las lecciones piden ${listar(piden)} y la pieza tiene ${listar(tiene)}`);
-}
-
 function montarPaso(leido: PasoLeido, etapa: string, animaciones: readonly Animacion[]): Leccion | Actividad {
-  if (leido.tipo === 'leccion') {
-    const { lectura, ...leccion } = leido;
-    return { ...leccion, trozos: trocear(lectura, animaciones) };
-  }
+  if (leido.tipo === 'leccion') return { ...leido, animaciones };
   if (!('paso' in leido)) return leido;
   const animacion = animaciones[leido.paso - 1];
   if (!animacion) throw new Error(`${leido.id} pide el paso ${leido.paso}, que la pieza de ${etapa} no tiene`);
   return { ...leido, animacion };
 }
 
-function leerPasos(archivos: Archivos, carpeta: string): PasoLeido[] {
+function leerPasos(fuente: Fuente, carpeta: string): PasoLeido[] {
   const ruta = `${carpeta}/actividades.json`;
-  const fichas = leerJson(archivos, ruta, z.array(z.looseObject({ tipo: z.string(), id: z.string() })));
+  const fichas = leerJson(fuente.archivos, ruta, z.array(z.looseObject({ tipo: z.string(), id: z.string() })));
   return fichas.map((ficha) => {
-    const leido = PasoLeido.safeParse({ ...ficha, ...archivosDelPaso(archivos, carpeta, ficha.tipo, ficha.id) });
+    const leido = PasoLeido.safeParse({ ...ficha, ...archivosDelPaso(fuente, carpeta, ficha.tipo, ficha.id) });
     if (!leido.success) throw new Error(`${ruta} (${ficha.id}): ${z.prettifyError(leido.error)}`);
     return leido.data;
   });
 }
 
-function leerEtapa(archivos: Archivos, id: string, escudos: readonly Escudo[]): Etapa {
+function leerEtapa(fuente: Fuente, id: string, escudos: readonly Escudo[]): Etapa {
+  const { archivos } = fuente;
   const carpeta = `etapas/${id}`;
   const ruta = `${carpeta}/pieza.json`;
   const pieza = ruta in archivos ? leerJson(archivos, ruta, Pieza) : undefined;
   const animaciones = pieza?.pasos.map((paso, i) => ({ etapa: id, numero: i + 1, paso })) ?? [];
-  const leidos = leerPasos(archivos, carpeta);
+  const leidos = leerPasos(fuente, carpeta);
   if (leidos[0]?.tipo !== 'leccion') throw new Error(`${id} tiene que empezar por una lección`);
   exigirUnicos(leidos.map((p) => p.id), id);
-  exigirPasosDeLaPieza(id, leidos, animaciones);
   const pasos = leidos.map((p) => montarPaso(p, id, animaciones));
   const { escudos: pide, ...ficha } = leerJson(archivos, `${carpeta}/etapa.json`, Ficha);
   return {
@@ -181,14 +160,14 @@ function exigirRequisitos(etapas: Etapa[]): void {
   if (pendientes.length > 0) throw new Error(`Hay un círculo de requisitos entre ${pendientes.map((e) => e.id).join(', ')}`);
 }
 
-/** Une y valida los archivos de contenido/. Las claves son rutas relativas a esa carpeta. Falla con el archivo culpable. */
-export function montarContenido(archivos: Archivos): Contenido {
+/** Une y valida los archivos de contenido/. Las claves son rutas relativas a esa carpeta. Falla con el archivo culpable. De las lecciones basta la ruta. */
+export function montarContenido(archivos: Archivos, lecciones: readonly string[] = Object.keys(archivos)): Contenido {
   const capitulos = leerJson(archivos, 'mapa.json', z.array(Capitulo));
   const idsEn = (forma: RegExp) => Object.keys(archivos).flatMap((ruta) => forma.exec(ruta)?.[1] ?? []);
   const bancos = idsEn(/^bancos\/([^/]+)\.json$/).map((id) => leerBanco(archivos, id));
-  const formaciones = leerFormaciones(archivos, bancos);
+  const formaciones = leerFormaciones(archivos, bancos, lecciones);
   const escudos = formaciones.flatMap((f) => f.tramos.map((t) => ({ id: t.id, titulo: `${f.titulo} · ${t.titulo}` })));
-  const etapas = idsEn(/^etapas\/([^/]+)\/etapa\.json$/).map((id) => leerEtapa(archivos, id, escudos));
+  const etapas = idsEn(/^etapas\/([^/]+)\/etapa\.json$/).map((id) => leerEtapa({ archivos, lecciones }, id, escudos));
   const actividades = etapas.flatMap((e) => e.actividades);
   const deBanco = bancos.flatMap((b) => b.preguntas);
 

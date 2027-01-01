@@ -39,7 +39,7 @@ describe('solares de la ciudad', () => {
   });
 });
 
-const tema = (id: string) => ({ id, titulo: id, lectura: 'l', preguntas: [1, 2].map((n) => ({ id: `${id}-${n}`, tema: id, conceptos: ['c'], enunciado: 'e', correcta: 'c', distractores: ['a'], explicacion: 'x', fuente: 'f', verificada: true })) });
+const tema = (id: string) => ({ id, titulo: id, archivo: 'a', preguntas: [1, 2].map((n) => ({ id: `${id}-${n}`, tema: id, conceptos: ['c'], enunciado: 'e', correcta: 'c', distractores: ['a'], explicacion: 'x', fuente: 'f', verificada: true })) });
 const tramo = (id: string): Tramo => ({ id, titulo: id.toUpperCase(), resumen: 'r', temas: [tema(`t-${id}`)], pedidoPor: [], libre: false });
 const formacion = (id: string, grupo: string, tramos: string[]): Formacion => ({ id, titulo: id, grupo, resumen: 'r', tramos: tramos.map(tramo) });
 const conTorres: Contenido = { ...contenido, formaciones: [formacion('java', 'Backend', ['clases', 'listas']), formacion('react', 'Frontend', ['pantallas']), formacion('spring', 'Backend', ['web'])] };

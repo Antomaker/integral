@@ -1,19 +1,13 @@
 import { reaccionA } from '../dominio/personaje';
 import { Constructor } from './Constructor';
-import { java } from '@codemirror/lang-java';
-import { javascript } from '@codemirror/lang-javascript';
-import { PostgreSQL, sql } from '@codemirror/lang-sql';
-import CodeMirror, { EditorView } from '@uiw/react-codemirror';
+import { Carga } from './Carga';
 import { useEffect, useRef, useState } from 'react';
 import { evaluar, hayTaller, type Respuesta } from '../borde/taller';
 import type { Reto } from '../dominio/contenido';
 import { Texto } from './Texto';
 import { useBorrador } from './useBorrador';
-import { useOscuro } from './useOscuro';
 
-// El componente deja aria-label en su contenedor; el nombre hace falta en el campo donde se escribe.
-const nombre = EditorView.contentAttributes.of({ 'aria-label': 'Tu código' });
-const EXTENSIONES = { java: [java(), nombre], sql: [sql({ dialect: PostgreSQL }), nombre], mongo: [javascript(), nombre] };
+const cargarEditor = () => import('./Editor');
 const TITULO: Record<Respuesta['resultado'], string> = {
   aprobado: 'Aprobado',
   fallo: 'Todavía no: el resultado no es el esperado',
@@ -26,7 +20,6 @@ export function VistaReto({ reto, terminar }: { reto: Reto; terminar: (acierto: 
   const [codigo, setCodigo] = useBorrador(reto.id, reto.inicial);
   const [respuesta, setRespuesta] = useState<Respuesta>();
   const [probando, setProbando] = useState(false);
-  const oscuro = useOscuro();
 
   const probar = async () => {
     if (probando) return;
@@ -44,8 +37,7 @@ export function VistaReto({ reto, terminar }: { reto: Reto; terminar: (acierto: 
         <Pistas pistas={reto.pistas} />
       </div>
       <div className="mesa">
-        <CodeMirror value={codigo} onChange={setCodigo} extensions={EXTENSIONES[reto.tipo]} theme={oscuro ? 'dark' : 'light'}
-          indentWithTab={false} minHeight="220px" />
+        <Carga cargar={cargarEditor}>{({ Editor }) => <Editor lenguaje={reto.tipo} codigo={codigo} cambiar={setCodigo} />}</Carga>
         <div className="confirmar">
           {hayTaller(window.location.hostname) ? (
             <button type="button" className="boton" aria-disabled={probando} onClick={() => void probar()}>

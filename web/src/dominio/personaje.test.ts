@@ -104,7 +104,7 @@ describe('las paradas de cada camino', () => {
   });
   it('en una formación, cada tramo cuenta la práctica y, cuando toca, manda al examen', () => {
     const pregunta = (id: string) => ({ id, tema: 't', conceptos: [], enunciado: '', correcta: '', distractores: [], explicacion: '', fuente: '', verificada: false });
-    const tramo = (id: string, preguntas: string[]): Tramo => ({ id, titulo: id, resumen: '', pedidoPor: [], libre: false, temas: [{ id: 't', titulo: 'T', lectura: '', preguntas: preguntas.map(pregunta) }] });
+    const tramo = (id: string, preguntas: string[]): Tramo => ({ id, titulo: id, resumen: '', pedidoPor: [], libre: false, temas: [{ id: 't', titulo: 'T', archivo: '', preguntas: preguntas.map(pregunta) }] });
     expect(paradasDeTramos([tramo('uno', ['p1', 'p2']), tramo('dos', ['q1']), tramo('tres', ['r1'])], new Set(['p1', 'escudo-uno', 'q1']))).toEqual([
       { titulo: 'uno', ids: ['p1', 'p2', 'escudo-uno'], hechas: 1, total: 2, completa: true },
       { titulo: 'dos', ids: ['q1', 'escudo-dos'], hechas: 1, total: 1, completa: false, aviso: 'Te toca el examen de «dos».' },

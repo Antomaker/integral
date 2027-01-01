@@ -2,7 +2,7 @@
 
 [Español](Añadir-contenido.md) · **English**
 
-A new lesson, question or challenge is a set of files in `contenido/`. The app validates everything on load and says which file is missing or wrong.
+A new lesson, question or challenge is a set of files in `contenido/`. The app validates the metadata on load and says which file is missing or wrong. Each lesson's text is downloaded when you open it; the tests (`npm test` in `web/`) check that none is empty and that the animation steps are in order.
 
 ## A lesson in a path
 
