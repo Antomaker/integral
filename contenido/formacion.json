@@ -85,6 +85,16 @@
     ]
   },
   {
+    "id": "cicd", "titulo": "CI/CD", "grupo": "Herramientas", "bancos": ["cicd"],
+    "resumen": "Que cada cambio se pruebe y se publique solo.",
+    "tramos": [
+      { "id": "cicd-comprobar", "titulo": "Comprobar cada cambio", "resumen": "Escribir un flujo, leer un fallo y que el rojo pare el cambio.", "temas": ["integracion", "flujo", "fallo", "reglas"] },
+      { "id": "cicd-confiar", "titulo": "Rápido y fiable", "resumen": "Que tarde poco y que el rojo signifique algo.", "temas": ["cache", "paralelo", "inestables"] },
+      { "id": "cicd-proteger", "titulo": "Sin regalar las llaves", "resumen": "Secretos, permisos y código de otros.", "temas": ["secretos", "permisos", "acciones"] },
+      { "id": "cicd-publicar", "titulo": "Publicar", "resumen": "Llevar a producción lo que se probó, sin cortar el servicio.", "temas": ["entrega", "imagen", "relevo", "otras"] }
+    ]
+  },
+  {
     "id": "algoritmos", "titulo": "Algoritmos", "grupo": "Entrevista técnica", "bancos": ["algoritmos"],
     "resumen": "Estructuras de datos y ejercicios de entrevista.",
     "tramos": [
