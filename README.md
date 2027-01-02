@@ -16,7 +16,7 @@ Aplicación para preparar entrevistas técnicas de desarrollo. Lees una lección
 
 ## Qué incluye
 
-- **12 caminos**: Java, SQL, Spring Boot, MongoDB, React, Three.js, Git, Docker, algoritmos, diseño de sistemas, agentes de IA y scraping. Son 191 lecciones y 1.271 preguntas.
+- **13 caminos**: Java, SQL, Spring Boot, MongoDB, React, Three.js, Git, Docker, CI/CD, algoritmos, diseño de sistemas, agentes de IA y scraping. Son 205 lecciones y 1.355 preguntas.
 - **Un desafío final**: construir una tienda en 20 etapas, con 30 retos de código.
 - **Repaso espaciado** por concepto y simulacros con tiempo.
 - **Qué pide cada puesto**, según 436 ofertas contadas, y un buscador de vacantes abiertas.
@@ -54,7 +54,7 @@ En cada cambio, GitHub Actions pasa los mismos controles que `npm run calidad`:
 
 | Control | Límite |
 |---|---|
-| Pruebas | 478 en la web y 98 en el taller, estas contra contenedores reales |
+| Pruebas | 483 en la web y 98 en el taller, estas contra contenedores reales |
 | Mutación (Stryker y PIT) | 100 %: ningún cambio en las reglas puede pasar inadvertido |
 | Complejidad por función | 9 como máximo |
 | CRAP | menor que 10 |

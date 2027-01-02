@@ -9,6 +9,7 @@
     { "titulo": "Pruebas en Java", "tecnologias": ["Pruebas"], "si": "Java", "etapas": ["java-pruebas"] },
     { "titulo": "MongoDB", "tecnologias": ["MongoDB"], "tramos": ["mongodb-documentos", "mongodb-consultas"] },
     { "titulo": "Docker", "tecnologias": ["Docker"], "tramos": ["docker-contenedores", "docker-imagenes", "docker-compose", "docker-redes"] },
+    { "titulo": "CI/CD", "tecnologias": ["CI/CD"], "tramos": ["cicd-comprobar", "cicd-confiar", "cicd-proteger", "cicd-publicar"] },
     { "titulo": "Colas y mensajes", "tecnologias": ["Kafka"], "tramos": ["sistemas-colas", "sistemas-mensajes", "sistemas-registro"] },
     { "titulo": "Agentes de IA", "tecnologias": ["Agentes e IA"], "tramos": ["agentes-base", "agentes-codigo", "agentes-construir", "agentes-empresa"] }
   ],

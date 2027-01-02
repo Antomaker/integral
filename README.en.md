@@ -16,7 +16,7 @@ An app to prepare for software development interviews. You read a short lesson, 
 
 ## What is inside
 
-- **12 learning paths**: Java, SQL, Spring Boot, MongoDB, React, Three.js, Git, Docker, algorithms, system design, AI agents and scraping. That is 191 lessons and 1,271 questions.
+- **13 learning paths**: Java, SQL, Spring Boot, MongoDB, React, Three.js, Git, Docker, CI/CD, algorithms, system design, AI agents and scraping. That is 205 lessons and 1,355 questions.
 - **A final project**: building an online shop in 20 stages, with 30 coding challenges.
 - **Spaced repetition** by concept, and timed mock exams.
 - **What each role asks for**, counted from 436 job ads, plus a search for open positions.
@@ -54,7 +54,7 @@ On every change, GitHub Actions runs the same checks as `npm run calidad`:
 
 | Check | Limit |
 |---|---|
-| Tests | 478 for the web and 98 for the server, the latter against real containers |
+| Tests | 483 for the web and 98 for the server, the latter against real containers |
 | Mutation testing (Stryker and PIT) | 100%: no change to the rules may go unnoticed |
 | Complexity per function | 9 at most |
 | CRAP score | below 10 |

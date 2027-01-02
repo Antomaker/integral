@@ -1,0 +1,1496 @@
+{
+  "titulo": "CI/CD",
+  "ruta": "arquitectura",
+  "simulacro": {
+    "preguntas": 20,
+    "minutos": 25
+  },
+  "temas": {
+    "integracion": {
+      "titulo": "Qué es CI/CD",
+      "doc": "https://docs.github.com/en/actions/get-started/continuous-integration"
+    },
+    "flujo": {
+      "titulo": "Un flujo por dentro",
+      "doc": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+    },
+    "fallo": {
+      "titulo": "Leer un fallo",
+      "doc": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs"
+    },
+    "reglas": {
+      "titulo": "Proteger main",
+      "doc": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+    },
+    "cache": {
+      "titulo": "Caché y dependencias",
+      "doc": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+    },
+    "paralelo": {
+      "titulo": "A la vez",
+      "doc": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations"
+    },
+    "inestables": {
+      "titulo": "Pruebas inestables",
+      "doc": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html"
+    },
+    "secretos": {
+      "titulo": "Secretos",
+      "doc": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+    },
+    "permisos": {
+      "titulo": "Permisos",
+      "doc": "https://docs.github.com/en/actions/reference/security/secure-use"
+    },
+    "acciones": {
+      "titulo": "Código de otros",
+      "doc": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/auto-update-actions"
+    },
+    "entrega": {
+      "titulo": "Compilar una vez",
+      "doc": "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts"
+    },
+    "imagen": {
+      "titulo": "La imagen que se publica",
+      "doc": "https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images"
+    },
+    "relevo": {
+      "titulo": "Publicar sin cortar",
+      "doc": "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+    },
+    "otras": {
+      "titulo": "Jenkins y GitLab",
+      "doc": "https://www.jenkins.io/doc/book/pipeline/"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "cicd-integracion-01",
+      "tema": "integracion",
+      "conceptos": [
+        "integración continua"
+      ],
+      "enunciado": "¿Qué es la integración continua?",
+      "correcta": "Juntar cambios pequeños a menudo y comprobar cada uno con una máquina",
+      "distractores": [
+        "Publicar en producción cada cambio que alguien sube al repositorio",
+        "Revisar el código entre dos personas antes de cada publicación",
+        "Reunir el trabajo de todo el equipo al final de cada mes"
+      ],
+      "explicacion": "Juntar poco y a menudo hace que cada conflicto sea pequeño. Publicar es otra cosa.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-integracion-02",
+      "tema": "integracion",
+      "conceptos": [
+        "entrega y despliegue"
+      ],
+      "enunciado": "¿Qué separa la entrega continua del despliegue continuo?",
+      "correcta": "Quién da el último paso: una persona o nadie",
+      "distractores": [
+        "Que la entrega compila y el despliegue, además, prueba",
+        "Que la entrega usa contenedores y el despliegue, servidores",
+        "Nada: son dos nombres comerciales para el mismo proceso"
+      ],
+      "explicacion": "En la entrega queda todo listo y alguien pulsa. En el despliegue, si las pruebas pasan, sale solo.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-integracion-03",
+      "tema": "integracion",
+      "conceptos": [
+        "máquina limpia"
+      ],
+      "enunciado": "Las pruebas pasan en tu equipo y fallan en la CI. ¿Qué es lo más probable?",
+      "correcta": "Tu equipo tiene algo que el repositorio no declara",
+      "distractores": [
+        "La CI ejecuta las pruebas en un orden que no se puede conocer",
+        "Las máquinas de CI son demasiado lentas para pruebas reales",
+        "El repositorio guardó una versión del código sin confirmar"
+      ],
+      "explicacion": "La máquina de CI empieza vacía. Lo que solo existe en tu equipo, allí falta.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-integracion-04",
+      "tema": "integracion",
+      "conceptos": [
+        "qué demuestra"
+      ],
+      "enunciado": "Un proyecto sin pruebas tiene la CI en verde. ¿Qué demuestra?",
+      "correcta": "Que el código compila",
+      "distractores": [
+        "Que los cambios no rompen nada",
+        "Que se puede desplegar sin riesgo",
+        "Que alguien revisó cada cambio"
+      ],
+      "explicacion": "La CI solo repite lo que le mandas. Sin pruebas, comprueba muy poco.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-integracion-05",
+      "tema": "integracion",
+      "conceptos": [
+        "tamaño del cambio"
+      ],
+      "enunciado": "¿Por qué conviene unir ramas pequeñas y frecuentes?",
+      "correcta": "Porque, si algo falla, hay poco donde buscar",
+      "distractores": [
+        "Porque Git no admite ramas con muchos archivos",
+        "Porque cada unión gasta menos minutos de máquina",
+        "Porque así no hace falta escribir pruebas nuevas"
+      ],
+      "explicacion": "Con cinco líneas cambiadas, el culpable está a la vista. Con cinco mil, no.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-integracion-06",
+      "tema": "integracion",
+      "conceptos": [
+        "caso real"
+      ],
+      "enunciado": "Al unir un cambio en `main`, la demo se compila y se publica sin que nadie lo apruebe. ¿Qué es?",
+      "correcta": "Despliegue continuo",
+      "distractores": [
+        "Entrega continua",
+        "Solo integración continua",
+        "Publicación manual"
+      ],
+      "explicacion": "No hay una persona en medio. Con un botón de aprobar sería entrega continua.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-flujo-01",
+      "tema": "flujo",
+      "conceptos": [
+        "evento"
+      ],
+      "enunciado": "En un flujo de GitHub Actions, ¿qué indica `on`?",
+      "correcta": "Qué evento lo pone en marcha",
+      "distractores": [
+        "En qué sistema operativo corre",
+        "Qué trabajos están activados",
+        "Qué rama recibe el resultado"
+      ],
+      "explicacion": "`on: pull_request`, por ejemplo, lo arranca al abrir o actualizar un pull request.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-flujo-02",
+      "tema": "flujo",
+      "conceptos": [
+        "trabajos y pasos"
+      ],
+      "enunciado": "¿Qué comparten los pasos de un mismo trabajo?",
+      "correcta": "La máquina y sus archivos",
+      "distractores": [
+        "Solo las variables del flujo",
+        "Nada: cada paso es una máquina",
+        "La memoria del proceso anterior"
+      ],
+      "explicacion": "Van en orden en la misma máquina. Por eso lo que instala uno lo usa el siguiente.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-flujo-03",
+      "tema": "flujo",
+      "conceptos": [
+        "aislamiento"
+      ],
+      "enunciado": "Un trabajo crea `tienda.jar` y otro no lo encuentra. ¿Por qué?",
+      "correcta": "Son dos máquinas distintas",
+      "distractores": [
+        "Falta `cache: maven` en el segundo",
+        "Los `.jar` se borran por seguridad",
+        "El segundo usa otra rama del código"
+      ],
+      "explicacion": "Cada trabajo tiene su máquina. El archivo se pasa como artefacto.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-flujo-04",
+      "tema": "flujo",
+      "conceptos": [
+        "checkout"
+      ],
+      "enunciado": "Un trabajo empieza con `npm ci` y falla porque no hay `package.json`. ¿Qué falta?",
+      "correcta": "Descargar el código con `actions/checkout`",
+      "distractores": [
+        "Instalar Node con una versión más nueva",
+        "Dar permiso de escritura al repositorio",
+        "Subir `node_modules` junto al código"
+      ],
+      "explicacion": "La máquina empieza vacía: ni siquiera trae tu repositorio.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-flujo-05",
+      "tema": "flujo",
+      "conceptos": [
+        "yaml"
+      ],
+      "enunciado": "En una matriz pones `[3.9, 3.10]` sin comillas. ¿Qué versión prueba la segunda?",
+      "correcta": "La 3.1",
+      "distractores": [
+        "La 3.10",
+        "La 3.9 otra vez",
+        "Ninguna: el archivo no se admite"
+      ],
+      "explicacion": "Sin comillas es un número, y 3.10 vale lo mismo que 3.1. Las versiones, entre comillas.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-flujo-06",
+      "tema": "flujo",
+      "conceptos": [
+        "run y uses"
+      ],
+      "enunciado": "¿En qué se diferencian `run` y `uses`?",
+      "correcta": "`run` ejecuta una orden tuya; `uses`, una acción ya hecha",
+      "distractores": [
+        "`run` va en paralelo; `uses` espera al paso anterior",
+        "`run` es para Linux; `uses` sirve en cualquier sistema",
+        "`run` prueba el código; `uses` solo descarga bibliotecas"
+      ],
+      "explicacion": "`uses: actions/checkout@v7` ejecuta código publicado por otros.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-fallo-01",
+      "tema": "fallo",
+      "conceptos": [
+        "código de salida"
+      ],
+      "enunciado": "¿Cómo sabe GitHub Actions que un paso ha fallado?",
+      "correcta": "Por el código de salida del programa",
+      "distractores": [
+        "Porque busca la palabra «error» en el registro",
+        "Porque el paso tarda más de lo habitual",
+        "Porque el programa no escribe nada al terminar"
+      ],
+      "explicacion": "0 es «bien» y cualquier otro número es «mal». El texto no cuenta.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-fallo-02",
+      "tema": "fallo",
+      "conceptos": [
+        "leer el registro"
+      ],
+      "enunciado": "El registro termina en «Process completed with exit code 1». ¿Qué haces?",
+      "correcta": "Subir hasta el primer error del paso",
+      "distractores": [
+        "Buscar en internet qué significa el código 1",
+        "Volver a ejecutar hasta que salga en verde",
+        "Aumentar el tiempo máximo de ese trabajo"
+      ],
+      "explicacion": "Esa línea sale al final de cualquier fallo. La causa suele ser el primer error.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-fallo-03",
+      "tema": "fallo",
+      "conceptos": [
+        "tuberías"
+      ],
+      "enunciado": "`npm test | tee salida.txt` sale en verde con pruebas rotas. ¿Por qué?",
+      "correcta": "Cuenta el código de `tee`, que terminó bien",
+      "distractores": [
+        "`tee` oculta los errores y los convierte en avisos",
+        "npm devuelve 0 aunque fallen todas las pruebas",
+        "GitHub no lee los pasos que escriben en un archivo"
+      ],
+      "explicacion": "En una tubería manda el último programa, salvo que actives `pipefail`.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-fallo-04",
+      "tema": "fallo",
+      "conceptos": [
+        "pipefail"
+      ],
+      "enunciado": "¿Qué cambia al escribir `shell: bash` en un paso de Linux?",
+      "correcta": "Un fallo en medio de una tubería hace fallar el paso",
+      "distractores": [
+        "El paso se ejecuta con permisos de administrador",
+        "Las órdenes del paso van en paralelo y no en orden",
+        "El registro muestra los secretos sin asteriscos"
+      ],
+      "explicacion": "GitHub añade entonces `-o pipefail`. Sin escribirlo usa solo `bash -e`.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-fallo-05",
+      "tema": "fallo",
+      "conceptos": [
+        "saltados"
+      ],
+      "enunciado": "Falla el segundo paso de un trabajo. ¿Qué pasa con los demás?",
+      "correcta": "Los pasos siguientes se saltan; los otros trabajos siguen",
+      "distractores": [
+        "Todo el flujo se detiene en ese mismo momento",
+        "Los pasos siguientes se ejecutan y se marcan en gris",
+        "Se repite el paso tres veces antes de darlo por malo"
+      ],
+      "explicacion": "Así pasó aquí: la web cayó en 13 segundos y el trabajo del servidor terminó bien.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-fallo-06",
+      "tema": "fallo",
+      "conceptos": [
+        "reproducir"
+      ],
+      "enunciado": "Un paso falla en CI. ¿Cuál es el primer intento para reproducirlo?",
+      "correcta": "Ejecutar en tu equipo la misma orden del paso",
+      "distractores": [
+        "Subir cambios pequeños hasta que salga en verde",
+        "Borrar todos los archivos del flujo y crearlos otra vez",
+        "Abrir un pull request nuevo desde una rama distinta"
+      ],
+      "explicacion": "Probar en tu equipo tarda segundos. Cada intento en CI, minutos.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-reglas-01",
+      "tema": "reglas",
+      "conceptos": [
+        "rama protegida"
+      ],
+      "enunciado": "¿Qué consigue exigir controles en verde para unir en `main`?",
+      "correcta": "Que un cambio con pruebas rotas no pueda entrar",
+      "distractores": [
+        "Que las pruebas de `main` se ejecuten más deprisa",
+        "Que nadie tenga que revisar el código de otros",
+        "Que los errores se arreglen solos antes de unir"
+      ],
+      "explicacion": "Sin la regla, la cruz roja es un aviso que se puede ignorar.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-reglas-02",
+      "tema": "reglas",
+      "conceptos": [
+        "nombre del control"
+      ],
+      "enunciado": "Renombras un trabajo obligatorio y los pull request quedan bloqueados. ¿Por qué?",
+      "correcta": "La regla sigue esperando el nombre antiguo",
+      "distractores": [
+        "GitHub exige una semana para cambiar un nombre",
+        "El trabajo nuevo no tiene permiso de escritura",
+        "Los nombres de los trabajos no se pueden modificar"
+      ],
+      "explicacion": "La regla busca un resultado con ese nombre exacto, y ya no llega.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-reglas-03",
+      "tema": "reglas",
+      "conceptos": [
+        "filtros de ruta"
+      ],
+      "enunciado": "Un flujo obligatorio se salta con `paths-ignore`. ¿Qué le pasa al pull request?",
+      "correcta": "Queda pendiente y no se puede unir",
+      "distractores": [
+        "Se une solo, porque no hay nada que probar",
+        "Se marca como fallido y hay que repetirlo",
+        "Pasa: un flujo saltado cuenta como bueno"
+      ],
+      "explicacion": "El flujo no arranca y su resultado no llega nunca.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-reglas-04",
+      "tema": "reglas",
+      "conceptos": [
+        "trabajo saltado"
+      ],
+      "enunciado": "¿Cómo evitas ese bloqueo sin probar la documentación?",
+      "correcta": "El flujo arranca siempre y un `if` salta el trabajo",
+      "distractores": [
+        "Con un flujo que solo arranca los fines de semana",
+        "Quitando el pull request y subiendo directo a `main`",
+        "Con una caché que recuerde el último resultado bueno"
+      ],
+      "explicacion": "Un trabajo saltado por `if` cuenta como bueno; un flujo que no arranca, no.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-reglas-05",
+      "tema": "reglas",
+      "conceptos": [
+        "mezcla"
+      ],
+      "enunciado": "En un pull request, ¿qué código prueba GitHub con el evento `pull_request`?",
+      "correcta": "El resultado de unir tu rama con `main`",
+      "distractores": [
+        "El último commit de tu rama, tal como está",
+        "El último commit de `main`, sin tus cambios",
+        "Solo los archivos que aparecen en la lista de cambios"
+      ],
+      "explicacion": "Por eso puede fallar algo que en tu rama pasa: choca con lo nuevo de `main`.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-reglas-06",
+      "tema": "reglas",
+      "conceptos": [
+        "rama al día"
+      ],
+      "enunciado": "Dos pull request están en verde y, unidos los dos, `main` se rompe. ¿Cómo es posible?",
+      "correcta": "Cada uno se probó sin el otro",
+      "distractores": [
+        "Uno de los dos tenía la CI desactivada",
+        "GitHub unió los cambios en un orden erróneo",
+        "Las pruebas de `main` son más estrictas"
+      ],
+      "explicacion": "La mezcla probada era la de ese momento. Exigir la rama al día lo evita, a cambio de repetir pruebas.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-cache-01",
+      "tema": "cache",
+      "conceptos": [
+        "clave"
+      ],
+      "enunciado": "¿Cuándo deja de servir una caché de dependencias con la clave de `package-lock.json`?",
+      "correcta": "Cuando cambia ese archivo",
+      "distractores": [
+        "Cada vez que subes un commit",
+        "Cuando cambia cualquier archivo `.js`",
+        "Cuando otra persona ejecuta el flujo"
+      ],
+      "explicacion": "La clave incluye un resumen del archivo. Otro contenido, otra clave.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-cache-02",
+      "tema": "cache",
+      "conceptos": [
+        "medir"
+      ],
+      "enunciado": "Aquí `npm ci` tardó 7 s sin caché y 6 s con ella, y restaurarla costó 4 s. ¿Qué concluyes?",
+      "correcta": "Que en este caso no compensa",
+      "distractores": [
+        "Que la caché está mal configurada",
+        "Que hay que guardar también las pruebas",
+        "Que `npm ci` no es capaz de usar la caché"
+      ],
+      "explicacion": "Traer la caché también cuesta. Es una sola medida, pero avisa de que hay que mirar.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-cache-03",
+      "tema": "cache",
+      "conceptos": [
+        "npm ci"
+      ],
+      "enunciado": "¿Por qué se usa `npm ci` en lugar de `npm install` en la CI?",
+      "correcta": "Instala justo lo que dice el archivo de versiones",
+      "distractores": [
+        "Instala solo lo que hace falta para producción",
+        "Es la única que funciona sin conexión a internet",
+        "Actualiza las bibliotecas a su última versión"
+      ],
+      "explicacion": "Y si `package.json` y `package-lock.json` no cuadran, falla en lugar de arreglarlo en silencio.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-cache-04",
+      "tema": "cache",
+      "conceptos": [
+        "caché y artefacto"
+      ],
+      "enunciado": "¿Qué guardarías como artefacto y no como caché?",
+      "correcta": "El `.jar` que vas a publicar",
+      "distractores": [
+        "Las bibliotecas que baja Maven",
+        "La carpeta de descargas de npm",
+        "Las capas de una imagen de Docker"
+      ],
+      "explicacion": "La caché puede faltar sin que pase nada. El resultado que publicas, no.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-cache-05",
+      "tema": "cache",
+      "conceptos": [
+        "compensa"
+      ],
+      "enunciado": "¿Dónde suele compensar más una caché?",
+      "correcta": "Donde evita trabajo pesado, como compilar",
+      "distractores": [
+        "Donde los archivos cambian con cada commit",
+        "Donde la descarga original ya es muy rápida",
+        "Donde el trabajo dura solo unos segundos"
+      ],
+      "explicacion": "Guardar y traer también cuesta. Gana cuando lo evitado es mucho mayor.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-cache-06",
+      "tema": "cache",
+      "conceptos": [
+        "caducidad"
+      ],
+      "enunciado": "Un repositorio pasa dos meses sin actividad. ¿Qué ocurre con sus cachés en GitHub?",
+      "correcta": "Se borraron: duran 7 días sin uso",
+      "distractores": [
+        "Siguen ahí: no caducan nunca",
+        "Se convierten en artefactos",
+        "Se guardan cifradas 90 días"
+      ],
+      "explicacion": "La primera ejecución descargará todo otra vez. Funciona igual, más despacio.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-paralelo-01",
+      "tema": "paralelo",
+      "conceptos": [
+        "el más lento"
+      ],
+      "enunciado": "Dos trabajos en paralelo tardan 178 s y 148 s. ¿Cuánto esperas?",
+      "correcta": "178 s",
+      "distractores": [
+        "326 s",
+        "163 s",
+        "148 s"
+      ],
+      "explicacion": "Manda el más largo. Acortar el otro no cambia nada.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-paralelo-02",
+      "tema": "paralelo",
+      "conceptos": [
+        "needs"
+      ],
+      "enunciado": "¿Qué hace `needs: [web, taller]`?",
+      "correcta": "Espera a que los dos trabajos terminen bien",
+      "distractores": [
+        "Ejecuta ese trabajo antes que los otros dos",
+        "Copia los archivos de los otros dos trabajos",
+        "Junta los tres trabajos en la misma máquina"
+      ],
+      "explicacion": "Si uno falla, el trabajo no arranca. Los archivos no se copian solos.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-paralelo-03",
+      "tema": "paralelo",
+      "conceptos": [
+        "matriz"
+      ],
+      "enunciado": "Una matriz tiene 2 versiones de Java y 3 sistemas. ¿Cuántos trabajos salen?",
+      "correcta": "6",
+      "distractores": [
+        "5",
+        "3",
+        "2"
+      ],
+      "explicacion": "Una combinación por trabajo: 2 × 3.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-paralelo-04",
+      "tema": "paralelo",
+      "conceptos": [
+        "fail-fast"
+      ],
+      "enunciado": "Una matriz falla en Windows y se cancelan los demás. ¿Cómo ves el resultado de todos?",
+      "correcta": "Con `fail-fast: false`",
+      "distractores": [
+        "Con `timeout-minutes: 0`",
+        "Con `cancel-in-progress: true`",
+        "Con un `needs` entre ellos"
+      ],
+      "explicacion": "Por defecto, un fallo cancela el resto de la matriz.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-paralelo-05",
+      "tema": "paralelo",
+      "conceptos": [
+        "cancelar lo viejo"
+      ],
+      "enunciado": "¿Para qué sirve `cancel-in-progress: true` en las pruebas de una rama?",
+      "correcta": "Para no acabar las de un commit ya sustituido",
+      "distractores": [
+        "Para cancelar las pruebas que tardan demasiado",
+        "Para detener el trabajo en cuanto falla una",
+        "Para impedir que dos personas suban a la vez"
+      ],
+      "explicacion": "Subes otro commit y el resultado del anterior ya no le importa a nadie.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-paralelo-06",
+      "tema": "paralelo",
+      "conceptos": [
+        "publicar sin cortes"
+      ],
+      "enunciado": "¿Por qué al publicar se pone `cancel-in-progress: false`?",
+      "correcta": "Porque cortar una publicación puede dejarla a medias",
+      "distractores": [
+        "Porque publicar no permite usar grupos de ejecución",
+        "Porque así varias publicaciones van a la vez",
+        "Porque publicar siempre tarda menos que probar"
+      ],
+      "explicacion": "La siguiente espera su turno. Sigue habiendo una sola en marcha.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-inestables-01",
+      "tema": "inestables",
+      "conceptos": [
+        "qué es"
+      ],
+      "enunciado": "¿Qué es una prueba inestable?",
+      "correcta": "La que a veces pasa y a veces falla con el mismo código",
+      "distractores": [
+        "La que falla siempre desde que alguien cambió el código",
+        "La que tarda más que todas las demás pruebas juntas",
+        "La que solo comprueba una parte pequeña del programa"
+      ],
+      "explicacion": "El daño es la confianza: el equipo deja de creer en el rojo.",
+      "fuente": "Cálculo propio y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-inestables-02",
+      "tema": "inestables",
+      "conceptos": [
+        "cuentas"
+      ],
+      "enunciado": "500 pruebas fallan solas 1 de cada 1.000 veces. ¿Cuántas ejecuciones saldrán rojas?",
+      "correcta": "Cerca del 39 %",
+      "distractores": [
+        "Un 0,1 %",
+        "Un 5 %",
+        "Todas"
+      ],
+      "explicacion": "1 − 0,999⁵⁰⁰. Un fallo raro, repetido 500 veces, deja de ser raro.",
+      "fuente": "Cálculo propio y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-inestables-03",
+      "tema": "inestables",
+      "conceptos": [
+        "esperas"
+      ],
+      "enunciado": "Una prueba espera con `sleep 2` a que termine una tarea. ¿Qué es mejor?",
+      "correcta": "Esperar a que ocurra, con un límite de tiempo",
+      "distractores": [
+        "Subir la espera a diez segundos para ir seguros",
+        "Quitar la espera y repetir la prueba tres veces",
+        "Ejecutar esa prueba la última, con todo arrancado"
+      ],
+      "explicacion": "Un tiempo fijo es corto algún día y largo todos los demás.",
+      "fuente": "Cálculo propio y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-inestables-04",
+      "tema": "inestables",
+      "conceptos": [
+        "reintentos"
+      ],
+      "enunciado": "¿Qué riesgo tiene reintentar las pruebas hasta que pasen?",
+      "correcta": "Tapa errores reales que solo salen a veces",
+      "distractores": [
+        "Gasta la caché de dependencias del repositorio",
+        "Impide que otras ramas ejecuten sus pruebas",
+        "Cambia el código de salida de las que pasan"
+      ],
+      "explicacion": "Dos hilos que se pisan fallan a veces. Con reintentos, llega a producción.",
+      "fuente": "Cálculo propio y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-inestables-05",
+      "tema": "inestables",
+      "conceptos": [
+        "fecha"
+      ],
+      "enunciado": "Una prueba falla solo el último día del mes. ¿Cómo se arregla?",
+      "correcta": "Pasando la fecha como dato a la función",
+      "distractores": [
+        "Cambiando el reloj de la máquina de CI",
+        "No ejecutando la CI el último día del mes",
+        "Redondeando la fecha al mes siguiente"
+      ],
+      "explicacion": "Si la fecha entra como parámetro, la prueba elige el día y siempre da lo mismo.",
+      "fuente": "Cálculo propio y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-inestables-06",
+      "tema": "inestables",
+      "conceptos": [
+        "límite de tiempo"
+      ],
+      "enunciado": "¿Para qué sirve `timeout-minutes` en un trabajo?",
+      "correcta": "Para cortar un programa que se queda colgado",
+      "distractores": [
+        "Para que las pruebas vayan más deprisa",
+        "Para esperar entre un trabajo y el siguiente",
+        "Para programar a qué hora se ejecuta"
+      ],
+      "explicacion": "Sin él, un trabajo colgado ocupa la máquina hasta 6 horas.",
+      "fuente": "Cálculo propio y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-secretos-01",
+      "tema": "secretos",
+      "conceptos": [
+        "dónde van"
+      ],
+      "enunciado": "¿Dónde se guarda la contraseña que necesita un flujo?",
+      "correcta": "En los secretos del repositorio",
+      "distractores": [
+        "En el archivo del flujo, en base64",
+        "En un `.env` subido al repositorio",
+        "En un comentario del pull request"
+      ],
+      "explicacion": "Base64 no cifra: cualquiera lo deshace.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-secretos-02",
+      "tema": "secretos",
+      "conceptos": [
+        "alcance"
+      ],
+      "enunciado": "¿Por qué poner el secreto en `env` del paso y no de todo el trabajo?",
+      "correcta": "Para que solo lo vea la orden que lo usa",
+      "distractores": [
+        "Porque en el trabajo no funcionan las variables",
+        "Para que aparezca cifrado en el registro",
+        "Porque así se renueva en cada ejecución"
+      ],
+      "explicacion": "`npm ci` ejecuta código de muchas bibliotecas. No tienen por qué verlo.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-secretos-03",
+      "tema": "secretos",
+      "conceptos": [
+        "asteriscos"
+      ],
+      "enunciado": "¿Es seguro escribir un secreto en el registro, si GitHub pone `***`?",
+      "correcta": "No: transformado o partido puede salir entero",
+      "distractores": [
+        "Sí: GitHub reconoce el valor en cualquier formato",
+        "Sí, si el repositorio es privado y pequeño",
+        "No: el registro lo guarda, pero solo cifrado"
+      ],
+      "explicacion": "Busca el texto exacto. Dentro de un JSON o codificado, no siempre lo reconoce.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-secretos-04",
+      "tema": "secretos",
+      "conceptos": [
+        "forks"
+      ],
+      "enunciado": "¿Por qué un pull request desde un fork no recibe tus secretos?",
+      "correcta": "Su código podría enviarlos a otro sitio",
+      "distractores": [
+        "Los forks no pueden ejecutar flujos nunca",
+        "Los secretos solo funcionan en la rama del autor",
+        "GitHub tarda un día en copiarlos al fork"
+      ],
+      "explicacion": "Cualquiera puede abrirlo, y ese código se ejecuta en tu CI.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-secretos-05",
+      "tema": "secretos",
+      "conceptos": [
+        "secreto filtrado"
+      ],
+      "enunciado": "Alguien sube una clave al repositorio. ¿Qué se hace primero?",
+      "correcta": "Anularla y crear otra",
+      "distractores": [
+        "Borrar la línea y subir el cambio",
+        "Reescribir el historial de la rama",
+        "Hacer privado el repositorio"
+      ],
+      "explicacion": "Ya pudo copiarse, y sigue en el historial. Limpiar viene después.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-secretos-06",
+      "tema": "secretos",
+      "conceptos": [
+        "oidc"
+      ],
+      "enunciado": "¿Qué ventaja da OIDC para publicar en un proveedor de nube?",
+      "correcta": "No hay una clave permanente guardada",
+      "distractores": [
+        "La clave se guarda cifrada dos veces",
+        "La publicación no necesita permisos",
+        "El proveedor deja de cobrar por publicar"
+      ],
+      "explicacion": "El trabajo pide un permiso que dura minutos, y el proveedor comprueba de dónde viene.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-permisos-01",
+      "tema": "permisos",
+      "conceptos": [
+        "token"
+      ],
+      "enunciado": "¿Qué es `GITHUB_TOKEN`?",
+      "correcta": "Una llave temporal del repositorio para cada trabajo",
+      "distractores": [
+        "La contraseña de quien creó el repositorio, cifrada",
+        "Un secreto que tienes que crear tú a mano",
+        "El identificador público de cada ejecución"
+      ],
+      "explicacion": "Se crea al empezar y caduca al terminar el trabajo.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-permisos-02",
+      "tema": "permisos",
+      "conceptos": [
+        "mínimo"
+      ],
+      "enunciado": "Un flujo solo prueba el código. ¿Qué permisos necesita?",
+      "correcta": "`contents: read`",
+      "distractores": [
+        "`contents: write`",
+        "`write-all`, por si acaso",
+        "`pages: write`"
+      ],
+      "explicacion": "Leer basta. Lo demás solo serviría a quien se cuele.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-permisos-03",
+      "tema": "permisos",
+      "conceptos": [
+        "no se suman"
+      ],
+      "enunciado": "Un trabajo declara solo `pages: write`. ¿Puede leer el código con su llave?",
+      "correcta": "No: lo que no se nombra queda en nada",
+      "distractores": [
+        "Sí: leer está siempre incluido en todos",
+        "Sí, si el flujo lo declaró más arriba",
+        "No: un trabajo nunca puede leer el código"
+      ],
+      "explicacion": "Nombrar un permiso retira los demás, también los puestos arriba.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-permisos-04",
+      "tema": "permisos",
+      "conceptos": [
+        "inyección"
+      ],
+      "enunciado": "¿Qué peligro tiene `run: echo \"${{ github.event.pull_request.title }}\"`?",
+      "correcta": "El título puede traer órdenes que se ejecutan",
+      "distractores": [
+        "El título puede ser largo y cortar el registro",
+        "La orden falla si el título lleva una tilde",
+        "El título se publica antes de revisarlo"
+      ],
+      "explicacion": "El texto se pega dentro de la orden antes de ejecutarla. Lo probamos y ejecutó la orden del título.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-permisos-05",
+      "tema": "permisos",
+      "conceptos": [
+        "arreglo"
+      ],
+      "enunciado": "¿Cómo se usa sin peligro un título escrito por otra persona?",
+      "correcta": "Pasándolo en `env` y usando `\"$TITULO\"`",
+      "distractores": [
+        "Poniendo el título entre comillas simples",
+        "Limitando el título a cincuenta caracteres",
+        "Ejecutando la orden en un trabajo aparte"
+      ],
+      "explicacion": "Así llega como dato, y la terminal no lo lee como parte de la orden.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-permisos-06",
+      "tema": "permisos",
+      "conceptos": [
+        "pull_request_target"
+      ],
+      "enunciado": "¿Cuándo es peligroso `pull_request_target`?",
+      "correcta": "Cuando ejecutas el código que trae el pull request",
+      "distractores": [
+        "Cuando lo usas para poner etiquetas a un cambio",
+        "Cuando el repositorio tiene más de una rama",
+        "Cuando el pull request lo abre alguien del equipo"
+      ],
+      "explicacion": "Ese evento da secretos y escritura. Ejecutar código ajeno con ellos es regalarlos.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-acciones-01",
+      "tema": "acciones",
+      "conceptos": [
+        "etiqueta"
+      ],
+      "enunciado": "¿Qué diferencia hay entre `@v7` y un commit completo en `uses`?",
+      "correcta": "La etiqueta se puede mover; el commit, no",
+      "distractores": [
+        "La etiqueta es más segura, porque la firma GitHub",
+        "El commit descarga el código más deprisa",
+        "La etiqueta solo sirve en repositorios privados"
+      ],
+      "explicacion": "Con la etiqueta puede cambiar el código que ejecutas sin que cambies nada.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-acciones-02",
+      "tema": "acciones",
+      "conceptos": [
+        "dependencia"
+      ],
+      "enunciado": "¿Por qué una acción de terceros es una dependencia?",
+      "correcta": "Ejecuta código ajeno con tus permisos",
+      "distractores": [
+        "Hay que declararla en `package.json`",
+        "Deja de funcionar si no la pagas",
+        "Solo se puede usar una por flujo"
+      ],
+      "explicacion": "Está en tu máquina de CI, con el código y la llave delante.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-acciones-03",
+      "tema": "acciones",
+      "conceptos": [
+        "terceros"
+      ],
+      "enunciado": "¿Cómo fijarías una acción de un autor que no conoces?",
+      "correcta": "Con el commit completo",
+      "distractores": [
+        "Con `@latest`",
+        "Con `@main`",
+        "Con la etiqueta mayor, `@v1`"
+      ],
+      "explicacion": "`@main`, `@latest` y `@v1` pueden apuntar mañana a otro código.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-acciones-04",
+      "tema": "acciones",
+      "conceptos": [
+        "robot"
+      ],
+      "enunciado": "Fijaste todas las acciones por commit. ¿Qué te falta?",
+      "correcta": "Algo que proponga las actualizaciones",
+      "distractores": [
+        "Una caché para no descargarlas cada vez",
+        "Quitar los permisos de lectura del flujo",
+        "Repetir el commit en cada uno de los pasos"
+      ],
+      "explicacion": "Fijo no es abandonado. Dependabot abre un pull request y tu CI lo prueba.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-acciones-05",
+      "tema": "acciones",
+      "conceptos": [
+        "versión mayor"
+      ],
+      "enunciado": "¿Por qué separar las subidas de versión mayor de las pequeñas?",
+      "correcta": "Porque pueden romper algo y se miran aparte",
+      "distractores": [
+        "Porque GitHub no permite juntarlas en un cambio",
+        "Porque las mayores no llevan arreglos de seguridad",
+        "Porque las pequeñas se instalan sin pruebas"
+      ],
+      "explicacion": "Juntas, una mayor que falla bloquea todas las pequeñas.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-acciones-06",
+      "tema": "acciones",
+      "conceptos": [
+        "fallo del robot"
+      ],
+      "enunciado": "Dependabot propone una subida y la CI falla. ¿Qué ha pasado con `main`?",
+      "correcta": "Nada: el cambio sigue en su rama",
+      "distractores": [
+        "Está roto hasta que cierres la propuesta",
+        "Volvió solo a la versión anterior",
+        "Se quedó bloqueado para los demás"
+      ],
+      "explicacion": "Es lo que se buscaba: enterarse antes de unir. Aquí pasó, en 13 segundos.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-entrega-01",
+      "tema": "entrega",
+      "conceptos": [
+        "una vez"
+      ],
+      "enunciado": "¿Por qué se compila una sola vez y se publica ese resultado?",
+      "correcta": "Para publicar exactamente lo que se probó",
+      "distractores": [
+        "Para que el repositorio ocupe menos espacio",
+        "Porque Java no permite compilar dos veces igual",
+        "Porque compilar de nuevo borraría las pruebas"
+      ],
+      "explicacion": "Entre dos compilaciones puede cambiar una dependencia, y publicarías algo sin probar.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-entrega-02",
+      "tema": "entrega",
+      "conceptos": [
+        "artefacto"
+      ],
+      "enunciado": "¿Cómo pasa el `.jar` del trabajo que compila al que publica?",
+      "correcta": "Se sube como artefacto y el otro lo descarga",
+      "distractores": [
+        "Se confirma en Git y el otro hace `pull`",
+        "No hace falta: los trabajos comparten disco",
+        "Se guarda como secreto del repositorio"
+      ],
+      "explicacion": "Son máquinas distintas. Git es para el código, no para lo que se genera.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-entrega-03",
+      "tema": "entrega",
+      "conceptos": [
+        "configuración"
+      ],
+      "enunciado": "El mismo `.jar` va a pruebas y a producción. ¿Dónde va la dirección de la base?",
+      "correcta": "En una variable que recibe al arrancar",
+      "distractores": [
+        "Dentro del `.jar`, con un `if` por entorno",
+        "En dos `.jar` distintos, uno por entorno",
+        "En el nombre del archivo que se publica"
+      ],
+      "explicacion": "El programa es el mismo; cambia lo que lo rodea.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-entrega-04",
+      "tema": "entrega",
+      "conceptos": [
+        "entornos"
+      ],
+      "enunciado": "¿Qué permite `environment: produccion` en GitHub?",
+      "correcta": "Pedir aprobación y dar secretos solo a ese trabajo",
+      "distractores": [
+        "Crear el servidor de producción si no existe",
+        "Ejecutar el trabajo dentro del servidor real",
+        "Repetir las pruebas con los datos de producción"
+      ],
+      "explicacion": "También limita desde qué ramas se publica.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-entrega-05",
+      "tema": "entrega",
+      "conceptos": [
+        "separar trabajos"
+      ],
+      "enunciado": "¿Por qué separar en dos trabajos compilar y publicar?",
+      "correcta": "Así solo uno tiene permiso para publicar",
+      "distractores": [
+        "Así los dos van a la vez y se acaba antes",
+        "Porque un trabajo admite una sola orden",
+        "Porque GitHub cobra menos por dos trabajos"
+      ],
+      "explicacion": "El que ejecuta código y bibliotecas no tiene la llave de publicar.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-entrega-06",
+      "tema": "entrega",
+      "conceptos": [
+        "aprobación vacía"
+      ],
+      "enunciado": "En tu equipo, la aprobación se concede siempre en dos segundos. ¿Qué aporta?",
+      "correcta": "Retraso, sin protección",
+      "distractores": [
+        "Más seguridad que no tenerla",
+        "Un registro de las pruebas",
+        "Nada, pero tampoco cuesta"
+      ],
+      "explicacion": "O se mira algo concreto, o se quita y se confía en las pruebas.",
+      "fuente": "Ejecuciones de este repositorio en GitHub Actions y docs.github.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-imagen-01",
+      "tema": "imagen",
+      "conceptos": [
+        "etiqueta por commit"
+      ],
+      "enunciado": "¿Por qué etiquetar la imagen con el commit?",
+      "correcta": "Para saber qué código corre en producción",
+      "distractores": [
+        "Para que la imagen ocupe menos en el registro",
+        "Para que Docker reutilice mejor sus capas",
+        "Porque el registro no admite otros nombres"
+      ],
+      "explicacion": "Ante un error, del nombre de la imagen vas a las líneas exactas.",
+      "fuente": "docs.github.com y docs.docker.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-imagen-02",
+      "tema": "imagen",
+      "conceptos": [
+        "latest"
+      ],
+      "enunciado": "¿Qué problema tiene desplegar `tienda:latest`?",
+      "correcta": "No dice qué versión es, ni permite volver a la anterior",
+      "distractores": [
+        "Docker la borra del servidor cada vez que reinicia",
+        "Solo se puede descargar una vez desde cada servidor",
+        "Es siempre más lenta de arrancar que una versión fija"
+      ],
+      "explicacion": "Dos servidores con `latest` pueden tener código distinto.",
+      "fuente": "docs.github.com y docs.docker.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-imagen-03",
+      "tema": "imagen",
+      "conceptos": [
+        "registro"
+      ],
+      "enunciado": "¿Qué es un registro de imágenes?",
+      "correcta": "El almacén del que los servidores bajan las imágenes",
+      "distractores": [
+        "El archivo donde Docker apunta los errores de cada imagen",
+        "La lista de contenedores en marcha en un servidor",
+        "El historial de cambios del Dockerfile de un proyecto"
+      ],
+      "explicacion": "Docker Hub y `ghcr.io` son dos ejemplos.",
+      "fuente": "docs.github.com y docs.docker.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-imagen-04",
+      "tema": "imagen",
+      "conceptos": [
+        "promoción"
+      ],
+      "enunciado": "Una imagen pasó las pruebas. ¿Cuál se pone en producción?",
+      "correcta": "Esa misma, con otra configuración",
+      "distractores": [
+        "Una nueva, construida con el perfil de producción",
+        "Una nueva, hecha desde `main` esa misma noche",
+        "Esa misma, entrando a cambiar sus archivos"
+      ],
+      "explicacion": "Construir otra es publicar algo que no se ha probado.",
+      "fuente": "docs.github.com y docs.docker.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-imagen-05",
+      "tema": "imagen",
+      "conceptos": [
+        "arranca"
+      ],
+      "enunciado": "Las pruebas del `.jar` pasan. ¿Qué queda por comprobar de la imagen?",
+      "correcta": "Que arranca",
+      "distractores": [
+        "Que el código compila",
+        "Que las pruebas se repiten dentro",
+        "Que pesa menos que el `.jar`"
+      ],
+      "explicacion": "Puede llevar un Java más viejo que el que necesita el `.jar`, o no tener permiso para leerlo.",
+      "fuente": "docs.github.com y docs.docker.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-imagen-06",
+      "tema": "imagen",
+      "conceptos": [
+        "permiso del registro"
+      ],
+      "enunciado": "Un flujo sube la imagen a `ghcr.io` con `GITHUB_TOKEN`. ¿Qué permiso necesita?",
+      "correcta": "`packages: write`",
+      "distractores": [
+        "`contents: write`",
+        "`pages: write`",
+        "Ninguno: el registro es público"
+      ],
+      "explicacion": "Y `contents: read` para descargar el código. Nada más.",
+      "fuente": "docs.github.com y docs.docker.com",
+      "verificada": true
+    },
+    {
+      "id": "cicd-relevo-01",
+      "tema": "relevo",
+      "conceptos": [
+        "hueco"
+      ],
+      "enunciado": "Con una sola copia, apagas la versión vieja y enciendes la nueva. ¿Qué pasa con las peticiones?",
+      "correcta": "Fallan mientras no hay ninguna en marcha",
+      "distractores": [
+        "Esperan en Git hasta que termina el relevo",
+        "Las responde la versión vieja desde la caché",
+        "Ninguna falla si el reinicio dura un segundo"
+      ],
+      "explicacion": "Lo medimos: con un segundo de reinicio se perdieron 66 de 108.",
+      "fuente": "Medido con Node.js y dos copias de un servidor",
+      "verificada": true
+    },
+    {
+      "id": "cicd-relevo-02",
+      "tema": "relevo",
+      "conceptos": [
+        "vaciar"
+      ],
+      "enunciado": "¿Qué se hace antes de cerrar una copia del servidor?",
+      "correcta": "Sacarla del reparto y esperar a que acabe lo suyo",
+      "distractores": [
+        "Borrar su caché para que no responda con datos viejos",
+        "Duplicar su memoria para que termine más deprisa",
+        "Avisar a los usuarios de que vuelvan a entrar"
+      ],
+      "explicacion": "Sin esa espera se perdía alguna petición; con ella, ninguna.",
+      "fuente": "Medido con Node.js y dos copias de un servidor",
+      "verificada": true
+    },
+    {
+      "id": "cicd-relevo-03",
+      "tema": "relevo",
+      "conceptos": [
+        "canario"
+      ],
+      "enunciado": "¿En qué consiste un despliegue canario?",
+      "correcta": "La versión nueva recibe primero una parte pequeña del tráfico",
+      "distractores": [
+        "La versión nueva se prueba solo en el equipo de quien la hizo",
+        "Las dos versiones reciben siempre la mitad del tráfico",
+        "La versión nueva se publica de noche, cuando no hay nadie"
+      ],
+      "explicacion": "Si los errores suben, afectan a pocos. Exige medir.",
+      "fuente": "Medido con Node.js y dos copias de un servidor",
+      "verificada": true
+    },
+    {
+      "id": "cicd-relevo-04",
+      "tema": "relevo",
+      "conceptos": [
+        "azul y verde"
+      ],
+      "enunciado": "¿Qué cuesta un despliegue azul y verde?",
+      "correcta": "Dos entornos completos mientras dura",
+      "distractores": [
+        "Un corte de servicio en cada cambio",
+        "Reescribir el código para cada entorno",
+        "Que no se puede volver a la versión anterior"
+      ],
+      "explicacion": "A cambio, volver es mover otra vez el tráfico.",
+      "fuente": "Medido con Node.js y dos copias de un servidor",
+      "verificada": true
+    },
+    {
+      "id": "cicd-relevo-05",
+      "tema": "relevo",
+      "conceptos": [
+        "base compartida"
+      ],
+      "enunciado": "Renombras una columna y despliegas por turnos. ¿Qué falla?",
+      "correcta": "La versión vieja, que aún usa el nombre antiguo",
+      "distractores": [
+        "La versión nueva, que no puede leer la base",
+        "Nada: la base guarda los dos nombres un tiempo",
+        "Las copias de seguridad hechas con el otro nombre"
+      ],
+      "explicacion": "Las dos versiones conviven. Se añade la nueva, se copian los datos y la vieja se borra más tarde.",
+      "fuente": "Medido con Node.js y dos copias de un servidor",
+      "verificada": true
+    },
+    {
+      "id": "cicd-relevo-06",
+      "tema": "relevo",
+      "conceptos": [
+        "volver atrás"
+      ],
+      "enunciado": "La versión recién publicada falla. ¿Cuál es la vuelta atrás más segura?",
+      "correcta": "Publicar la imagen anterior, ya construida",
+      "distractores": [
+        "Arreglarlo directamente en el servidor",
+        "Compilar otra vez el código de la semana pasada",
+        "Restaurar la copia de la base de datos de ayer"
+      ],
+      "explicacion": "Ya se probó y ya existe. Restaurar la base perdería los datos de hoy.",
+      "fuente": "Medido con Node.js y dos copias de un servidor",
+      "verificada": true
+    },
+    {
+      "id": "cicd-otras-01",
+      "tema": "otras",
+      "conceptos": [
+        "equivalencias"
+      ],
+      "enunciado": "¿Qué archivo describe el proceso en Jenkins?",
+      "correcta": "`Jenkinsfile`",
+      "distractores": [
+        "`.gitlab-ci.yml`",
+        "`.github/workflows/jenkins.yml`",
+        "`pom.xml`"
+      ],
+      "explicacion": "Va en el repositorio, como los flujos de Actions.",
+      "fuente": "Documentación de GitLab CI y Jenkins",
+      "verificada": true
+    },
+    {
+      "id": "cicd-otras-02",
+      "tema": "otras",
+      "conceptos": [
+        "gitlab"
+      ],
+      "enunciado": "En GitLab CI, ¿cómo se relacionan los trabajos de una misma etapa?",
+      "correcta": "Van a la vez",
+      "distractores": [
+        "Van en orden alfabético",
+        "Cada uno espera al anterior",
+        "Comparten siempre la misma máquina"
+      ],
+      "explicacion": "La etapa siguiente espera a que terminen todos.",
+      "fuente": "Documentación de GitLab CI y Jenkins",
+      "verificada": true
+    },
+    {
+      "id": "cicd-otras-03",
+      "tema": "otras",
+      "conceptos": [
+        "mantenimiento"
+      ],
+      "enunciado": "¿Qué asume un equipo que usa su propio Jenkins?",
+      "correcta": "Mantener y actualizar ese servidor",
+      "distractores": [
+        "Publicar su código en un sitio público",
+        "Escribir todas las pruebas en Groovy",
+        "Pagar a GitHub por cada ejecución"
+      ],
+      "explicacion": "A cambio, el código no sale de la empresa.",
+      "fuente": "Documentación de GitLab CI y Jenkins",
+      "verificada": true
+    },
+    {
+      "id": "cicd-otras-04",
+      "tema": "otras",
+      "conceptos": [
+        "botón"
+      ],
+      "enunciado": "En GitLab CI, ¿qué hace `when: manual`?",
+      "correcta": "El trabajo espera a que alguien lo lance",
+      "distractores": [
+        "El trabajo muestra un manual de uso",
+        "El trabajo se escribe a mano cada vez",
+        "El trabajo solo corre en el equipo local"
+      ],
+      "explicacion": "Es el botón de la entrega continua.",
+      "fuente": "Documentación de GitLab CI y Jenkins",
+      "verificada": true
+    },
+    {
+      "id": "cicd-otras-05",
+      "tema": "otras",
+      "conceptos": [
+        "independencia"
+      ],
+      "enunciado": "¿Cómo haces que cambiar de herramienta de CI cueste poco?",
+      "correcta": "El flujo llama a una orden que vive en tu repositorio",
+      "distractores": [
+        "Escribes los mismos pasos en las tres herramientas",
+        "Usas el mayor número posible de acciones ya hechas",
+        "Guardas el flujo fuera del repositorio, en un servidor"
+      ],
+      "explicacion": "Cambia el archivo que la llama. Los controles siguen igual, y los ejecutas en tu equipo.",
+      "fuente": "Documentación de GitLab CI y Jenkins",
+      "verificada": true
+    },
+    {
+      "id": "cicd-otras-06",
+      "tema": "otras",
+      "conceptos": [
+        "en la entrevista"
+      ],
+      "enunciado": "Te preguntan por Jenkins y solo has usado Actions. ¿Qué respuesta ayuda más?",
+      "correcta": "Decirlo y explicar cómo trasladarías lo que hiciste",
+      "distractores": [
+        "Decir que sí y cambiar de tema cuanto antes",
+        "Responder que Jenkins está anticuado y nadie lo usa",
+        "Pedir que la pregunta sea sobre GitHub Actions"
+      ],
+      "explicacion": "Las ideas son las mismas: máquina, etapas, secretos, artefactos. Mentir se nota en la segunda pregunta.",
+      "fuente": "Documentación de GitLab CI y Jenkins",
+      "verificada": true
+    }
+  ]
+}
