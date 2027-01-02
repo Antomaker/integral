@@ -36,7 +36,7 @@ it('el repaso enseña cada banco con lo visto y su simulacro', () => {
   expect(java.textContent).toContain('1 de 196');
   expect(within(java).getByRole('link', { name: 'Practicar Java' }).getAttribute('href')).toBe('#/practica/java');
   expect(within(java).getByRole('link', { name: /Simulacro de Java/ }).getAttribute('href')).toBe('#/simulacro/java');
-  expect(screen.queryByRole('link', { name: /Simulacro de SQL/ })).toBeNull();
+  expect(screen.queryByRole('link', { name: /Simulacro de Scraping/ })).toBeNull();
   expect(screen.getByRole('link', { name: 'Empezar repaso' }).getAttribute('href')).toBe('#/hoy');
 });
 
@@ -64,7 +64,9 @@ it('en la práctica, fallar devuelve el concepto enseguida y el foco va a la pre
 });
 
 it('practicar trae preguntas nuevas aunque nada esté pendiente', async () => {
-  const { usuario } = abrir('#/practica/sql');
+  const banco = contenido.bancos.find((b) => b.id === 'sql')?.preguntas ?? [];
+  const sabidas = banco.slice(6).map((p): Intento => ({ id: `viejo-${p.id}`, actividad: p.id, fecha: new Date().toISOString(), acierto: true }));
+  const { usuario } = abrir('#/practica/sql', sabidas);
   const vistas = new Set<string>();
   for (let i = 0; i < 6; i++) {
     const { pregunta, correcta } = enPantalla();
@@ -78,7 +80,7 @@ it('practicar trae preguntas nuevas aunque nada esté pendiente', async () => {
 });
 
 it('un banco que no existe se explica', () => {
-  abrir('#/simulacro/sql');
+  abrir('#/simulacro/scraping');
   expect(screen.getByRole('heading', { name: 'Ese banco no existe' })).toBeTruthy();
 });
 

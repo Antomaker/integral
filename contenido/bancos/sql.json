@@ -1,7 +1,15 @@
 {
-  "titulo": "SQL",
+  "titulo": "SQL y PostgreSQL",
   "ruta": "datos",
+  "simulacro": {
+    "preguntas": 30,
+    "minutos": 45
+  },
   "temas": {
+    "filtrar": {
+      "titulo": "Filtrar filas",
+      "doc": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE"
+    },
     "agrupar": {
       "titulo": "Filtrar y agrupar",
       "doc": "https://www.postgresql.org/docs/current/tutorial-agg.html"
@@ -14,16 +22,176 @@
       "titulo": "Relaciones entre tablas",
       "doc": "https://www.postgresql.org/docs/current/ddl-constraints.html"
     },
+    "tipos-sql": {
+      "titulo": "Elegir el tipo",
+      "doc": "https://www.postgresql.org/docs/current/datatype.html"
+    },
+    "restricciones": {
+      "titulo": "Reglas en la tabla",
+      "doc": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    },
     "modificar": {
       "titulo": "Modificar datos",
-      "doc": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+      "doc": "https://www.postgresql.org/docs/current/dml.html"
+    },
+    "subconsultas": {
+      "titulo": "Consultas dentro de consultas",
+      "doc": "https://www.postgresql.org/docs/current/queries-with.html"
+    },
+    "ventanas": {
+      "titulo": "Funciones de ventana",
+      "doc": "https://www.postgresql.org/docs/current/tutorial-window.html"
+    },
+    "informes": {
+      "titulo": "Informes por fechas",
+      "doc": "https://www.postgresql.org/docs/current/functions-datetime.html"
+    },
+    "vistas": {
+      "titulo": "Vistas",
+      "doc": "https://www.postgresql.org/docs/current/rules-materializedviews.html"
+    },
+    "jsonb": {
+      "titulo": "JSON dentro de una tabla",
+      "doc": "https://www.postgresql.org/docs/current/datatype-json.html"
+    },
+    "indices-sql": {
+      "titulo": "Elegir un índice",
+      "doc": "https://www.postgresql.org/docs/current/indexes.html"
+    },
+    "explain": {
+      "titulo": "Leer un plan",
+      "doc": "https://www.postgresql.org/docs/current/using-explain.html"
+    },
+    "paginar": {
+      "titulo": "Paginar",
+      "doc": "https://www.postgresql.org/docs/current/queries-limit.html"
+    },
+    "transacciones-sql": {
+      "titulo": "Transacciones",
+      "doc": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+    },
+    "aislamiento": {
+      "titulo": "Dos a la vez",
+      "doc": "https://www.postgresql.org/docs/current/transaction-iso.html"
+    },
+    "bloqueos": {
+      "titulo": "Bloqueos",
+      "doc": "https://www.postgresql.org/docs/current/explicit-locking.html"
+    },
+    "migraciones": {
+      "titulo": "Cambiar tablas en marcha",
+      "doc": "https://www.postgresql.org/docs/current/sql-altertable.html"
     }
   },
   "preguntas": [
     {
+      "id": "sql-filtrar-01",
+      "tema": "filtrar",
+      "conceptos": [
+        "sql-null-igual"
+      ],
+      "enunciado": "Hay clientes sin país. ¿Qué devuelve `where pais = null`?",
+      "correcta": "Ninguna fila",
+      "distractores": [
+        "Los clientes sin país",
+        "Todos los clientes",
+        "Un error de sintaxis"
+      ],
+      "explicacion": "Comparar con `NULL` no da verdadero. Se escribe `is null`.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE",
+      "verificada": true
+    },
+    {
+      "id": "sql-filtrar-02",
+      "tema": "filtrar",
+      "conceptos": [
+        "sql-null-distinto"
+      ],
+      "enunciado": "Un cliente no tiene país. ¿Sale con `where pais <> 'ES'`?",
+      "correcta": "No: la comparación no da verdadero",
+      "distractores": [
+        "Sí: no tener país es distinto de `'ES'`",
+        "Sí, pero al final de la lista",
+        "Da error por el `NULL`"
+      ],
+      "explicacion": "Para que salga: `pais is distinct from 'ES'`.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE",
+      "verificada": true
+    },
+    {
+      "id": "sql-filtrar-03",
+      "tema": "filtrar",
+      "conceptos": [
+        "sql-fecha-rango"
+      ],
+      "enunciado": "Quieres todo febrero de una columna con fecha y hora. ¿Qué escribes?",
+      "correcta": "`fecha >= '2026-02-01' and fecha < '2026-03-01'`",
+      "distractores": [
+        "`fecha between '2026-02-01' and '2026-02-28'`",
+        "`fecha > '2026-02-01' and fecha < '2026-02-28'`",
+        "`fecha like '2026-02%'`"
+      ],
+      "explicacion": "`between` con el 28 corta a las 00:00 y pierde casi todo ese día.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE",
+      "verificada": true
+    },
+    {
+      "id": "sql-filtrar-04",
+      "tema": "filtrar",
+      "conceptos": [
+        "sql-orden-sin-order"
+      ],
+      "enunciado": "Sin `order by`, ¿en qué orden llegan las filas?",
+      "correcta": "En el que la base quiera",
+      "distractores": [
+        "En el que se insertaron",
+        "Por la clave primaria",
+        "Por la primera columna"
+      ],
+      "explicacion": "Puede coincidir con el de inserción durante meses y cambiar un día.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE",
+      "verificada": true
+    },
+    {
+      "id": "sql-filtrar-05",
+      "tema": "filtrar",
+      "conceptos": [
+        "sql-alias-where"
+      ],
+      "enunciado": "`select total * 1.21 as con_iva from pedidos where con_iva > 40`. ¿Qué pasa?",
+      "correcta": "Da error: la columna no existe",
+      "distractores": [
+        "Filtra por el total con IVA",
+        "Filtra por el total sin IVA, sin avisar",
+        "Devuelve cero filas"
+      ],
+      "explicacion": "El `where` se resuelve antes que el `select`. Repite la cuenta en el `where`.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE",
+      "verificada": true
+    },
+    {
+      "id": "sql-filtrar-06",
+      "tema": "filtrar",
+      "conceptos": [
+        "sql-alias-order"
+      ],
+      "enunciado": "¿Dónde sí puedes usar un alias del `select`?",
+      "correcta": "En `order by`",
+      "distractores": [
+        "En `where`",
+        "En el `on` de un `join`",
+        "Dentro de `count(…)`"
+      ],
+      "explicacion": "`order by` se resuelve después del `select`.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE",
+      "verificada": true
+    },
+    {
       "id": "sp-14-10",
       "tema": "agrupar",
-      "conceptos": ["agrupar"],
+      "conceptos": [
+        "agrupar"
+      ],
       "enunciado": "¿Qué cláusula filtra filas ANTES de agrupar?",
       "correcta": "WHERE",
       "distractores": [
@@ -36,54 +204,11 @@
       "verificada": false
     },
     {
-      "id": "sp-14-11",
-      "tema": "join",
-      "conceptos": ["join"],
-      "enunciado": "¿Qué JOIN devuelve todas las filas de la tabla izquierda aunque no haya coincidencias?",
-      "correcta": "LEFT JOIN",
-      "distractores": [
-        "INNER JOIN",
-        "RIGHT JOIN",
-        "CROSS JOIN"
-      ],
-      "explicacion": "Las filas sin pareja salen con `NULL` en las columnas de la tabla derecha. `INNER JOIN` las descartaría.",
-      "fuente": "Spring_learn (14-11), explicación añadida",
-      "verificada": false
-    },
-    {
-      "id": "sp-14-13",
-      "tema": "relaciones-sql",
-      "conceptos": ["relaciones-sql"],
-      "enunciado": "Una FOREIGN KEY expresa…",
-      "correcta": "Una relación: la columna apunta a la PRIMARY KEY de otra tabla",
-      "distractores": [
-        "Una clave de cifrado",
-        "Un índice de texto",
-        "Una columna calculada"
-      ],
-      "explicacion": "La base rechaza un pedido de un cliente que no existe, y borrar un cliente con pedidos.",
-      "fuente": "Spring_learn (14-13), explicación añadida",
-      "verificada": false
-    },
-    {
-      "id": "sp-14-14",
-      "tema": "modificar",
-      "conceptos": ["modificar"],
-      "enunciado": "¿Qué hace `UPDATE usuarios SET activo = false` sin `WHERE`?",
-      "correcta": "Desactiva TODAS las filas de la tabla — clásico desastre",
-      "distractores": [
-        "Actualiza una fila",
-        "Falla por sintaxis",
-        "Nada"
-      ],
-      "explicacion": "Sin `WHERE` la condición la cumplen todas. Antes de un `UPDATE`, ejecuta un `SELECT` con el mismo `WHERE`.",
-      "fuente": "Spring_learn (14-14), explicación añadida",
-      "verificada": false
-    },
-    {
       "id": "sp-14-15",
       "tema": "agrupar",
-      "conceptos": ["agrupar"],
+      "conceptos": [
+        "agrupar"
+      ],
       "enunciado": "Para contar cuántos usuarios hay por país:",
       "correcta": "`SELECT pais, COUNT(*) FROM usuarios GROUP BY pais`",
       "distractores": [
@@ -96,9 +221,198 @@
       "verificada": false
     },
     {
+      "id": "sql-agrupar-01",
+      "tema": "agrupar",
+      "conceptos": [
+        "sql-having"
+      ],
+      "enunciado": "Quieres los países con más de 100 usuarios. ¿Dónde va la condición?",
+      "correcta": "En `having`",
+      "distractores": [
+        "En `where`",
+        "En `order by`",
+        "En `limit`"
+      ],
+      "explicacion": "Es una condición sobre el grupo ya contado.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-agrupar-02",
+      "tema": "agrupar",
+      "conceptos": [
+        "sql-count-columna"
+      ],
+      "enunciado": "Cuatro clientes, uno sin país. ¿Qué dan `count(*)` y `count(pais)`?",
+      "correcta": "4 y 3",
+      "distractores": [
+        "4 y 4",
+        "3 y 3",
+        "3 y 4"
+      ],
+      "explicacion": "`count(columna)` se salta los `NULL`.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-agrupar-03",
+      "tema": "agrupar",
+      "conceptos": [
+        "sql-columna-suelta"
+      ],
+      "enunciado": "`select pais, nombre, count(*) from usuarios group by pais`. ¿Qué pasa?",
+      "correcta": "Da error por `nombre`",
+      "distractores": [
+        "Sale el primer nombre de cada país",
+        "Salen todos los nombres juntos",
+        "Agrupa también por nombre"
+      ],
+      "explicacion": "Cada país tiene varios nombres, y la base no sabe cuál darte.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-agrupar-04",
+      "tema": "agrupar",
+      "conceptos": [
+        "sql-where-count"
+      ],
+      "enunciado": "¿Por qué falla `where count(*) > 5`?",
+      "correcta": "Aún no se ha agrupado nada",
+      "distractores": [
+        "Falta un índice",
+        "`count` solo vale en `order by`",
+        "Hay que escribir `count(1)`"
+      ],
+      "explicacion": "Orden real: `from`, `where`, `group by`, `having`, `select`.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+      "verificada": true
+    },
+    {
+      "id": "sp-14-11",
+      "tema": "join",
+      "conceptos": [
+        "join"
+      ],
+      "enunciado": "¿Qué JOIN devuelve todas las filas de la tabla izquierda aunque no haya coincidencias?",
+      "correcta": "LEFT JOIN",
+      "distractores": [
+        "INNER JOIN",
+        "RIGHT JOIN",
+        "CROSS JOIN"
+      ],
+      "explicacion": "Las filas sin pareja salen con `NULL` en las columnas de la tabla derecha. `INNER JOIN` las descartaría.",
+      "fuente": "Spring_learn (14-11), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sql-join-01",
+      "tema": "join",
+      "conceptos": [
+        "sql-join-filas"
+      ],
+      "enunciado": "Un cliente tiene 3 pedidos. ¿En cuántas filas sale al unir `clientes` con `pedidos`?",
+      "correcta": "3",
+      "distractores": [
+        "1",
+        "4",
+        "Depende del orden de las tablas"
+      ],
+      "explicacion": "Una por cada pareja que casa.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-join-02",
+      "tema": "join",
+      "conceptos": [
+        "sql-left-where"
+      ],
+      "enunciado": "`clientes left join pedidos`, con `where pedidos.total > 10`. ¿Salen los clientes sin pedidos?",
+      "correcta": "No: el `where` los quita",
+      "distractores": [
+        "Sí, con el total en `NULL`",
+        "Sí, con el total a 0",
+        "Da error"
+      ],
+      "explicacion": "`NULL > 10` no es verdadero. La condición va en el `on`.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-join-03",
+      "tema": "join",
+      "conceptos": [
+        "sql-left-count"
+      ],
+      "enunciado": "Con `left join`, ¿cómo cuentas 0 para quien no tiene pedidos?",
+      "correcta": "`count(pedidos.id)`",
+      "distractores": [
+        "`count(*)`",
+        "`count(clientes.id)`",
+        "`sum(1)`"
+      ],
+      "explicacion": "Su fila existe, así que `count(*)` daría 1.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-join-04",
+      "tema": "join",
+      "conceptos": [
+        "sql-join-suma-doble"
+      ],
+      "enunciado": "Unes pedidos con sus líneas y sumas `pedidos.envio`. Un pedido tiene 4 líneas. ¿Qué pasa?",
+      "correcta": "Su envío se suma 4 veces",
+      "distractores": [
+        "Se suma una vez",
+        "El resultado es `NULL`",
+        "Da error"
+      ],
+      "explicacion": "El pedido se repite en cada línea. Agrega cada tabla por separado antes de unir.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-join-05",
+      "tema": "join",
+      "conceptos": [
+        "sql-join-sin-pareja"
+      ],
+      "enunciado": "Un pedido tiene `cliente_id` en `NULL`. ¿Sale en `pedidos join clientes`?",
+      "correcta": "No",
+      "distractores": [
+        "Sí, con el nombre vacío",
+        "Sí, unido a todos los clientes",
+        "Solo si hay un índice"
+      ],
+      "explicacion": "`NULL` no casa con nada. Con `pedidos left join clientes` sí saldría.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "verificada": true
+    },
+    {
+      "id": "sp-14-13",
+      "tema": "relaciones-sql",
+      "conceptos": [
+        "relaciones-sql"
+      ],
+      "enunciado": "Una FOREIGN KEY expresa…",
+      "correcta": "Una relación: la columna apunta a la PRIMARY KEY de otra tabla",
+      "distractores": [
+        "Una clave de cifrado",
+        "Un índice de texto",
+        "Una columna calculada"
+      ],
+      "explicacion": "La base rechaza un pedido de un cliente que no existe, y borrar un cliente con pedidos.",
+      "fuente": "Spring_learn (14-13), explicación añadida",
+      "verificada": false
+    },
+    {
       "id": "sp-14-17",
       "tema": "relaciones-sql",
-      "conceptos": ["relaciones-sql"],
+      "conceptos": [
+        "relaciones-sql"
+      ],
       "enunciado": "\"No repitas datos: si el nombre del cliente aparece en 50 filas de compras, va en su propia tabla\" describe…",
       "correcta": "Normalización",
       "distractores": [
@@ -109,6 +423,1604 @@
       "explicacion": "El nombre se guarda una vez y se corrige en un solo sitio. A cambio, para verlo junto a la compra necesitas un `JOIN`.",
       "fuente": "Spring_learn (14-17), explicación añadida",
       "verificada": false
+    },
+    {
+      "id": "sql-relaciones-sql-01",
+      "tema": "relaciones-sql",
+      "conceptos": [
+        "sql-fk-indice"
+      ],
+      "enunciado": "`cliente_id integer references clientes (id)`. ¿Crea un índice en `cliente_id`?",
+      "correcta": "No",
+      "distractores": [
+        "Sí, siempre",
+        "Solo si es `not null`",
+        "Solo con más de mil filas"
+      ],
+      "explicacion": "PostgreSQL indexa la clave primaria, no la columna que apunta.",
+      "fuente": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-relaciones-sql-02",
+      "tema": "relaciones-sql",
+      "conceptos": [
+        "sql-fk-rechazo"
+      ],
+      "enunciado": "Insertas un pedido del cliente 99, que no existe. ¿Qué hace la clave foránea?",
+      "correcta": "Rechaza el pedido",
+      "distractores": [
+        "Crea el cliente 99",
+        "Pone `NULL` en el cliente",
+        "Lo guarda y avisa"
+      ],
+      "explicacion": "`violates foreign key constraint`.",
+      "fuente": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-relaciones-sql-03",
+      "tema": "relaciones-sql",
+      "conceptos": [
+        "sql-muchos-a-muchos"
+      ],
+      "enunciado": "Un alumno va a muchos cursos y un curso tiene muchos alumnos. ¿Cómo se guarda?",
+      "correcta": "Con una tabla de matrículas que apunta a las dos",
+      "distractores": [
+        "Con una columna de texto en el alumno, con sus cursos",
+        "Con una columna por curso",
+        "Con dos copias de cada alumno"
+      ],
+      "explicacion": "La tabla del medio tiene una fila por pareja, y ahí cabe también la fecha o la nota.",
+      "fuente": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-relaciones-sql-04",
+      "tema": "relaciones-sql",
+      "conceptos": [
+        "sql-precio-copiado"
+      ],
+      "enunciado": "La línea del pedido guarda el precio, que ya está en `productos`. ¿Es un dato repetido?",
+      "correcta": "No: es lo que se cobró aquel día",
+      "distractores": [
+        "Sí: hay que quitarlo",
+        "Sí, pero ahorra memoria",
+        "No: así no hace falta clave foránea"
+      ],
+      "explicacion": "El precio del catálogo cambia; lo cobrado, no. Son dos datos.",
+      "fuente": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-tipos-sql-01",
+      "tema": "tipos-sql",
+      "conceptos": [
+        "sql-dinero"
+      ],
+      "enunciado": "¿Con qué tipo guardas un importe?",
+      "correcta": "`numeric(10, 2)`",
+      "distractores": [
+        "`double precision`",
+        "`real`",
+        "`text`"
+      ],
+      "explicacion": "`float8` guarda aproximaciones: 0,1 + 0,2 da 0,30000000000000004.",
+      "fuente": "https://www.postgresql.org/docs/current/datatype.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-tipos-sql-02",
+      "tema": "tipos-sql",
+      "conceptos": [
+        "sql-division"
+      ],
+      "enunciado": "¿Qué da `select 7 / 2`?",
+      "correcta": "3",
+      "distractores": [
+        "3.5",
+        "4",
+        "Un error"
+      ],
+      "explicacion": "Entero entre entero da entero. `7 / 2.0` da 3.5.",
+      "fuente": "https://www.postgresql.org/docs/current/datatype.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-tipos-sql-03",
+      "tema": "tipos-sql",
+      "conceptos": [
+        "sql-timestamptz"
+      ],
+      "enunciado": "¿Guarda `timestamptz` la zona horaria que escribiste?",
+      "correcta": "No: guarda el instante",
+      "distractores": [
+        "Sí, junto a la hora",
+        "Sí, si escribes el desfase",
+        "Solo con `UTC`"
+      ],
+      "explicacion": "Usa la zona para convertir al entrar y al salir, y no la recuerda.",
+      "fuente": "https://www.postgresql.org/docs/current/datatype.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-tipos-sql-04",
+      "tema": "tipos-sql",
+      "conceptos": [
+        "sql-timestamp-desfase"
+      ],
+      "enunciado": "Guardas `'2026-03-01 10:00+05'` en una columna `timestamp`. ¿Qué queda?",
+      "correcta": "Las 10:00, sin el desfase",
+      "distractores": [
+        "Las 05:00, pasadas a UTC",
+        "Las 15:00",
+        "Un error"
+      ],
+      "explicacion": "Descarta el desfase sin avisar. Por eso conviene `timestamptz`.",
+      "fuente": "https://www.postgresql.org/docs/current/datatype.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-tipos-sql-05",
+      "tema": "tipos-sql",
+      "conceptos": [
+        "sql-huecos"
+      ],
+      "enunciado": "La columna `identity` pasa del 41 al 43. ¿Por qué?",
+      "correcta": "Una transacción deshecha usó el 42",
+      "distractores": [
+        "La tabla está dañada",
+        "Falta un índice",
+        "Alguien cambió el paso de la cuenta a 2"
+      ],
+      "explicacion": "Los números usados no vuelven, aunque la fila no llegue a existir.",
+      "fuente": "https://www.postgresql.org/docs/current/datatype.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-tipos-sql-06",
+      "tema": "tipos-sql",
+      "conceptos": [
+        "sql-varchar"
+      ],
+      "enunciado": "En PostgreSQL, ¿qué ganas con `varchar(255)` frente a `text`?",
+      "correcta": "Solo el límite de longitud",
+      "distractores": [
+        "Velocidad al buscar",
+        "Menos espacio ocupado en disco",
+        "Poder indexarlo"
+      ],
+      "explicacion": "Rinden igual. Usa el límite si es una regla de verdad.",
+      "fuente": "https://www.postgresql.org/docs/current/datatype.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-restricciones-01",
+      "tema": "restricciones",
+      "conceptos": [
+        "sql-check-null"
+      ],
+      "enunciado": "`descuento integer check (descuento > 0)`. ¿Entra un `NULL`?",
+      "correcta": "Sí",
+      "distractores": [
+        "No: no es mayor que 0",
+        "Sí, convertido en 0",
+        "Solo si hay `default`"
+      ],
+      "explicacion": "`check` rechaza lo falso, y con `NULL` no es falso. Añade `not null`.",
+      "fuente": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-restricciones-02",
+      "tema": "restricciones",
+      "conceptos": [
+        "sql-unique-null"
+      ],
+      "enunciado": "`email text unique`. ¿Cuántas filas pueden tener el email en `NULL`?",
+      "correcta": "Las que quieras",
+      "distractores": [
+        "Una por tabla, como mucho",
+        "Ninguna",
+        "Dos"
+      ],
+      "explicacion": "Dos desconocidos no cuentan como iguales. `unique nulls not distinct` deja solo una.",
+      "fuente": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-restricciones-03",
+      "tema": "restricciones",
+      "conceptos": [
+        "sql-cascade"
+      ],
+      "enunciado": "Una factura apunta a su cliente con `on delete cascade`. Borras el cliente. ¿Qué pasa?",
+      "correcta": "Se borran sus facturas",
+      "distractores": [
+        "El borrado falla",
+        "Las facturas quedan sin cliente",
+        "Se archivan"
+      ],
+      "explicacion": "Va bien para las líneas de un pedido; para facturas, no.",
+      "fuente": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-restricciones-04",
+      "tema": "restricciones",
+      "conceptos": [
+        "sql-sin-regla"
+      ],
+      "enunciado": "Borras un cliente con pedidos, y la clave foránea no dice nada sobre borrar. ¿Qué pasa?",
+      "correcta": "El borrado falla",
+      "distractores": [
+        "Se borran sus pedidos",
+        "Los pedidos quedan con `NULL`",
+        "Se borra solo el cliente"
+      ],
+      "explicacion": "Por defecto la base no deja huérfanos.",
+      "fuente": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-restricciones-05",
+      "tema": "restricciones",
+      "conceptos": [
+        "sql-mirar-antes"
+      ],
+      "enunciado": "Tu programa mira si el correo existe y, si no, lo inserta. ¿Basta?",
+      "correcta": "No: dos a la vez pueden leer que no existe",
+      "distractores": [
+        "Sí, si la consulta es rápida",
+        "Sí, si hay un índice normal en esa columna",
+        "No: `select` no ve correos"
+      ],
+      "explicacion": "Solo `unique` lo comprueba al escribir.",
+      "fuente": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-restricciones-06",
+      "tema": "restricciones",
+      "conceptos": [
+        "sql-donde-regla"
+      ],
+      "enunciado": "¿Por qué repetir en la tabla una regla que ya comprueba tu programa?",
+      "correcta": "Vale para todo lo que escriba en ella",
+      "distractores": [
+        "Hace más rápidas las altas",
+        "Da mejores mensajes de error a quien la usa",
+        "Evita hacer copias"
+      ],
+      "explicacion": "Otro programa, un arreglo a mano o un fallo tuyo no se la saltan.",
+      "fuente": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "verificada": true
+    },
+    {
+      "id": "sp-14-14",
+      "tema": "modificar",
+      "conceptos": [
+        "modificar"
+      ],
+      "enunciado": "¿Qué hace `UPDATE usuarios SET activo = false` sin `WHERE`?",
+      "correcta": "Desactiva TODAS las filas de la tabla — clásico desastre",
+      "distractores": [
+        "Actualiza una fila",
+        "Falla por sintaxis",
+        "Nada"
+      ],
+      "explicacion": "Sin `WHERE` la condición la cumplen todas. Antes de un `UPDATE`, ejecuta un `SELECT` con el mismo `WHERE`.",
+      "fuente": "Spring_learn (14-14), explicación añadida",
+      "verificada": false
+    },
+    {
+      "id": "sql-modificar-01",
+      "tema": "modificar",
+      "conceptos": [
+        "sql-upsert"
+      ],
+      "enunciado": "Quieres crear el cliente o, si su correo ya existe, cambiarle el nombre. ¿Qué usas?",
+      "correcta": "`insert … on conflict (email) do update`",
+      "distractores": [
+        "`update … or insert`",
+        "`select` y luego `insert`",
+        "`insert … where not exists` y nada más"
+      ],
+      "explicacion": "Es una sola orden, así que dos a la vez no chocan. Necesita que `email` sea único.",
+      "fuente": "https://www.postgresql.org/docs/current/dml.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-modificar-02",
+      "tema": "modificar",
+      "conceptos": [
+        "sql-returning"
+      ],
+      "enunciado": "Acabas de insertar un cliente. ¿Cómo sabes su `id`?",
+      "correcta": "Con `returning id` en el mismo `insert`",
+      "distractores": [
+        "Con `select max(id) from clientes` justo después",
+        "Sumando 1 al último",
+        "Con `count(*)`"
+      ],
+      "explicacion": "`max(id)` puede ser el de otra persona que insertó a la vez.",
+      "fuente": "https://www.postgresql.org/docs/current/dml.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-modificar-03",
+      "tema": "modificar",
+      "conceptos": [
+        "sql-antes-de-borrar"
+      ],
+      "enunciado": "Vas a borrar pedidos viejos a mano. ¿Qué haces primero?",
+      "correcta": "Un `select` con el mismo `where`",
+      "distractores": [
+        "Quitar los índices",
+        "Un `truncate` para liberar espacio",
+        "Cerrar las demás conexiones"
+      ],
+      "explicacion": "Ves las filas que van a caer. Y mejor dentro de `begin`, para poder hacer `rollback`.",
+      "fuente": "https://www.postgresql.org/docs/current/dml.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-modificar-04",
+      "tema": "modificar",
+      "conceptos": [
+        "sql-truncate"
+      ],
+      "enunciado": "`truncate clientes`, y `pedidos` apunta a ella. ¿Qué pasa?",
+      "correcta": "Falla",
+      "distractores": [
+        "Vacía solo `clientes`",
+        "Vacía las dos",
+        "Borra la tabla"
+      ],
+      "explicacion": "`truncate` se niega si otra tabla apunta a esta, salvo que escribas `cascade`.",
+      "fuente": "https://www.postgresql.org/docs/current/dml.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-modificar-05",
+      "tema": "modificar",
+      "conceptos": [
+        "sql-excluded"
+      ],
+      "enunciado": "En `on conflict do update set nombre = excluded.nombre`, ¿qué es `excluded`?",
+      "correcta": "La fila que intentabas insertar",
+      "distractores": [
+        "La fila que ya estaba",
+        "Una tabla con los errores de la orden",
+        "La fila borrada"
+      ],
+      "explicacion": "Sirve para usar los valores nuevos al actualizar.",
+      "fuente": "https://www.postgresql.org/docs/current/dml.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-subconsultas-01",
+      "tema": "subconsultas",
+      "conceptos": [
+        "sql-not-in"
+      ],
+      "enunciado": "`where id not in (select cliente_id from pedidos)` devuelve cero filas, y hay clientes sin pedidos. ¿Por qué?",
+      "correcta": "Algún `cliente_id` es `NULL`",
+      "distractores": [
+        "Falta un índice",
+        "`not in` necesita `distinct`",
+        "Los tipos no coinciden"
+      ],
+      "explicacion": "Comparar con `NULL` nunca da verdadero. Usa `not exists`.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-with.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-subconsultas-02",
+      "tema": "subconsultas",
+      "conceptos": [
+        "sql-exists-repite"
+      ],
+      "enunciado": "Quieres los clientes con algún pedido, cada uno una vez. ¿Qué usas?",
+      "correcta": "`exists`",
+      "distractores": [
+        "`join`",
+        "`left join`",
+        "`cross join`"
+      ],
+      "explicacion": "Con `join`, quien tiene 20 pedidos sale 20 veces.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-with.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-subconsultas-03",
+      "tema": "subconsultas",
+      "conceptos": [
+        "sql-select-1"
+      ],
+      "enunciado": "En `exists (select 1 from …)`, ¿qué importa?",
+      "correcta": "Si hay alguna fila",
+      "distractores": [
+        "Que el valor sea 1",
+        "Cuántas filas hay",
+        "La primera columna"
+      ],
+      "explicacion": "`exists` no mira qué se selecciona.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-with.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-subconsultas-04",
+      "tema": "subconsultas",
+      "conceptos": [
+        "sql-escalar"
+      ],
+      "enunciado": "`where total > (select total from pedidos where cliente_id = 1)`, y ese cliente tiene 3 pedidos. ¿Qué pasa?",
+      "correcta": "Da error",
+      "distractores": [
+        "Compara con el primero",
+        "Compara con el mayor",
+        "Compara con los tres"
+      ],
+      "explicacion": "`more than one row returned by a subquery`. Ahí solo cabe un valor: usa `max(total)`.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-with.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-subconsultas-05",
+      "tema": "subconsultas",
+      "conceptos": [
+        "sql-recursivo"
+      ],
+      "enunciado": "¿Para qué sirve `with recursive`?",
+      "correcta": "Para recorrer jerarquías, como jefes o categorías",
+      "distractores": [
+        "Para repetir una consulta si falla",
+        "Para que vaya más rápida",
+        "Para guardar el resultado en disco y no repetirlo"
+      ],
+      "explicacion": "Parte de unas filas y sigue hasta que no salen nuevas.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-with.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-subconsultas-06",
+      "tema": "subconsultas",
+      "conceptos": [
+        "sql-with"
+      ],
+      "enunciado": "¿Qué ganas al partir una consulta larga con `with`?",
+      "correcta": "Se lee por pasos con nombre",
+      "distractores": [
+        "Siempre va más rápida",
+        "Se guarda para la próxima vez",
+        "No bloquea filas"
+      ],
+      "explicacion": "El nombre vive solo mientras dura esa consulta. Para guardarlo está la vista.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-with.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-ventanas-01",
+      "tema": "ventanas",
+      "conceptos": [
+        "sql-ventana-grupo"
+      ],
+      "enunciado": "¿Qué diferencia a `sum(…) over (partition by …)` de `group by`?",
+      "correcta": "Conserva todas las filas",
+      "distractores": [
+        "Solo suma enteros",
+        "No admite `where`",
+        "Ignora los valores repetidos"
+      ],
+      "explicacion": "`group by` deja una fila por grupo; la ventana añade el cálculo a cada una.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-window.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-ventanas-02",
+      "tema": "ventanas",
+      "conceptos": [
+        "sql-ultimo-pedido"
+      ],
+      "enunciado": "Quieres el último pedido de cada cliente, uno por cliente. ¿Con qué numeras?",
+      "correcta": "`row_number()`",
+      "distractores": [
+        "`rank()`",
+        "`dense_rank()`",
+        "`count()`"
+      ],
+      "explicacion": "Con un empate, `rank` daría dos filas con el 1.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-window.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-ventanas-03",
+      "tema": "ventanas",
+      "conceptos": [
+        "sql-segundo-precio"
+      ],
+      "enunciado": "«El segundo precio más alto», con precios 50, 50 y 30. ¿Qué función da el 2 al 30?",
+      "correcta": "`dense_rank()`",
+      "distractores": [
+        "`rank()`",
+        "`row_number()`",
+        "`lag()`"
+      ],
+      "explicacion": "`rank` le da un 3 y `row_number`, también.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-window.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-ventanas-04",
+      "tema": "ventanas",
+      "conceptos": [
+        "sql-ventana-where"
+      ],
+      "enunciado": "¿Por qué falla `where row_number() over (…) = 1`?",
+      "correcta": "La ventana se calcula después del `where`",
+      "distractores": [
+        "Falta un `group by` con las mismas columnas",
+        "`row_number` empieza en 0",
+        "Hay que escribir `having`"
+      ],
+      "explicacion": "Numera dentro de un `with` y filtra fuera.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-window.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-ventanas-05",
+      "tema": "ventanas",
+      "conceptos": [
+        "sql-lag"
+      ],
+      "enunciado": "¿Qué da `lag(total) over (order by fecha)` en la primera fila?",
+      "correcta": "`NULL`",
+      "distractores": [
+        "0",
+        "Su propio total",
+        "Un error"
+      ],
+      "explicacion": "No hay fila anterior. `coalesce` pone otro valor si te hace falta.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-window.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-ventanas-06",
+      "tema": "ventanas",
+      "conceptos": [
+        "sql-acumulado"
+      ],
+      "enunciado": "`sum(total) over (order by fecha)`, y dos filas tienen la misma fecha. ¿Qué acumulado enseñan?",
+      "correcta": "El mismo, con las dos ya sumadas",
+      "distractores": [
+        "Cada una el suyo, según se insertaron",
+        "`NULL` en la segunda",
+        "Cero"
+      ],
+      "explicacion": "Las empatadas se suman juntas. Con `order by fecha, id` cada una lleva el suyo.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-window.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-informes-01",
+      "tema": "informes",
+      "conceptos": [
+        "sql-filter"
+      ],
+      "enunciado": "Quieres en una fila los pedidos de un mes y cuántos se cancelaron. ¿Qué usas?",
+      "correcta": "`count(*) filter (where …)`",
+      "distractores": [
+        "Dos consultas y una resta",
+        "`having estado = 'cancelado'`",
+        "`where estado = 'cancelado'`"
+      ],
+      "explicacion": "El `where` quitaría los demás pedidos de las dos cuentas.",
+      "fuente": "https://www.postgresql.org/docs/current/functions-datetime.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-informes-02",
+      "tema": "informes",
+      "conceptos": [
+        "sql-mes-vacio"
+      ],
+      "enunciado": "En abril no hubo pedidos y abril no sale en el informe. ¿Cómo lo arreglas?",
+      "correcta": "Creas los meses y haces `left join` con los pedidos",
+      "distractores": [
+        "Añades `coalesce` a la suma y `distinct` a los meses",
+        "Cambias `count(*)` por `count(id)`",
+        "Ordenas por mes"
+      ],
+      "explicacion": "Sin filas no hay grupo. `generate_series` crea los meses.",
+      "fuente": "https://www.postgresql.org/docs/current/functions-datetime.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-informes-03",
+      "tema": "informes",
+      "conceptos": [
+        "sql-avg-null"
+      ],
+      "enunciado": "Notas: 10, sin nota y 20. ¿Qué da `avg(nota)`?",
+      "correcta": "15",
+      "distractores": [
+        "10",
+        "`NULL`",
+        "0"
+      ],
+      "explicacion": "Ignora el `NULL`: 30 entre 2. Para contarlo como cero, `avg(coalesce(nota, 0))`.",
+      "fuente": "https://www.postgresql.org/docs/current/functions-datetime.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-informes-04",
+      "tema": "informes",
+      "conceptos": [
+        "sql-sum-vacia"
+      ],
+      "enunciado": "Ninguna fila cumple el `where`. ¿Qué da `sum(total)`?",
+      "correcta": "`NULL`",
+      "distractores": [
+        "0",
+        "Un error",
+        "Ninguna fila"
+      ],
+      "explicacion": "`coalesce(sum(total), 0)` da 0. `count(*)`, en cambio, sí da 0.",
+      "fuente": "https://www.postgresql.org/docs/current/functions-datetime.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-informes-05",
+      "tema": "informes",
+      "conceptos": [
+        "sql-nullif"
+      ],
+      "enunciado": "¿Cómo evitas el error al dividir `total` entre `visitas`, que puede ser 0?",
+      "correcta": "`total / nullif(visitas, 0)`",
+      "distractores": [
+        "`total / coalesce(visitas, 0)`",
+        "`nullif(total / visitas, 0)`",
+        "`total / visitas or 0`"
+      ],
+      "explicacion": "El cero pasa a `NULL`, y dividir entre `NULL` da `NULL`.",
+      "fuente": "https://www.postgresql.org/docs/current/functions-datetime.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-informes-06",
+      "tema": "informes",
+      "conceptos": [
+        "sql-zona-mes"
+      ],
+      "enunciado": "El informe mensual cambia según quién lo ejecute. ¿Qué sospechas?",
+      "correcta": "La zona horaria de cada sesión",
+      "distractores": [
+        "Un índice dañado",
+        "Que falta `distinct` en la consulta",
+        "Un orden distinto de las columnas"
+      ],
+      "explicacion": "Un pedido del 31 por la noche cae en otro mes según la zona. Dila en `date_trunc`.",
+      "fuente": "https://www.postgresql.org/docs/current/functions-datetime.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-vistas-01",
+      "tema": "vistas",
+      "conceptos": [
+        "sql-vista-velocidad"
+      ],
+      "enunciado": "Pasas una consulta lenta a una vista normal. ¿Va más rápida?",
+      "correcta": "No: se ejecuta igual cada vez",
+      "distractores": [
+        "Sí: el resultado queda guardado",
+        "Sí, a partir de la segunda vez",
+        "Solo si tiene `order by`"
+      ],
+      "explicacion": "Una vista es la consulta con un nombre.",
+      "fuente": "https://www.postgresql.org/docs/current/rules-materializedviews.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-vistas-02",
+      "tema": "vistas",
+      "conceptos": [
+        "sql-materializada-vieja"
+      ],
+      "enunciado": "Cambias un pedido. ¿Qué enseña la vista materializada?",
+      "correcta": "Lo de antes, hasta renovarla",
+      "distractores": [
+        "El dato nuevo, desde el momento",
+        "Un error",
+        "Nada: se vacía"
+      ],
+      "explicacion": "Hay que ejecutar `refresh materialized view`.",
+      "fuente": "https://www.postgresql.org/docs/current/rules-materializedviews.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-vistas-03",
+      "tema": "vistas",
+      "conceptos": [
+        "sql-concurrently-vista"
+      ],
+      "enunciado": "¿Qué exige `refresh materialized view concurrently`?",
+      "correcta": "Un índice único en la vista",
+      "distractores": [
+        "Que nadie la esté leyendo",
+        "Una clave foránea",
+        "Cerrar la transacción de los demás"
+      ],
+      "explicacion": "Lo necesita para comparar filas. A cambio, se puede leer mientras se renueva.",
+      "fuente": "https://www.postgresql.org/docs/current/rules-materializedviews.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-vistas-04",
+      "tema": "vistas",
+      "conceptos": [
+        "sql-vista-permiso"
+      ],
+      "enunciado": "Un equipo puede ver los clientes, pero no sus correos. ¿Qué le das?",
+      "correcta": "Permiso sobre una vista sin esa columna",
+      "distractores": [
+        "Una copia semanal de la tabla",
+        "Permiso sobre la tabla y un aviso por escrito",
+        "Un índice sin el correo"
+      ],
+      "explicacion": "No hace falta darle permiso sobre la tabla.",
+      "fuente": "https://www.postgresql.org/docs/current/rules-materializedviews.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-vistas-05",
+      "tema": "vistas",
+      "conceptos": [
+        "sql-vista-escribir"
+      ],
+      "enunciado": "¿Puedes hacer `update` en una vista con `group by`?",
+      "correcta": "No",
+      "distractores": [
+        "Sí, siempre",
+        "Solo la primera vez",
+        "Sí, si tiene índice"
+      ],
+      "explicacion": "La base no sabe a qué filas repartir el cambio.",
+      "fuente": "https://www.postgresql.org/docs/current/rules-materializedviews.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-vistas-06",
+      "tema": "vistas",
+      "conceptos": [
+        "sql-vista-elegir"
+      ],
+      "enunciado": "El panel de ventas tarda 8 s y puede ir con una hora de retraso. ¿Qué usas?",
+      "correcta": "Una vista materializada que se renueva cada hora",
+      "distractores": [
+        "Una vista normal",
+        "Un `with` más largo",
+        "Una tabla que alguien rellena a mano cada mañana"
+      ],
+      "explicacion": "Se calcula una vez por hora y se lee muchas.",
+      "fuente": "https://www.postgresql.org/docs/current/rules-materializedviews.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-jsonb-01",
+      "tema": "jsonb",
+      "conceptos": [
+        "sql-flechas"
+      ],
+      "enunciado": "¿Qué diferencia hay entre `->` y `->>`?",
+      "correcta": "`->` da JSON y `->>`, texto",
+      "distractores": [
+        "`->` da texto y `->>`, JSON",
+        "`->>` busca en todos los niveles",
+        "`->>` da error si falta la clave"
+      ],
+      "explicacion": "Por eso para comparar números hace falta `(datos ->> 'peso')::int`.",
+      "fuente": "https://www.postgresql.org/docs/current/datatype-json.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-jsonb-02",
+      "tema": "jsonb",
+      "conceptos": [
+        "sql-json-orden"
+      ],
+      "enunciado": "Ordenas de mayor a menor por `datos ->> 'peso'`, con pesos 9999 y 10000. ¿Cuál sale primero?",
+      "correcta": "9999",
+      "distractores": [
+        "10000",
+        "Depende del índice",
+        "Da error"
+      ],
+      "explicacion": "Es texto, y el `9` va después del `1`. Convierte a número.",
+      "fuente": "https://www.postgresql.org/docs/current/datatype-json.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-jsonb-03",
+      "tema": "jsonb",
+      "conceptos": [
+        "sql-json-errata"
+      ],
+      "enunciado": "Escribes `datos ->> 'colro'` en vez de `'color'`. ¿Qué pasa?",
+      "correcta": "Devuelve `NULL`",
+      "distractores": [
+        "Da error",
+        "Devuelve `'color'`",
+        "Devuelve un texto vacío"
+      ],
+      "explicacion": "Es lo que cedes: con una columna de verdad, la base te habría avisado.",
+      "fuente": "https://www.postgresql.org/docs/current/datatype-json.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-jsonb-04",
+      "tema": "jsonb",
+      "conceptos": [
+        "sql-gin"
+      ],
+      "enunciado": "Tienes un índice GIN en `datos`. ¿Qué condición lo usa?",
+      "correcta": "`datos @> '{\"color\": \"rojo\"}'`",
+      "distractores": [
+        "`datos ->> 'color' = 'rojo'`",
+        "`datos::text like '%rojo%'`",
+        "`length(datos::text) > 10`"
+      ],
+      "explicacion": "GIN sirve para `@>` y `?`. La segunda recorre la tabla.",
+      "fuente": "https://www.postgresql.org/docs/current/datatype-json.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-jsonb-05",
+      "tema": "jsonb",
+      "conceptos": [
+        "sql-json-columna"
+      ],
+      "enunciado": "Todos los productos tienen precio, y se ordena por él. ¿Dónde va?",
+      "correcta": "En su columna",
+      "distractores": [
+        "Dentro de `jsonb`",
+        "En los dos sitios",
+        "En una vista"
+      ],
+      "explicacion": "Lo que tienen todas las filas y lleva reglas, en columna. `jsonb`, para lo que varía.",
+      "fuente": "https://www.postgresql.org/docs/current/datatype-json.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-jsonb-06",
+      "tema": "jsonb",
+      "conceptos": [
+        "sql-json-mezcla"
+      ],
+      "enunciado": "¿Qué da `'{\"a\": 1}'::jsonb || '{\"a\": 5}'`?",
+      "correcta": "`{\"a\": 5}`",
+      "distractores": [
+        "`{\"a\": 1}`",
+        "`{\"a\": [1, 5]}`",
+        "`{\"a\": 6}`"
+      ],
+      "explicacion": "Se mezclan, y en la clave repetida gana el de la derecha.",
+      "fuente": "https://www.postgresql.org/docs/current/datatype-json.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-indices-sql-01",
+      "tema": "indices-sql",
+      "conceptos": [
+        "sql-orden-columnas"
+      ],
+      "enunciado": "Índice en `(cliente_id, fecha)`. ¿Qué consulta aprovecha menos?",
+      "correcta": "La que busca solo por `fecha`",
+      "distractores": [
+        "La que busca solo por `cliente_id`",
+        "La que busca por las dos",
+        "La que busca por cliente y ordena por fecha"
+      ],
+      "explicacion": "Está ordenado por cliente: las fechas están repartidas por todo el índice.",
+      "fuente": "https://www.postgresql.org/docs/current/indexes.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-indices-sql-02",
+      "tema": "indices-sql",
+      "conceptos": [
+        "sql-parcial"
+      ],
+      "enunciado": "Solo buscas pedidos pendientes, que son el 1 %. ¿Qué índice pones?",
+      "correcta": "Uno con `where estado = 'pendiente'`",
+      "distractores": [
+        "Uno en `estado`",
+        "Uno en cada columna",
+        "Uno en `(estado, nota, cliente_id, total)`"
+      ],
+      "explicacion": "Es diminuto: 240 kB frente a 21 MB en nuestra prueba.",
+      "fuente": "https://www.postgresql.org/docs/current/indexes.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-indices-sql-03",
+      "tema": "indices-sql",
+      "conceptos": [
+        "sql-funcion-columna"
+      ],
+      "enunciado": "Hay un índice en `fecha`. ¿Por qué no lo usa `where date_trunc('day', fecha) = '2026-03-01'`?",
+      "correcta": "El índice guarda `fecha`, no el resultado de la función",
+      "distractores": [
+        "`date_trunc` solo admite índices en columnas de texto corto",
+        "Falta `analyze`",
+        "La fecha está mal escrita"
+      ],
+      "explicacion": "Escríbelo como rango: `fecha >= '2026-03-01' and fecha < '2026-03-02'`.",
+      "fuente": "https://www.postgresql.org/docs/current/indexes.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-indices-sql-04",
+      "tema": "indices-sql",
+      "conceptos": [
+        "sql-like-final"
+      ],
+      "enunciado": "¿Cuál de estas búsquedas no puede usar un índice normal de texto?",
+      "correcta": "`like '%gmail.com'`",
+      "distractores": [
+        "`= 'ana@gmail.com'`",
+        "`in ('ana@x.com', 'luis@x.com')`",
+        "`is null`"
+      ],
+      "explicacion": "El índice está ordenado por el principio, y aquí no se sabe cuál es.",
+      "fuente": "https://www.postgresql.org/docs/current/indexes.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-indices-sql-05",
+      "tema": "indices-sql",
+      "conceptos": [
+        "sql-include"
+      ],
+      "enunciado": "¿Para qué sirve `include (total)` en un índice?",
+      "correcta": "Para responder sin ir a la tabla",
+      "distractores": [
+        "Para ordenar por `total`",
+        "Para que `total` no se repita",
+        "Para indexar solo los totales altos"
+      ],
+      "explicacion": "Guarda el dato junto a la clave, pero no lo usa para ordenar ni buscar.",
+      "fuente": "https://www.postgresql.org/docs/current/indexes.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-indices-sql-06",
+      "tema": "indices-sql",
+      "conceptos": [
+        "sql-indice-coste"
+      ],
+      "enunciado": "¿Por qué no indexar todas las columnas?",
+      "correcta": "Cada índice frena las escrituras",
+      "distractores": [
+        "PostgreSQL admite cinco por tabla",
+        "Se anulan unos a otros",
+        "Los índices borran los repetidos"
+      ],
+      "explicacion": "Cada alta se apunta en la tabla y en cada índice. Además, ocupan disco.",
+      "fuente": "https://www.postgresql.org/docs/current/indexes.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-explain-01",
+      "tema": "explain",
+      "conceptos": [
+        "sql-filas-tiradas"
+      ],
+      "enunciado": "El plan dice `Rows Removed by Filter: 999957` y devuelve 43. ¿Qué indica?",
+      "correcta": "Que puede faltar un índice",
+      "distractores": [
+        "Que se borraron filas",
+        "Que la tabla está dañada",
+        "Que sobran índices"
+      ],
+      "explicacion": "Leyó un millón de filas para quedarse con 43.",
+      "fuente": "https://www.postgresql.org/docs/current/using-explain.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-explain-02",
+      "tema": "explain",
+      "conceptos": [
+        "sql-analyze-ejecuta"
+      ],
+      "enunciado": "Ejecutas `explain analyze delete from pedidos`. ¿Qué pasa?",
+      "correcta": "Borra los pedidos",
+      "distractores": [
+        "Solo enseña el plan",
+        "Pide confirmación",
+        "Da error"
+      ],
+      "explicacion": "`analyze` ejecuta de verdad. Hazlo entre `begin` y `rollback`.",
+      "fuente": "https://www.postgresql.org/docs/current/using-explain.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-explain-03",
+      "tema": "explain",
+      "conceptos": [
+        "sql-cost"
+      ],
+      "enunciado": "¿Qué es `cost=0.00..27924.00`?",
+      "correcta": "Una cuenta para comparar planes",
+      "distractores": [
+        "Milisegundos",
+        "Filas leídas",
+        "Los bytes que ocupa el resultado en memoria"
+      ],
+      "explicacion": "El tiempo real está en `actual time`, y solo sale con `analyze`.",
+      "fuente": "https://www.postgresql.org/docs/current/using-explain.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-explain-04",
+      "tema": "explain",
+      "conceptos": [
+        "sql-cond-filter"
+      ],
+      "enunciado": "¿Qué diferencia hay entre `Index Cond` y `Filter`?",
+      "correcta": "`Filter` descarta filas ya leídas",
+      "distractores": [
+        "`Filter` es más rápido",
+        "`Index Cond` solo sale en claves primarias",
+        "Ninguna: son sinónimos"
+      ],
+      "explicacion": "Con `Index Cond`, el índice ya da solo las que cumplen.",
+      "fuente": "https://www.postgresql.org/docs/current/using-explain.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-explain-05",
+      "tema": "explain",
+      "conceptos": [
+        "sql-estimacion"
+      ],
+      "enunciado": "El plan espera 10 filas y salen 100.000. ¿Qué pruebas primero?",
+      "correcta": "`analyze` sobre la tabla",
+      "distractores": [
+        "Reiniciar la base de datos",
+        "Borrar los índices",
+        "Cambiar `select *`"
+      ],
+      "explicacion": "Renueva las estadísticas con las que decide. Suele pasar tras una carga grande.",
+      "fuente": "https://www.postgresql.org/docs/current/using-explain.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-explain-06",
+      "tema": "explain",
+      "conceptos": [
+        "sql-hash-join"
+      ],
+      "enunciado": "Unes un millón de pedidos con 20.000 clientes, todos. ¿Qué unión esperas ver?",
+      "correcta": "`Hash Join`",
+      "distractores": [
+        "`Nested Loop`",
+        "`Index Only Scan`",
+        "`Limit`"
+      ],
+      "explicacion": "Con muchas filas sale mejor meter una tabla en memoria que buscar pareja un millón de veces.",
+      "fuente": "https://www.postgresql.org/docs/current/using-explain.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-paginar-01",
+      "tema": "paginar",
+      "conceptos": [
+        "sql-offset-lento"
+      ],
+      "enunciado": "¿Por qué `offset 500000` va lento aunque haya índice?",
+      "correcta": "Lee y tira las que se salta",
+      "distractores": [
+        "El índice no admite `offset`",
+        "Ordena dos veces",
+        "Bloquea la tabla"
+      ],
+      "explicacion": "Leyó 500.020 filas para dar 20.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-limit.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-paginar-02",
+      "tema": "paginar",
+      "conceptos": [
+        "sql-offset-repite"
+      ],
+      "enunciado": "Miras la página 1 y entra un pedido nuevo. ¿Qué puede pasar en la 2, con `offset`?",
+      "correcta": "Se repite el último de la 1",
+      "distractores": [
+        "Nada: la lista se guarda al abrirla",
+        "Da error",
+        "Sale vacía"
+      ],
+      "explicacion": "Todo se corre un puesto. Con un cursor no pasa.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-limit.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-paginar-03",
+      "tema": "paginar",
+      "conceptos": [
+        "sql-cursor"
+      ],
+      "enunciado": "¿Qué envía quien pagina por cursor?",
+      "correcta": "Los valores de la última fila que vio",
+      "distractores": [
+        "El número de página",
+        "El total de filas",
+        "La hora a la que hizo la primera petición"
+      ],
+      "explicacion": "La consulta sigue desde ahí: `where (fecha, id) < (…)`.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-limit.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-paginar-04",
+      "tema": "paginar",
+      "conceptos": [
+        "sql-desempate"
+      ],
+      "enunciado": "¿Por qué se ordena por `fecha desc, id desc` y no solo por `fecha`?",
+      "correcta": "Dos filas pueden tener la misma fecha",
+      "distractores": [
+        "Sin `id` no hay índice",
+        "`fecha` no se puede ordenar",
+        "Para que salgan antes los pedidos más antiguos"
+      ],
+      "explicacion": "Si el corte cae entre dos iguales, una se repite o se pierde.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-limit.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-paginar-05",
+      "tema": "paginar",
+      "conceptos": [
+        "sql-salto"
+      ],
+      "enunciado": "¿Qué no puedes hacer con un cursor?",
+      "correcta": "Ir directo a la página 57",
+      "distractores": [
+        "Cargar más al bajar",
+        "Ordenar por fecha y por id",
+        "Usar un índice"
+      ],
+      "explicacion": "Solo sabe seguir desde donde estás.",
+      "fuente": "https://www.postgresql.org/docs/current/queries-limit.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-paginar-06",
+      "tema": "paginar",
+      "conceptos": [
+        "sql-total-paginas"
+      ],
+      "enunciado": "El `count(*)` para enseñar «de 50.000 páginas» tarda más que la página. ¿Qué haces primero?",
+      "correcta": "Preguntar si alguien necesita el total",
+      "distractores": [
+        "Quitar el `limit`",
+        "Contar en el navegador",
+        "Subir el tamaño de página hasta que compense"
+      ],
+      "explicacion": "Contarlo todo obliga a recorrerlo. Muchas pantallas solo necesitan «hay más».",
+      "fuente": "https://www.postgresql.org/docs/current/queries-limit.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-transacciones-sql-01",
+      "tema": "transacciones-sql",
+      "conceptos": [
+        "sql-abortada"
+      ],
+      "enunciado": "Dentro de una transacción falla un `insert`. El `select` siguiente está bien escrito. ¿Qué pasa?",
+      "correcta": "Falla también",
+      "distractores": [
+        "Funciona",
+        "Repite el `insert`",
+        "Hace `commit`"
+      ],
+      "explicacion": "`current transaction is aborted`. Hay que hacer `rollback`.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-transacciones-sql-02",
+      "tema": "transacciones-sql",
+      "conceptos": [
+        "sql-commit-abortada"
+      ],
+      "enunciado": "Una orden falló y aun así haces `commit`. ¿Qué se guarda?",
+      "correcta": "Nada",
+      "distractores": [
+        "Todo menos esa orden",
+        "Solo lo anterior al fallo",
+        "Solo lo posterior"
+      ],
+      "explicacion": "El `commit` se convierte en `rollback`.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-transacciones-sql-03",
+      "tema": "transacciones-sql",
+      "conceptos": [
+        "sql-savepoint"
+      ],
+      "enunciado": "¿Para qué sirve un `savepoint`?",
+      "correcta": "Para deshacer solo desde ese punto",
+      "distractores": [
+        "Para guardar ya en disco",
+        "Para que otros vean el cambio antes del final",
+        "Para hacer una copia"
+      ],
+      "explicacion": "`rollback to` vuelve ahí, y la transacción sigue viva.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-transacciones-sql-04",
+      "tema": "transacciones-sql",
+      "conceptos": [
+        "sql-atomicidad"
+      ],
+      "enunciado": "Se va la luz entre los dos `update` de una transferencia, antes del `commit`. ¿Qué queda?",
+      "correcta": "Como si no hubiera empezado",
+      "distractores": [
+        "Solo el primero, y el segundo al volver la luz",
+        "Solo el segundo",
+        "Los dos"
+      ],
+      "explicacion": "Es la A de ACID: todo o nada.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-transacciones-sql-05",
+      "tema": "transacciones-sql",
+      "conceptos": [
+        "sql-correo"
+      ],
+      "enunciado": "Envías un correo dentro de la transacción y luego hay `rollback`. ¿Qué pasa con el correo?",
+      "correcta": "Ya se ha enviado",
+      "distractores": [
+        "Se cancela",
+        "Queda en borradores",
+        "Se envía dos veces"
+      ],
+      "explicacion": "La transacción solo deshace lo de la base. Envíalo después del `commit`.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-transacciones-sql-06",
+      "tema": "transacciones-sql",
+      "conceptos": [
+        "sql-corta"
+      ],
+      "enunciado": "¿Qué no debe ir dentro de una transacción?",
+      "correcta": "La llamada a la pasarela de pago",
+      "distractores": [
+        "Dos `update` seguidos",
+        "Un `insert` con `returning` y su `update`",
+        "Un `select … for update`"
+      ],
+      "explicacion": "Si tarda 30 s, son 30 s con filas bloqueadas y una conexión ocupada.",
+      "fuente": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-aislamiento-01",
+      "tema": "aislamiento",
+      "conceptos": [
+        "sql-perdida"
+      ],
+      "enunciado": "Saldo 100. Dos programas lo leen; uno escribe 90 y el otro, después, 80. Debía quedar 70. ¿Qué avisa la base, con el nivel de siempre?",
+      "correcta": "Nada",
+      "distractores": [
+        "Un interbloqueo",
+        "`could not serialize access`",
+        "Violación de `check`"
+      ],
+      "explicacion": "Es la actualización perdida: 80 y ningún error.",
+      "fuente": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-aislamiento-02",
+      "tema": "aislamiento",
+      "conceptos": [
+        "sql-resta-dentro"
+      ],
+      "enunciado": "¿Cómo evitas lo anterior de la forma más simple?",
+      "correcta": "`set saldo = saldo - 20`",
+      "distractores": [
+        "Leyendo dos veces antes de escribir",
+        "Con un índice en `saldo`",
+        "Con `select distinct`"
+      ],
+      "explicacion": "El segundo espera al primero y resta sobre el valor nuevo.",
+      "fuente": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-aislamiento-03",
+      "tema": "aislamiento",
+      "conceptos": [
+        "sql-por-defecto"
+      ],
+      "enunciado": "¿Cuál es el nivel por defecto de PostgreSQL?",
+      "correcta": "`read committed`",
+      "distractores": [
+        "`repeatable read`",
+        "`serializable`",
+        "`read uncommitted`"
+      ],
+      "explicacion": "Cada orden ve lo último confirmado.",
+      "fuente": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-aislamiento-04",
+      "tema": "aislamiento",
+      "conceptos": [
+        "sql-leer-dos-veces"
+      ],
+      "enunciado": "En `read committed` lees un saldo dos veces en la misma transacción. ¿Puede cambiar?",
+      "correcta": "Sí, si otro confirmó entre medias",
+      "distractores": [
+        "No, nunca",
+        "Solo si lo cambias tú",
+        "Sí, aunque el otro no haya confirmado"
+      ],
+      "explicacion": "Con `repeatable read` verías la misma foto las dos veces.",
+      "fuente": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-aislamiento-05",
+      "tema": "aislamiento",
+      "conceptos": [
+        "sql-write-skew"
+      ],
+      "enunciado": "Dos médicos de guardia se dan de baja a la vez; cada uno cambia su fila y no queda nadie. ¿Qué nivel lo impide?",
+      "correcta": "`serializable`",
+      "distractores": [
+        "`repeatable read`",
+        "`read committed`",
+        "Ninguno"
+      ],
+      "explicacion": "No tocan la misma fila, así que `repeatable read` no lo ve. Lo ejecutamos y así fue.",
+      "fuente": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-aislamiento-06",
+      "tema": "aislamiento",
+      "conceptos": [
+        "sql-reintento"
+      ],
+      "enunciado": "Recibes el error `40001`. ¿Qué hace tu programa?",
+      "correcta": "Repite la transacción desde el principio",
+      "distractores": [
+        "Repite solo la última orden",
+        "Hace `commit` igualmente",
+        "Avisa de que la base está caída y se detiene"
+      ],
+      "explicacion": "Es parte del trato en los dos niveles altos.",
+      "fuente": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-bloqueos-01",
+      "tema": "bloqueos",
+      "conceptos": [
+        "sql-leer-bloqueada"
+      ],
+      "enunciado": "Otro está cambiando una fila y no ha confirmado. Haces un `select` normal. ¿Qué pasa?",
+      "correcta": "Ves la versión anterior, sin esperar",
+      "distractores": [
+        "Esperas a que termine o a que se canse",
+        "Ves el cambio a medias",
+        "Da error"
+      ],
+      "explicacion": "En PostgreSQL, quien lee no espera a quien escribe.",
+      "fuente": "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-bloqueos-02",
+      "tema": "bloqueos",
+      "conceptos": [
+        "sql-deadlock"
+      ],
+      "enunciado": "¿Cómo se evita un interbloqueo?",
+      "correcta": "Bloqueando siempre en el mismo orden",
+      "distractores": [
+        "Con más memoria",
+        "Con transacciones más largas y menos frecuentes",
+        "Con `select *`"
+      ],
+      "explicacion": "Si todos empiezan por la fila 1, nadie se queda con la 2 esperando la 1.",
+      "fuente": "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-bloqueos-03",
+      "tema": "bloqueos",
+      "conceptos": [
+        "sql-skip-locked"
+      ],
+      "enunciado": "Cinco trabajadores cogen tareas de una tabla. ¿Qué evita que dos cojan la misma y que se esperen?",
+      "correcta": "`for update skip locked`",
+      "distractores": [
+        "`for update` a secas",
+        "`order by random() limit 1`",
+        "`limit 1`"
+      ],
+      "explicacion": "Salta las que ya tiene otro. `for update` a secas no repite, pero hace esperar.",
+      "fuente": "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-bloqueos-04",
+      "tema": "bloqueos",
+      "conceptos": [
+        "sql-trabajador-caido"
+      ],
+      "enunciado": "Un trabajador coge una tarea con `for update skip locked` y se cae a mitad. ¿Qué pasa con la tarea?",
+      "correcta": "Queda libre para otro",
+      "distractores": [
+        "Se pierde",
+        "Queda bloqueada para siempre",
+        "Se marca como hecha"
+      ],
+      "explicacion": "Su transacción se deshace y el bloqueo desaparece.",
+      "fuente": "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-bloqueos-05",
+      "tema": "bloqueos",
+      "conceptos": [
+        "sql-version"
+      ],
+      "enunciado": "`update … where id = 1 and version = 7` cambia 0 filas. ¿Qué significa?",
+      "correcta": "Alguien la cambió antes que tú",
+      "distractores": [
+        "La fila está bloqueada",
+        "Falta un índice",
+        "La base está en solo lectura"
+      ],
+      "explicacion": "Vuelve a leer y decide de nuevo. En JPA es `@Version`.",
+      "fuente": "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-bloqueos-06",
+      "tema": "bloqueos",
+      "conceptos": [
+        "sql-lock-timeout"
+      ],
+      "enunciado": "Por defecto, ¿cuánto espera un `update` a una fila bloqueada?",
+      "correcta": "Lo que haga falta, sin límite",
+      "distractores": [
+        "Un segundo",
+        "Treinta segundos",
+        "Nada: falla en el mismo momento"
+      ],
+      "explicacion": "`lock_timeout` pone un límite. El segundo por defecto es el de detectar interbloqueos.",
+      "fuente": "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-migraciones-01",
+      "tema": "migraciones",
+      "conceptos": [
+        "sql-columna-rapida"
+      ],
+      "enunciado": "Un millón de filas. ¿Cuál de estos cambios es casi inmediato?",
+      "correcta": "Añadir una columna con `default 'web'`",
+      "distractores": [
+        "Pasar `id` de `integer` a `bigint`",
+        "Añadir una columna con `default gen_random_uuid()`",
+        "Pasar un número a texto"
+      ],
+      "explicacion": "El valor fijo solo se apunta: 1 ms. Los demás reescriben la tabla.",
+      "fuente": "https://www.postgresql.org/docs/current/sql-altertable.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-migraciones-02",
+      "tema": "migraciones",
+      "conceptos": [
+        "sql-alter-cola"
+      ],
+      "enunciado": "Un `alter table` espera a una consulta larga. Llega un `select` corto. ¿Qué le pasa?",
+      "correcta": "Espera detrás del `alter`",
+      "distractores": [
+        "Pasa por delante, porque solo lee",
+        "Da error",
+        "Cancela el `alter`"
+      ],
+      "explicacion": "Así un cambio de 1 ms puede parar la web. Pon `lock_timeout`.",
+      "fuente": "https://www.postgresql.org/docs/current/sql-altertable.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-migraciones-03",
+      "tema": "migraciones",
+      "conceptos": [
+        "sql-indice-concurrente"
+      ],
+      "enunciado": "¿Por qué crear el índice con `concurrently` en producción?",
+      "correcta": "Deja escribir mientras se crea",
+      "distractores": [
+        "Tarda menos",
+        "Ocupa la mitad",
+        "Se puede incluir en una transacción"
+      ],
+      "explicacion": "El normal deja leer, pero frena las escrituras. `concurrently` tarda más y no cabe en una transacción.",
+      "fuente": "https://www.postgresql.org/docs/current/sql-altertable.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-migraciones-04",
+      "tema": "migraciones",
+      "conceptos": [
+        "sql-not-valid"
+      ],
+      "enunciado": "¿Qué hace `add constraint … check (…) not valid`?",
+      "correcta": "Vigila lo nuevo y deja lo viejo sin revisar",
+      "distractores": [
+        "Desactiva la regla",
+        "Borra las filas antiguas que no la cumplen",
+        "Avisa sin rechazar"
+      ],
+      "explicacion": "Después, `validate constraint` revisa lo viejo sin parar las escrituras.",
+      "fuente": "https://www.postgresql.org/docs/current/sql-altertable.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-migraciones-05",
+      "tema": "migraciones",
+      "conceptos": [
+        "sql-renombrar"
+      ],
+      "enunciado": "Renombras una columna justo antes de desplegar la versión nueva. ¿Qué falla?",
+      "correcta": "La versión vieja, que aún está en marcha",
+      "distractores": [
+        "La copia de seguridad",
+        "Los índices de la tabla, que hay que rehacer",
+        "Nada, si es rápido"
+      ],
+      "explicacion": "Conviven unos minutos. Por eso se añade, se copia y se borra más tarde.",
+      "fuente": "https://www.postgresql.org/docs/current/sql-altertable.html",
+      "verificada": true
+    },
+    {
+      "id": "sql-migraciones-06",
+      "tema": "migraciones",
+      "conceptos": [
+        "sql-aplicado"
+      ],
+      "enunciado": "Un archivo de migración ya aplicado en producción tiene un error. ¿Qué haces?",
+      "correcta": "Escribes otro que lo corrige",
+      "distractores": [
+        "Lo editas",
+        "Lo borras",
+        "Cambias la tabla a mano en cada base"
+      ],
+      "explicacion": "Las bases que ya lo aplicaron no volverán a leerlo, y quedarían distintas.",
+      "fuente": "https://www.postgresql.org/docs/current/sql-altertable.html",
+      "verificada": true
     }
   ]
 }

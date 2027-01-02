@@ -12,10 +12,21 @@
     ]
   },
   {
-    "id": "spring", "titulo": "Spring Boot", "grupo": "Backend", "bancos": ["sql", "spring"],
+    "id": "sql", "titulo": "SQL y PostgreSQL", "grupo": "Backend", "bancos": ["sql"],
+    "resumen": "Preguntar, guardar y no perder un dato.",
+    "tramos": [
+      { "id": "sql-consultas", "titulo": "Consultas", "resumen": "Filtrar, resumir y juntar tablas.", "temas": ["filtrar", "agrupar", "join"] },
+      { "id": "sql-tablas", "titulo": "Tablas", "resumen": "Tipos, relaciones y reglas que nadie se salta.", "temas": ["relaciones-sql", "tipos-sql", "restricciones", "modificar"] },
+      { "id": "sql-entrevista", "titulo": "Consultas de entrevista", "resumen": "El último de cada grupo, acumulados, informes y JSON.", "temas": ["subconsultas", "ventanas", "informes", "vistas", "jsonb"] },
+      { "id": "sql-rapidez", "titulo": "Que vaya deprisa", "resumen": "Índices a medida, planes y páginas.", "temas": ["indices-sql", "explain", "paginar"] },
+      { "id": "sql-concurrencia", "titulo": "Varios a la vez", "resumen": "Transacciones, bloqueos y cambios sin parar la web.", "temas": ["transacciones-sql", "aislamiento", "bloqueos", "migraciones"] }
+    ]
+  },
+  {
+    "id": "spring", "titulo": "Spring Boot", "grupo": "Backend", "bancos": ["spring"],
     "resumen": "Una API segura, probada y en marcha.",
     "tramos": [
-      { "id": "spring-cimientos", "titulo": "Cimientos", "resumen": "Lo que hay debajo de Spring: SQL, HTTP, Maven y la terminal.", "temas": ["relaciones-sql", "agrupar", "join", "modificar", "http", "maven", "terminal"] },
+      { "id": "spring-cimientos", "titulo": "Cimientos", "resumen": "Lo que hay debajo de Spring: HTTP, Maven y la terminal.", "temas": ["http", "maven", "terminal"] },
       { "id": "spring-contenedor", "titulo": "El contenedor", "resumen": "Quién crea tus objetos y por qué dejas de escribir new.", "temas": ["ioc", "beans"] },
       { "id": "spring-web", "titulo": "La API", "resumen": "Capas, errores que se entienden y datos comprobados en la puerta.", "temas": ["capas", "errores", "validacion"] },
       { "id": "spring-datos", "titulo": "Datos", "resumen": "De objetos a tablas, todo o nada.", "temas": ["jpa", "transacciones"] },
